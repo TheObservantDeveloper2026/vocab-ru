@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#4f6ef7">
+<title>日常俄语词汇卡</title>
+<style>
+  :root {
+    --primary: #4f6ef7;
+    --primary-dark: #3b55d9;
+    --green: #22a06b;
+    --red: #e5484d;
+    --amber: #d97706;
+    --bg: #f4f6fb;
+    --card-bg: #ffffff;
+    --text: #1c2333;
+    --text-sub: #6b7280;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(28, 35, 51, .10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #eef1fb 0%, #f7f8fc 55%, #eef4f2 100%);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  body.learn { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  header {
+    padding: 14px 16px 8px;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  h1 { font-size: 17px; font-weight: 700; letter-spacing: .3px; }
+  h1 small { color: var(--text-sub); font-weight: 500; font-size: 12px; margin-left: 8px; }
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  select, .btn-ghost {
+    appearance: none;
+    border: 1px solid #dfe3ee;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+  select { min-width: 130px; max-width: 230px; }
+  input[type=search], input[type=text], input[type=number], input[type=time], textarea {
+    border: 1px solid #dfe3ee; background: #fff; border-radius: 10px;
+    padding: 8px 12px; font-size: 14px; color: var(--text); outline: none;
+    font-family: inherit;
+  }
+  input:focus, textarea:focus { border-color: var(--primary); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-ghost.active { border-color: var(--red); color: var(--red); background: #fef0f0; }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 10px;
+    padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-primary[disabled] { opacity: .5; cursor: default; }
+  .badge {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 5px;
+    margin-left: 5px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+  }
+  .stats { margin-left: auto; font-size: 13px; color: var(--text-sub); white-space: nowrap; }
+  .stats b { color: var(--green); }
+  .stats b.red { color: var(--red); }
+  .stats b.blu { color: var(--primary); }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px 8px;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  body.learn main { justify-content: flex-start; }
+  main section { width: 100%; }
+  #viewStudy {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1;
+  }
+  #viewStudy[hidden] { display: none !important; }
+  #viewList, #viewQuiz, #viewStats, #viewMe { max-width: 640px; margin: 0 auto; }
+
+  .progress-wrap { width: 100%; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .progress-bar { flex: 1; height: 6px; background: #e4e8f4; border-radius: 3px; overflow: hidden; }
+  .progress-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), #7c9bff); border-radius: 3px; transition: width .25s; }
+  .progress-num { font-size: 12px; color: var(--text-sub); white-space: nowrap; }
+
+  .scene { perspective: 1400px; width: 100%; max-width: 560px; }
+  .card {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(.2,.7,.3,1);
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c5cbe0 transparent;
+  }
+  .face::-webkit-scrollbar { width: 6px; }
+  .face::-webkit-scrollbar-thumb { background: #c5cbe0; border-radius: 3px; }
+  .face::-webkit-scrollbar-track { background: transparent; }
+  .face-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    text-align: center;
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+  }
+  .face.back { transform: rotateY(180deg); background: linear-gradient(150deg, #ffffff, #f6f8ff); }
+  .word {
+    font-size: clamp(30px, 7vw, 52px);
+    font-weight: 700;
+    word-break: break-word;
+    line-height: 1.2;
+  }
+  /* 长题干（法条问答类卡片）缩小字号 */
+  .word.long { font-size: 20px; line-height: 1.55; font-weight: 600; }
+  .word.zh { font-size: clamp(26px, 6vw, 42px); color: var(--primary-dark); font-weight: 600; }
+  .ipa {
+    margin-top: 10px;
+    font-size: clamp(15px, 3.5vw, 20px);
+    color: var(--text-sub);
+    font-weight: 400;
+    letter-spacing: .3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .speak-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform .12s, background .15s;
+  }
+  /* 隐藏时彻底移除布局（覆盖 inline-flex） */
+  .speak-btn[hidden] { display: none !important; }
+  .speak-btn svg { width: 20px; height: 20px; display: block; }
+  .face.back .speak-btn { margin-top: 14px; }
+  .speak-btn:hover { background: #eef1fb; }
+  .speak-btn:active { transform: scale(.92); }
+  .speak-btn.playing svg { animation: spk 1s ease-in-out infinite; }
+  @keyframes spk { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+  .hint { margin-top: 18px; font-size: 13px; color: var(--text-sub); }
+  /* 例句区块（背面） */
+  .example {
+    margin-top: 16px;
+    max-width: 100%;
+    text-align: left;
+    background: #f4f6ff;
+    border-left: 3px solid var(--primary);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .example[hidden] { display: none !important; }
+  .ex-en { font-size: 14px; line-height: 1.65; color: #39415a; word-break: break-word; }
+  .ex-zh { margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: var(--text-sub); }
+  /* 正面例句更紧凑，避免挤压单词 */
+  .face.front .example { margin-top: 12px; padding: 8px 12px; }
+  .face.front .ex-en { font-size: 13.5px; line-height: 1.55; }
+  .tag {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 11px;
+    color: var(--text-sub);
+    background: #eef1fb;
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .known-dot {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 11px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    background: #e8f7f0;
+    color: var(--green);
+  }
+  .known-dot.st0 { background: #f1f2f6; color: #8a93a8; }
+  .known-dot.st1 { background: #eef1fb; color: var(--primary); }
+  .known-dot.st3 { background: #fdebec; color: var(--red); }
+  .wrong-dot {
+    position: absolute;
+    top: 40px;
+    right: 16px;
+    font-size: 11px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    background: #fdebec;
+    color: var(--red);
+  }
+  .pos { position: absolute; bottom: 12px; right: 16px; font-size: 11px; color: #b6bccb; }
+  .pos.left { left: 16px; right: auto; color: #8a93a8; }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 560px;
+  }
+  .actions button {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 0;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    transition: transform .08s, filter .15s;
+  }
+  .actions button:active { transform: scale(.97); }
+  #btnUnknown { background: var(--red); }
+  #btnKnown { background: var(--green); }
+  #btnFlip { background: var(--primary); width: 100%; max-width: 560px; flex: none; }
+  .actions button[disabled] { opacity: .45; cursor: default; }
+
+  /* 学习模式三档评分 */
+  #rateBar { display: flex; gap: 12px; margin-top: 20px; width: 100%; max-width: 560px; }
+  #rateBar button {
+    flex: 1; border: none; border-radius: 14px; padding: 12px 0 10px;
+    font-size: 16px; font-weight: 600; cursor: pointer; color: #fff; line-height: 1.3;
+  }
+  #rateBar button:active { transform: scale(.97); }
+  #rateBar small { display: block; font-size: 11px; font-weight: 400; opacity: .9; margin-top: 2px; }
+  #btnAgain { background: var(--red); }
+  #btnHard { background: var(--amber); }
+  #btnGood { background: var(--green); }
+
+  .done-panel { text-align: center; max-width: 480px; margin: 0 auto; }
+  .done-panel h2 { font-size: 26px; margin-bottom: 10px; }
+  .done-panel p { color: var(--text-sub); font-size: 14px; line-height: 1.8; margin-bottom: 22px; white-space: pre-line; }
+  .done-panel button {
+    display: block; width: 100%; margin-bottom: 10px;
+    border: none; border-radius: 14px; padding: 13px 0;
+    font-size: 15px; font-weight: 600; cursor: pointer; color: #fff;
+  }
+  #btnAgainUnknown { background: var(--primary); }
+  #btnRestart { background: #8a93a8; }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #b0b6c4;
+    padding: 10px 0 calc(12px + env(safe-area-inset-bottom));
+  }
+  body.learn footer { padding-bottom: 10px; }
+  kbd {
+    background:#fff;border:1px solid #dfe3ee;border-bottom-width:2px;border-radius:5px;
+    padding:1px 5px;font-size:11px;color:#5b6272;
+  }
+
+  /* ---------- 底部标签栏（学习模式） ---------- */
+  #tabbar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+    border-top: 1px solid #e5e8f2;
+    display: flex; padding-bottom: env(safe-area-inset-bottom);
+  }
+  #tabbar .tab {
+    flex: 1; border: none; background: none; padding: 7px 0 5px;
+    font-size: 11px; color: #8a93a8; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  #tabbar .tab svg { width: 21px; height: 21px; }
+  #tabbar .tab.active { color: var(--primary); font-weight: 600; }
+
+  /* ---------- 词表视图 ---------- */
+  .list-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .list-tools input[type=search] { flex: 1; min-width: 150px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chip {
+    border: 1px solid #dfe3ee; background: #fff; border-radius: 999px;
+    padding: 6px 13px; font-size: 13px; cursor: pointer; color: var(--text-sub);
+  }
+  .chip.active { border-color: var(--primary); color: var(--primary); background: #eef1fb; font-weight: 600; }
+  .lrow {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(28,35,51,.05);
+  }
+  .lrow .lw { font-weight: 600; font-size: 15px; max-width: 42%; word-break: break-word; }
+  .lrow .lz {
+    flex: 1; min-width: 0; font-size: 12px; color: var(--text-sub);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lrow .lmeta { font-size: 10px; color: #b6bccb; white-space: nowrap; }
+  .stbadge { font-size: 11px; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .st0 { background: #f1f2f6; color: #8a93a8; }
+  .st1 { background: #eef1fb; color: var(--primary); }
+  .st2 { background: #e8f7f0; color: var(--green); }
+  .st3 { background: #fdebec; color: var(--red); }
+  .icon-btn {
+    border: none; background: #f1f2f6; border-radius: 8px; min-width: 28px; height: 28px;
+    font-size: 13px; cursor: pointer; color: #5b6272; padding: 0 6px;
+  }
+  .icon-btn:hover { background: #e4e8f4; }
+  #btnMoreRows { width: 100%; margin: 6px 0 16px; }
+
+  /* ---------- 测试视图 ---------- */
+  .quiz-card {
+    background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(28,35,51,.06); cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .quiz-card:hover { box-shadow: var(--shadow); }
+  .quiz-card .qc-icon {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: #eef1fb; color: var(--primary);
+  }
+  .quiz-card .qc-icon svg { width: 22px; height: 22px; }
+  .quiz-card h3 { font-size: 15px; }
+  .quiz-card small { color: var(--text-sub); font-size: 12px; }
+  .quiz-card .qc-go { margin-left: auto; color: var(--primary); font-weight: 700; }
+  .quiz-card.disabled { opacity: .5; cursor: default; }
+  .quiz-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .quiz-qbox {
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 26px 20px; text-align: center; margin-bottom: 14px;
+  }
+  .quiz-qbox .word { font-size: clamp(24px, 6vw, 38px); }
+  /* 长题干（法条问答类卡片）缩小字号，避免撑破 */
+  .quiz-qbox .word.long { font-size: 18px; line-height: 1.55; }
+  .face.back .word.zh.long { font-size: 16px; line-height: 1.75; font-weight: 500; text-align: left; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; margin-bottom: 10px;
+    padding: 12px 14px; border: 1px solid #dfe3ee; border-radius: 12px;
+    background: #fff; font-size: 14px; cursor: pointer; color: var(--text); line-height: 1.5;
+  }
+  .quiz-opt:not(:disabled):hover { border-color: var(--primary); }
+  .quiz-opt.ok { border-color: var(--green); background: #e8f7f0; }
+  .quiz-opt.bad { border-color: var(--red); background: #fdebec; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-result { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; text-align: center; }
+  .quiz-result .score { font-size: 40px; font-weight: 700; color: var(--primary); }
+  .quiz-result .wrong-item { text-align: left; font-size: 13px; padding: 8px 0; border-bottom: 1px solid #f0f2f8; }
+  .quiz-result .wrong-item b { font-size: 14px; }
+  .quiz-result .wrong-item span { color: var(--text-sub); }
+
+  /* ---------- 统计视图 ---------- */
+  .sec-title { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+  .panel { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 2px 10px rgba(28,35,51,.05); overflow-x: auto; }
+  .scards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .scard { background: #fff; border-radius: 12px; padding: 10px 6px; text-align: center; box-shadow: 0 2px 10px rgba(28,35,51,.05); }
+  .scard b { display: block; font-size: 19px; color: var(--primary-dark); }
+  .scard span { font-size: 11px; color: var(--text-sub); }
+  .heatmap {
+    display: grid; grid-template-rows: repeat(7, 10px); grid-auto-flow: column;
+    grid-auto-columns: 10px; gap: 3px; padding: 4px 2px; width: max-content;
+  }
+  .hcell { width: 10px; height: 10px; border-radius: 2px; background: #e9ecf5; }
+  .hcell.h1 { background: #c7d2fe; } .hcell.h2 { background: #818cf8; } .hcell.h3 { background: #4f6ef7; }
+  .bars { display: flex; align-items: stretch; gap: 4px; height: 120px; }
+  .bcol { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .bgroup { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .bbar { display: block; width: 45%; max-width: 13px; min-height: 2px; border-radius: 3px 3px 0 0; background: #c9cfdd; }
+  .bbar.blu { background: var(--primary); } .bbar.grn { background: var(--green); } .bbar.red { background: var(--red); }
+  .blab { font-size: 10px; color: #9aa1b2; white-space: nowrap; }
+  .btop { font-size: 10px; color: #5b6272; }
+  .mstack { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #eef0f6; }
+  .mstack i { display: block; height: 100%; }
+  .mlegend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-sub); }
+  .mlegend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  .weak-row { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #f0f2f8; font-size: 13px; cursor: pointer; }
+  .weak-row:last-child { border-bottom: none; }
+  .weak-row b { min-width: 0; }
+  .weak-row .lz { flex: 1; min-width: 0; font-size: 12px; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .weak-row .wn { color: var(--red); font-size: 12px; white-space: nowrap; }
+  .export-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 20px; }
+
+  /* ---------- 我的/设置视图 ---------- */
+  .set-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(28,35,51,.05); font-size: 14px;
+  }
+  .set-row label { color: var(--text); }
+  .set-row .sub { font-size: 12px; color: var(--text-sub); width: 100%; }
+  .set-row input[type=number] { width: 80px; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; cursor: pointer; z-index: 2; margin: 0; }
+  .switch i { position: absolute; inset: 0; background: #d5dae6; border-radius: 999px; transition: background .2s; }
+  .switch i::after {
+    content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+    background: #fff; border-radius: 50%; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  .switch input:checked + i { background: var(--green); }
+  .switch input:checked + i::after { left: 22px; }
+  .ach { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ach .a {
+    flex: 1 1 42%; background: #fff; border-radius: 12px; padding: 12px 8px;
+    font-size: 12px; text-align: center; border: 1px solid #eef0f6; color: var(--text-sub);
+  }
+  .ach .a b { display: block; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .ach .a.done { border-color: #b8e6d0; background: #f2fbf7; }
+  .ach .a.done b { color: var(--green); }
+  .danger-btn { background: var(--red); color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-size: 14px; cursor: pointer; }
+  .note { font-size: 12px; color: #9aa1b2; line-height: 1.7; margin: 12px 2px 20px; }
+
+  /* ---------- 弹窗 / 提醒横幅 ---------- */
+  #modal {
+    position: fixed; inset: 0; background: rgba(20,25,40,.45); z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-box {
+    background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 440px;
+    max-height: 82vh; overflow-y: auto;
+  }
+  .modal-box h3 { font-size: 16px; margin-bottom: 12px; }
+  .modal-box .mrow { margin-bottom: 10px; }
+  .modal-box input[type=text], .modal-box textarea, .modal-box select { width: 100%; }
+  .modal-box textarea { min-height: 120px; resize: vertical; font-size: 13px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+  #remindBanner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: #fff7ed; border-bottom: 1px solid #fdba74; color: #9a3412;
+    padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px;
+  }
+  #remindBanner button { border: none; border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+  #remindGo { background: var(--amber); color: #fff; font-weight: 600; }
+  #remindClose { background: transparent; color: #9a3412; }
+  /* display:flex 会覆盖 hidden 属性的 UA 样式，需显式隐藏 */
+  #modal[hidden], #remindBanner[hidden], #rateBar[hidden], #tabbar[hidden] { display: none !important; }
+
+  @media (max-width: 480px) {
+    .card { height: 280px; }
+    .face-inner { padding: 22px 18px; }
+    .stats { font-size: 12px; }
+    .scards { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>日常俄语词汇卡 <small>看俄语想中文</small></h1>
+  <div class="toolbar">
+    <select id="groupSel"></select>
+    <button class="btn-ghost" id="btnShuffle">洗牌</button>
+    <button class="btn-ghost" id="btnWrongBook">错题本<span class="badge" id="wrongBadge">0</span></button>
+    <button class="btn-ghost" id="btnReset">清空进度</button>
+    <span class="stats" id="statsLine"></span>
+  </div>
+</header>
+
+<main>
+  <section id="viewStudy">
+    <div class="progress-wrap">
+      <div class="progress-bar"><i id="progressFill"></i></div>
+      <span class="progress-num" id="progressNum">0 / 0</span>
+    </div>
+
+    <div class="scene" id="study">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="face-inner">
+            <span class="tag" id="tagFront"></span>
+            <span class="known-dot" id="knownDot" hidden>已掌握</span>
+            <span class="wrong-dot" id="wrongDot" hidden>错题</span>
+            <div class="word" id="wordFront"></div>
+            <div class="ipa" id="ipaFront" hidden>
+              <button class="speak-btn" id="speakFront" title="朗读" aria-label="朗读英语">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+              <span id="ipaText"></span>
+            </div>
+            <div class="example ex-front" id="exWrapF" hidden>
+              <div class="ex-en" id="exEnF"></div>
+            </div>
+            <div class="hint">想一想中文意思，点击下方按钮查看</div>
+            <span class="pos" id="posFront"></span>
+            <span class="pos left" id="cardMeta"></span>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="face-inner">
+            <span class="tag" id="tagBack"></span>
+            <div class="word zh" id="wordBack"></div>
+            <div class="example ex-back" id="exWrapB" hidden>
+              <div class="ex-zh" id="exZhB"></div>
+            </div>
+            <div class="hint" id="enBack"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="done-panel" id="done" hidden>
+      <h2 id="doneTitle">本组完成 🎉</h2>
+      <p id="doneText"></p>
+      <button id="btnAgainUnknown">只复习未掌握的卡片</button>
+      <button id="btnRestart">重新开始本组</button>
+    </div>
+
+    <div class="actions" id="actions">
+      <button id="btnFlip">翻转卡片（空格）</button>
+      <button id="btnUnknown" hidden>不认识 ←</button>
+      <button id="btnKnown" hidden>认识 →</button>
+    </div>
+
+    <div id="rateBar" hidden>
+      <button id="btnAgain">不认识<small>稍后重学</small></button>
+      <button id="btnHard">模糊<small>有印象但不牢</small></button>
+      <button id="btnGood">认识<small>明天复习</small></button>
+    </div>
+  </section>
+
+  <section id="viewList" hidden>
+    <div class="list-tools">
+      <input type="search" id="listSearch" placeholder="搜索单词或释义…">
+      <select id="listSel"></select>
+      <button class="icon-btn" id="btnDelList" title="删除当前词表" hidden>✕</button>
+      <button class="btn-ghost" id="btnAddWord">+ 收藏生词</button>
+      <button class="btn-ghost" id="btnImport">导入词表</button>
+    </div>
+    <div class="chips" id="stateChips">
+      <button class="chip active" data-f="all">全部</button>
+      <button class="chip" data-f="s0">未学</button>
+      <button class="chip" data-f="s1">学习中</button>
+      <button class="chip" data-f="s2">已掌握</button>
+      <button class="chip" data-f="s3">易忘</button>
+      <button class="chip" data-f="wrong">错题本</button>
+    </div>
+    <div id="listRows"></div>
+    <button class="btn-ghost" id="btnMoreRows" hidden>加载更多</button>
+  </section>
+
+  <section id="viewQuiz" hidden>
+    <div id="quizMenu">
+      <div class="quiz-card" id="qDaily">
+        <span class="qc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <div><h3>每日小测</h3><small id="qDailyInfo">10 题 · 已学内容为主</small></div>
+        <span class="qc-go">›</span>
+      </div>
+      <div class="quiz-card" id="qStage">
+        <span class="qc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <div style="flex:1">
+          <h3>阶段测试</h3>
+          <small>20 题 · 按分组范围抽题</small>
+          <div style="margin-top:8px"><select id="qStageSel" style="min-width:160px"></select></div>
+        </div>
+        <span class="qc-go">›</span>
+      </div>
+      <div class="quiz-card" id="qWrong">
+        <span class="qc-icon" style="background:#fdebec;color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <div><h3>错题重测</h3><small id="qWrongInfo">错题本 0 词</small></div>
+        <span class="qc-go">›</span>
+      </div>
+    </div>
+    <div id="quizRun" hidden>
+      <div class="quiz-head">
+        <button class="btn-ghost" id="btnQuizQuit">退出</button>
+        <div class="progress-bar" style="flex:1"><i id="qProgFill"></i></div>
+        <span class="progress-num" id="qProgNum">0/0</span>
+      </div>
+      <div class="quiz-qbox">
+        <div class="word" id="quizWord"></div>
+        <div class="ipa" id="quizIpa" hidden>
+          <button class="speak-btn" id="quizSpeak" title="朗读" aria-label="朗读英语">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <span id="quizIpaText"></span>
+        </div>
+      </div>
+      <div id="quizOpts"></div>
+    </div>
+    <div id="quizResult" hidden></div>
+  </section>
+
+  <section id="viewStats" hidden>
+    <div class="scards" id="statCards"></div>
+    <div class="sec-title">学习热力图（近半年）</div>
+    <div class="panel"><div class="heatmap" id="heatmap"></div></div>
+    <div class="sec-title">近 14 天 · 新词 / 复习</div>
+    <div class="panel"><div class="bars" id="barsDaily"></div></div>
+    <div class="sec-title">记忆保持率（按复习间隔）</div>
+    <div class="panel"><div class="bars" id="barsRet"></div></div>
+    <div class="sec-title">掌握度分布</div>
+    <div class="panel" id="masteryDist"></div>
+    <div class="sec-title">近 14 天错词趋势</div>
+    <div class="panel"><div class="bars" id="barsWrong"></div></div>
+    <div class="sec-title">薄弱词榜（错得最多）</div>
+    <div class="panel" id="weakList"></div>
+    <div class="sec-title">数据</div>
+    <div class="export-row">
+      <button class="btn-ghost" id="btnExportJson">导出备份 JSON</button>
+      <button class="btn-ghost" id="btnExportCsv">导出词表 CSV</button>
+      <button class="btn-ghost" id="btnImportBackup">导入备份</button>
+      <input type="file" id="fileBackup" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="viewMe" hidden>
+    <div class="set-row">
+      <label>每日新词数</label>
+      <input type="number" id="cfgNew" min="1" max="100" step="1">
+      <span class="sub">每天自动加入学习队列的新词数量</span>
+    </div>
+    <div class="set-row">
+      <label>每日目标（张）</label>
+      <input type="number" id="cfgGoal" min="1" max="500" step="1">
+      <span class="sub">新词 + 复习的总张数目标，用于打卡与提醒判断</span>
+    </div>
+    <div class="set-row">
+      <label>学习提醒</label>
+      <input type="time" id="cfgRemindTime">
+      <span class="switch"><input type="checkbox" id="cfgRemindOn"><i></i></span>
+      <span class="sub" id="remindStatus">打开本页面时检查；到点未完成目标则横幅 + 系统通知提醒</span>
+    </div>
+    <div class="set-row">
+      <label>日历集成</label>
+      <button class="btn-ghost" id="btnIcs">导出每日提醒事件（.ics）</button>
+      <span class="sub">导入手机/电脑日历后，每天自动出现背单词日程</span>
+    </div>
+    <div class="sec-title">成就</div>
+    <div class="ach" id="achGrid"></div>
+    <div class="sec-title">数据管理</div>
+    <div class="set-row">
+      <button class="danger-btn" id="btnResetAll">清空全部学习数据</button>
+      <span class="sub">删除本套卡片的所有学习记录、自定义词表与统计，不可恢复（可先在统计页导出备份）</span>
+    </div>
+    <p class="note">所有数据仅保存在当前浏览器的 localStorage 中，换设备或清浏览器缓存会丢失，请定期在「统计」页导出备份。排行榜/组队等社交功能需要服务器支持，纯静态版本暂不提供。</p>
+  </section>
+</main>
+
+<nav id="tabbar" hidden>
+  <button class="tab active" data-v="viewStudy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <span>学习</span>
+  </button>
+  <button class="tab" data-v="viewList">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span>词表</span>
+  </button>
+  <button class="tab" data-v="viewQuiz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>测试</span>
+  </button>
+  <button class="tab" data-v="viewStats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+    <span>统计</span>
+  </button>
+  <button class="tab" data-v="viewMe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<footer id="footText">日常俄语 · 30 个生活主题 · 含音标与例句 · 答错自动收录错题本</footer>
+
+<div id="remindBanner" hidden>
+  <span id="remindText">该背单词啦！</span>
+  <button id="remindGo">开始学习</button>
+  <button id="remindClose">知道了</button>
+</div>
+
+<div id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+
+<script id="data" type="application/json">[{"en":"Здра́вствуйте","zh":"您好（正式）","group":"01 问候与告别","ipa":"[ˈzdrastvʊjtʲe]","ex":{"en":"Здравствуйте, очень рад видеть вас в нашем городе.","zh":"您好，很高兴在我们这座城市见到您。"}},{"en":"Приве́т","zh":"你好（熟人之间）","group":"01 问候与告别","ipa":"[prʲɪˈvʲet]","ex":{"en":"Привет, как у тебя дела сегодня?","zh":"你好，你今天过得怎么样？"}},{"en":"До́брое у́тро","zh":"早上好","group":"01 问候与告别","ipa":"[ˈdobrəjə ˈutrə]","ex":{"en":"Доброе утро, сегодня прекрасная погода на улице.","zh":"早上好，今天外面天气很好。"}},{"en":"До́брый день","zh":"日安／下午好","group":"01 问候与告别","ipa":"[ˈdobrɨj dʲenʲ]","ex":{"en":"Добрый день, чем я могу вам помочь?","zh":"您好，我能帮您什么忙？"}},{"en":"До́брый ве́чер","zh":"晚上好","group":"01 问候与告别","ipa":"[ˈdobrɨj ˈvʲetɕɪr]","ex":{"en":"Добрый вечер, рады видеть вас у нас.","zh":"晚上好，很高兴在我们这里见到您。"}},{"en":"Споко́йной но́чи","zh":"晚安","group":"01 问候与告别","ipa":"[spɐˈkojnəj ˈnotɕɪ]","ex":{"en":"Спокойной ночи, завтра рано вставать на работу.","zh":"晚安，明天要早起上班。"}},{"en":"До свида́ния","zh":"再见（正式）","group":"01 问候与告别","ipa":"[də svʲɪˈdanʲɪjə]","ex":{"en":"До свидания, надеюсь скоро снова вас увидеть.","zh":"再见，希望很快能再见到您。"}},{"en":"Пока́","zh":"再见（口语）","group":"01 问候与告别","ipa":"[pɐˈka]","ex":{"en":"Пока, увидимся завтра после уроков в школе.","zh":"再见，明天放学后见。"}},{"en":"До за́втра","zh":"明天见","group":"01 问候与告别","ipa":"[də ˈzaftrə]","ex":{"en":"До завтра, не забудь взять с собой документы.","zh":"明天见，别忘了带上证件。"}},{"en":"До встре́чи","zh":"回头见","group":"01 问候与告别","ipa":"[də ˈfstrʲetɕɪ]","ex":{"en":"До встречи, я буду ждать тебя у метро.","zh":"回头见，我会在地铁站等你。"}},{"en":"Всего́ до́брого","zh":"祝一切顺利（告别）","group":"01 问候与告别","ipa":"[fsʲɪˈvo ˈdobrəvə]","ex":{"en":"Всего доброго, спасибо за приятный разговор с вами.","zh":"祝一切顺利，谢谢您这次愉快的交谈。"}},{"en":"Счастли́вого пути́","zh":"一路平安","group":"01 问候与告别","ipa":"[ɕːɪsˈlʲivəvə pʊˈtʲi]","ex":{"en":"Счастливого пути, возвращайтесь скорее домой к семье.","zh":"一路平安，早点回家与家人团聚。"}},{"en":"Хорошего дня","zh":"祝一天愉快","group":"01 问候与告别","ipa":"[xɐˈroʂɨvə ˈdʲnʲa]","ex":{"en":"Хорошего дня, увидимся вечером на праздничном концерте.","zh":"祝一天愉快，晚上在节日音乐会上见。"}},{"en":"Давно́ не ви́делись","zh":"好久不见","group":"01 问候与告别","ipa":"[dɐvˈno nʲɪ ˈvʲidʲɪlʲɪsʲ]","ex":{"en":"Давно не виделись, ты совсем не изменился за эти годы.","zh":"好久不见，这些年你一点都没变。"}},{"en":"Как дела́?","zh":"最近怎么样？","group":"01 问候与告别","ipa":"[kak dʲɪˈla]","ex":{"en":"Как дела, что нового случилось у тебя на работе?","zh":"最近怎么样，工作上有什么新鲜事吗？"}},{"en":"Что но́вого?","zh":"有什么新鲜事吗？","group":"01 问候与告别","ipa":"[ʂto ˈnovəvə]","ex":{"en":"Что нового, расскажи мне о своей поездке в Москву.","zh":"有什么新鲜事吗，给我讲讲你去莫斯科的旅行吧。"}},{"en":"Всё хорошо́","zh":"一切都好","group":"01 问候与告别","ipa":"[fsʲo xɐˈʂo]","ex":{"en":"Всё хорошо, не волнуйся обо мне, пожалуйста.","zh":"一切都好，请别为我担心。"}},{"en":"Норма́льно","zh":"还行","group":"01 问候与告别","ipa":"[nɐrˈmalʲnə]","ex":{"en":"Нормально, спасибо, а у тебя как дела?","zh":"还行，谢谢，你怎么样？"}},{"en":"Ра́д(а) вас ви́деть","zh":"很高兴见到您","group":"01 问候与告别","ipa":"[ˈrat vaz ˈvʲidʲɪtʲ] / [ˈrada vaz ˈvʲidʲɪtʲ]","ex":{"en":"Рад вас видеть снова в нашем офисе после отпуска.","zh":"很高兴休假之后在我们的办公室再次见到您。"}},{"en":"Меня́ зову́т…","zh":"我叫……","group":"02 自我介绍","ipa":"[mʲɪˈnʲa zɐˈvut]","ex":{"en":"Меня зовут Анна, я приехала из Шанхая.","zh":"我叫安娜，我来自上海。"}},{"en":"О́чень прия́тно","zh":"很高兴认识你","group":"02 自我介绍","ipa":"[ˈotɕɪnʲ prʲɪˈjatnə]","ex":{"en":"Очень приятно познакомиться, меня зовут Иван.","zh":"很高兴认识你，我叫伊万。"}},{"en":"Я из Кита́я","zh":"我来自中国","group":"02 自我介绍","ipa":"[ja ɪz kʲɪˈtajə]","ex":{"en":"Я из Китая, но уже два года живу в Москве.","zh":"我来自中国，但已经在莫斯科住了两年。"}},{"en":"Я кита́ец / китая́нка","zh":"我是中国人（男／女）","group":"02 自我介绍","ipa":"[ja kʲɪˈtajɪts] / [ja kʲɪtɐˈjankə]","ex":{"en":"Я китаец, а моя жена русская.","zh":"我是中国人，而我的妻子是俄罗斯人。"}},{"en":"Я сту́дент / сту́де́нтка","zh":"我是学生（男／女）","group":"02 自我介绍","ipa":"[ja ˈstudʲɪnt] / [ja stʊˈdʲentkə]","ex":{"en":"Я студент университета и изучаю русский язык.","zh":"我是大学生，正在学俄语。"}},{"en":"Я живу́ в Пеки́не","zh":"我住在北京","group":"02 自我介绍","ipa":"[ja ʐɨˈvu f pʲɪˈkʲinʲɪ]","ex":{"en":"Я живу в Пекине уже пять лет вместе с семьёй.","zh":"我和家人一起在北京住了已经五年。"}},{"en":"Я рабо́таю в компа́нии","zh":"我在公司工作","group":"02 自我介绍","ipa":"[ja rɐˈbotəjʊ f kɐmˈpanʲɪɪ]","ex":{"en":"Я работаю в компании, которая производит мебель.","zh":"我在一家生产家具的公司工作。"}},{"en":"Мне 25 лет","zh":"我25岁","group":"02 自我介绍","ipa":"[mnʲe ˈdvattsətʲ pʲatʲ lʲet]","ex":{"en":"Мне 25 лет, и я уже работаю инженером.","zh":"我25岁，已经当工程师了。"}},{"en":"Разреши́те представи́ться","zh":"请允许我自我介绍","group":"02 自我介绍","ipa":"[rəzrʲɪˈʂɨtʲe prʲɪtˈstavʲɪtʲsə]","ex":{"en":"Разрешите представиться, меня зовут Сергей Иванов.","zh":"请允许我自我介绍，我叫谢尔盖·伊万诺夫。"}},{"en":"Дава́йте познако́мимся","zh":"我们认识一下吧","group":"02 自我介绍","ipa":"[dɐˈvajtʲe pəznɐˈkomʲɪmsʲə]","ex":{"en":"Давайте познакомимся, я новый сотрудник отдела продаж.","zh":"我们认识一下吧，我是销售部的新员工。"}},{"en":"Как вас зову́т?","zh":"您叫什么名字？","group":"02 自我介绍","ipa":"[kak vas zɐˈvut]","ex":{"en":"Как вас зовут, если не секрет?","zh":"您叫什么名字，如果不介意的话？"}},{"en":"Отку́да вы?","zh":"您来自哪里？","group":"02 自我介绍","ipa":"[ɐtˈkudə vɨ]","ex":{"en":"Откуда вы приехали в наш город?","zh":"您是从哪里来到我们这座城市的？"}},{"en":"Ско́лько вам лет?","zh":"您多大年纪？","group":"02 自我介绍","ipa":"[ˈskolʲkə vam lʲet]","ex":{"en":"Сколько вам лет, если можно спросить?","zh":"冒昧问一下，您多大年纪？"}},{"en":"Чем вы занима́етесь?","zh":"您做什么工作？","group":"02 自我介绍","ipa":"[tɕem vɨ zənʲɪˈmajɪtʲɪsʲ]","ex":{"en":"Чем вы занимаетесь, где вы работаете сейчас?","zh":"您是做什么的，现在在哪里工作？"}},{"en":"Вы жена́ты? / Вы за́мужем?","zh":"您结婚了吗？（问男／问女）","group":"02 自我介绍","ipa":"[vɨ ʐɨˈnatɨ] / [vɨ ˈzamʊʐəm]","ex":{"en":"Скажите, вы женаты или ещё холосты?","zh":"请问，您结婚了吗还是单身？"}},{"en":"Спаси́бо","zh":"谢谢","group":"03 感谢与礼貌","ipa":"[spɐˈsʲibə]","ex":{"en":"Спасибо вам большое за помощь вчера вечером.","zh":"非常感谢您昨晚的帮助。"}},{"en":"Большо́е спаси́бо","zh":"非常感谢","group":"03 感谢与礼貌","ipa":"[bɐlʲˈʂojə spɐˈsʲibə]","ex":{"en":"Большое спасибо за тёплый приём в вашем доме.","zh":"非常感谢您在家中热情款待。"}},{"en":"Спаси́бо за по́мощь","zh":"谢谢你的帮助","group":"03 感谢与礼貌","ipa":"[spɐˈsʲibə zɐ ˈpomətɕ]","ex":{"en":"Спасибо за помощь, без вас я бы не справился.","zh":"谢谢您的帮助，没有您我做不到。"}},{"en":"Пожа́луйста","zh":"不客气；请","group":"03 感谢与礼貌","ipa":"[pɐˈʐalʊstə]","ex":{"en":"Пожалуйста, передайте мне соль и перец.","zh":"请把盐和胡椒递给我。"}},{"en":"Не за что","zh":"不用谢","group":"03 感谢与礼貌","ipa":"[ˈnʲe zə ʂtə]","ex":{"en":"Не за что, обращайтесь в любое время, всегда помогу.","zh":"不用谢，随时找我，我一定帮忙。"}},{"en":"Извини́те","zh":"对不起；劳驾","group":"03 感谢与礼貌","ipa":"[ɪzvʲɪˈnʲitʲe]","ex":{"en":"Извините, вы не подскажете, где здесь аптека?","zh":"对不起，您能告诉我这里哪里有药店吗？"}},{"en":"Прости́те","zh":"请原谅","group":"03 感谢与礼貌","ipa":"[prɐˈsʲtʲitʲe]","ex":{"en":"Простите меня, я опоздал из-за пробок.","zh":"请原谅我，我因堵车迟到了。"}},{"en":"Извини́те за беспоко́йство","zh":"抱歉打扰了","group":"03 感谢与礼貌","ipa":"[ɪzvʲɪˈnʲitʲe zə bʲɪspɐˈkojstvə]","ex":{"en":"Извините за беспокойство, можно задать вам вопрос?","zh":"抱歉打扰了，可以问您一个问题吗？"}},{"en":"Ничего́ страшно́го","zh":"没关系","group":"03 感谢与礼貌","ipa":"[nʲɪtɕɪˈvo strɐˈʂnovə]","ex":{"en":"Ничего страшного, это случается с каждым из нас.","zh":"没关系，这种事我们每个人都会遇到。"}},{"en":"Всё в поря́дке","zh":"没事","group":"03 感谢与礼貌","ipa":"[fsʲo f pɐˈrʲatkʲɪ]","ex":{"en":"Всё в порядке, не переживай из-за пустяков.","zh":"没事，别为小事担心。"}},{"en":"Бу́дьте добры́","zh":"劳驾（客气请求）","group":"03 感谢与礼貌","ipa":"[ˈbutʲɪ dɐˈbrɨ]","ex":{"en":"Будьте добры, покажите мне эту книгу в витрине.","zh":"劳驾，请把橱窗里的那本书给我看看。"}},{"en":"Скажи́те, пожа́луйста","zh":"请问……","group":"03 感谢与礼貌","ipa":"[skɐˈʐɨtʲe pɐˈʐalʊstə]","ex":{"en":"Скажите, пожалуйста, как пройти к вокзалу?","zh":"请问，去火车站怎么走？"}},{"en":"Одну́ мину́тку","zh":"请稍等","group":"03 感谢与礼貌","ipa":"[ɐdˈnu mʲɪˈnutkʊ]","ex":{"en":"Одну минутку, я сейчас закончу разговор и подойду.","zh":"请稍等，我马上结束通话就过来。"}},{"en":"Разреши́те пройти́","zh":"请借过","group":"03 感谢与礼貌","ipa":"[rəzrʲɪˈʂɨtʲe prɐjˈtʲi]","ex":{"en":"Разрешите пройти, я выхожу на следующей остановке.","zh":"请借过，我在下一站下车。"}},{"en":"Всегда́ ра́д(а) помо́чь","zh":"乐意帮忙","group":"03 感谢与礼貌","ipa":"[fsʲɪgˈda ˈrat pɐˈmotɕ] / [fsʲɪgˈda ˈrada pɐˈmotɕ]","ex":{"en":"Всегда рад помочь вам с переводом сложных текстов.","zh":"我很乐意帮您翻译难懂的文本。"}},{"en":"Помоги́те мне, пожа́луйста","zh":"请帮帮我","group":"03 感谢与礼貌","ipa":"[pəmɐˈɡʲitʲe mnʲe pɐˈʐalʊstə]","ex":{"en":"Помогите мне, пожалуйста, донести эти сумки.","zh":"请帮我把这些袋子搬过去。"}},{"en":"Мо́жно спроси́ть?","zh":"可以问一下吗？","group":"03 感谢与礼貌","ipa":"[ˈmoʐnə sprɐˈsʲitʲ]","ex":{"en":"Можно спросить, сколько стоит этот билет?","zh":"可以问一下，这张票多少钱吗？"}},{"en":"Мо́жно войти́?","zh":"可以进来吗？","group":"03 感谢与礼貌","ipa":"[ˈmoʐnə vɐjˈtʲi]","ex":{"en":"Можно войти, или мне подождать в коридоре?","zh":"可以进来吗，还是我在走廊里等？"}},{"en":"Я не хоте́л(а)","zh":"我不是故意的","group":"03 感谢与礼貌","ipa":"[ja nʲɪ xɐˈtʲel] / [ja nʲɪ xɐˈtʲela]","ex":{"en":"Я не хотел вас обидеть этим замечанием.","zh":"我不是故意用这句话冒犯您的。"}},{"en":"Я вам о́чень благода́рен(на)","zh":"我非常感谢您","group":"03 感谢与礼貌","ipa":"[ja vam ˈotɕɪnʲ bləgɐˈdarʲɪn] / [ja vam ˈotɕɪnʲ bləgɐˈdarnə]","ex":{"en":"Я вам очень благодарен за поддержку в трудный день.","zh":"我非常感谢您在艰难的日子里给予的支持。"}},{"en":"перево́дчик","zh":"翻译（人员）","group":"04 听不懂与求助","ipa":"[pʲɪrʲɪˈvotɕːɪk]","ex":{"en":"Наш переводчик свободно говорит на трёх языках.","zh":"我们的翻译能流利地说三种语言。"}},{"en":"перевести́","zh":"翻译（动词）","group":"04 听不懂与求助","ipa":"[pʲɪrʲɪvʲɪˈsʲtʲi]","ex":{"en":"Помогите мне перевести этот текст на китайский язык.","zh":"请帮我把这段文字翻译成中文。"}},{"en":"по-ру́сски","zh":"用俄语","group":"04 听不懂与求助","ipa":"[pɐ ˈruskʲɪ]","ex":{"en":"Я немного говорю по-русски, но пишу с ошибками.","zh":"我会说一点俄语，但写的时候有错误。"}},{"en":"по-кита́йски","zh":"用中文","group":"04 听不懂与求助","ipa":"[pɐ kʲɪˈtajskʲɪ]","ex":{"en":"Скажите это по-китайски, я не понимаю по-русски.","zh":"请用中文说，我听不懂俄语。"}},{"en":"по-англи́йски","zh":"用英语","group":"04 听不懂与求助","ipa":"[pɐ ɐnˈɡlʲijskʲɪ]","ex":{"en":"Она свободно говорит по-английски и по-французски.","zh":"她能流利地说英语和法语。"}},{"en":"ме́дленнее","zh":"慢一点","group":"04 听不懂与求助","ipa":"[ˈmʲedlʲɪnʲɪjə]","ex":{"en":"Говорите медленнее, я не успеваю за вами.","zh":"请说慢一点，我跟不上您。"}},{"en":"гро́мче","zh":"大声一点","group":"04 听不懂与求助","ipa":"[ˈɡromtɕɪ]","ex":{"en":"Говорите, пожалуйста, громче, я плохо слышу вас.","zh":"请大声一点，我听不清您说话。"}},{"en":"ещё раз","zh":"再一次","group":"04 听不懂与求助","ipa":"[ɪˈɕːo ˈras]","ex":{"en":"Повторите ещё раз, пожалуйста, я не расслышал.","zh":"请再说一遍，我没听清。"}},{"en":"говори́ть ме́дленнее","zh":"说慢一点","group":"04 听不懂与求助","ipa":"[ɡəvɐˈrʲitʲ ˈmʲedlʲɪnʲɪjə]","ex":{"en":"Старайтесь говорить медленнее, когда объясняете правила.","zh":"讲解规则时请尽量说慢一点。"}},{"en":"не поня́тно","zh":"不清楚","group":"04 听不懂与求助","ipa":"[nʲɪ pɐˈnʲatnə]","ex":{"en":"Мне не понятно, о чём вы сейчас говорите.","zh":"我不清楚您现在在说什么。"}},{"en":"слово","zh":"单词","group":"04 听不懂与求助","ipa":"[ˈslovə]","ex":{"en":"Это слово я встретил впервые в этом тексте.","zh":"这个词我在这篇文章里第一次见到。"}},{"en":"значе́ние","zh":"意思","group":"04 听不懂与求助","ipa":"[znɐˈtɕenʲɪjə]","ex":{"en":"У этого слова два разных значения в словаре.","zh":"这个词在词典里有两个不同的意思。"}},{"en":"Я не понима́ю","zh":"我不明白","group":"04 听不懂与求助","ipa":"[ja nʲɪ pənʲɪˈmajʊ]","ex":{"en":"Я не понимаю, что вы от меня хотите.","zh":"我不明白您想让我做什么。"}},{"en":"Повтори́те, пожа́луйста","zh":"请再说一遍","group":"04 听不懂与求助","ipa":"[pəftɐˈrʲitʲe pɐˈʐalʊstə]","ex":{"en":"Повторите, пожалуйста, последнее слово ещё раз.","zh":"请把最后一个词再说一遍。"}},{"en":"Как э́то по-ру́сски?","zh":"这个用俄语怎么说？","group":"04 听不懂与求助","ipa":"[kak ˈetə pɐ ˈruskʲɪ]","ex":{"en":"Как это по-русски, если я хочу сказать спасибо?","zh":"如果我想说“谢谢”，这个用俄语怎么说？"}},{"en":"Что э́то зна́чит?","zh":"这是什么意思？","group":"04 听不懂与求助","ipa":"[ʂto ˈetə ˈznatɕɪt]","ex":{"en":"Что это значит, эта фраза мне совсем не понятна.","zh":"这是什么意思，这个句子我完全不明白。"}},{"en":"Вы говори́те по-англи́йски?","zh":"您会说英语吗？","group":"04 听不懂与求助","ipa":"[vɨ ɡəvɐˈrʲitʲe pɐ ɐnˈɡlʲijskʲɪ]","ex":{"en":"Вы говорите по-английски, я плохо знаю русский.","zh":"您会说英语吗，我俄语不太好。"}},{"en":"что","zh":"什么","group":"05 疑问词","ipa":"[ˈʂto]","ex":{"en":"Что ты сейчас читаешь в этой книге?","zh":"你现在在这本书里读什么？"}},{"en":"кто","zh":"谁","group":"05 疑问词","ipa":"[ˈkto]","ex":{"en":"Кто из вас знает этого человека?","zh":"你们当中谁认识这个人？"}},{"en":"где","zh":"在哪里","group":"05 疑问词","ipa":"[ˈɡdʲe]","ex":{"en":"Где ты обычно покупаешь свежие продукты?","zh":"你通常在哪里买新鲜食品？"}},{"en":"куда́","zh":"去哪里","group":"05 疑问词","ipa":"[kʊˈda]","ex":{"en":"Куда ты идёшь сегодня после работы?","zh":"你今天下班后去哪里？"}},{"en":"отку́да","zh":"从哪里","group":"05 疑问词","ipa":"[ɐtˈkudə]","ex":{"en":"Откуда ты приехал в этот город?","zh":"你从哪里来到这座城市的？"}},{"en":"когда́","zh":"什么时候","group":"05 疑问词","ipa":"[kɐɡˈda]","ex":{"en":"Когда ты обычно возвращаешься домой вечером?","zh":"你晚上通常什么时候回家？"}},{"en":"почему́","zh":"为什么","group":"05 疑问词","ipa":"[pətɕɪˈmu]","ex":{"en":"Почему ты не пришёл на встречу вчера?","zh":"你昨天为什么没来见面？"}},{"en":"заче́м","zh":"为了什么","group":"05 疑问词","ipa":"[zɐˈtɕem]","ex":{"en":"Зачем тебе нужна эта старая книга?","zh":"你为什么要这本旧书？"}},{"en":"как","zh":"怎样；如何","group":"05 疑问词","ipa":"[ˈkak]","ex":{"en":"Как ты научился так хорошо говорить по-русски?","zh":"你是怎么学会把俄语说得这么好的？"}},{"en":"ско́лько","zh":"多少","group":"05 疑问词","ipa":"[ˈskolʲkə]","ex":{"en":"Сколько стоит эта красивая кожаная сумка?","zh":"这个漂亮的皮包多少钱？"}},{"en":"како́й","zh":"哪个／什么样的（阳性）","group":"05 疑问词","ipa":"[kɐˈkoj]","ex":{"en":"Какой фильм ты хочешь посмотреть сегодня?","zh":"你今天想看哪部电影？"}},{"en":"кака́я","zh":"哪个／什么样的（阴性）","group":"05 疑问词","ipa":"[kɐˈkajə]","ex":{"en":"Какая погода будет завтра в Москве?","zh":"明天莫斯科会是什么样的天气？"}},{"en":"како́е","zh":"哪个／什么样的（中性）","group":"05 疑问词","ipa":"[kɐˈkojə]","ex":{"en":"Какое блюдо тебе нравится больше всего?","zh":"你最喜欢哪道菜？"}},{"en":"чей","zh":"谁的","group":"05 疑问词","ipa":"[ˈtɕej]","ex":{"en":"Чей зонт лежит на столе в коридоре?","zh":"走廊桌子上的伞是谁的？"}},{"en":"ноль","zh":"0","group":"06 数字 0-10 与序数词","ipa":"[ˈnolʲ]","ex":{"en":"Сегодня на улице ровно ноль градусов.","zh":"今天外面正好零度。"}},{"en":"оди́н","zh":"1","group":"06 数字 0-10 与序数词","ipa":"[ɐˈdʲin]","ex":{"en":"У меня остался только один билет.","zh":"我只剩下了一张票。"}},{"en":"два","zh":"2","group":"06 数字 0-10 与序数词","ipa":"[ˈdva]","ex":{"en":"У нас в семье два маленьких ребёнка.","zh":"我们家有两个小孩。"}},{"en":"три","zh":"3","group":"06 数字 0-10 与序数词","ipa":"[ˈtrʲi]","ex":{"en":"В нашей группе учатся только три студента.","zh":"我们班只有三个学生。"}},{"en":"четы́ре","zh":"4","group":"06 数字 0-10 与序数词","ipa":"[tɕɪˈtɨrʲɪ]","ex":{"en":"В комнате стоят четыре новых стула.","zh":"房间里放着四把新椅子。"}},{"en":"пять","zh":"5","group":"06 数字 0-10 与序数词","ipa":"[ˈpʲatʲ]","ex":{"en":"Каждый день я работаю пять часов.","zh":"我每天工作五个小时。"}},{"en":"шесть","zh":"6","group":"06 数字 0-10 与序数词","ipa":"[ˈʂestʲ]","ex":{"en":"Купи шесть яиц по дороге домой.","zh":"回家路上买六个鸡蛋。"}},{"en":"семь","zh":"7","group":"06 数字 0-10 与序数词","ipa":"[ˈsʲemʲ]","ex":{"en":"В одной неделе ровно семь дней.","zh":"一周正好有七天。"}},{"en":"во́семь","zh":"8","group":"06 数字 0-10 与序数词","ipa":"[ˈvosʲɪmʲ]","ex":{"en":"Занятия начинаются в восемь часов утра.","zh":"课在早上八点开始。"}},{"en":"де́вять","zh":"9","group":"06 数字 0-10 与序数词","ipa":"[ˈdʲevʲɪtʲ]","ex":{"en":"Магазин закрывается в девять часов вечера.","zh":"商店晚上九点关门。"}},{"en":"де́сять","zh":"10","group":"06 数字 0-10 与序数词","ipa":"[ˈdʲesʲɪtʲ]","ex":{"en":"Я живу здесь уже десять лет.","zh":"我在这里已经住了十年。"}},{"en":"пе́рвый","zh":"第一","group":"06 数字 0-10 与序数词","ipa":"[ˈpʲervɨj]","ex":{"en":"Это мой первый день на новой работе.","zh":"这是我在新工作的第一天。"}},{"en":"второ́й","zh":"第二","group":"06 数字 0-10 与序数词","ipa":"[ftɐˈroj]","ex":{"en":"Мы живём на втором этаже старого дома.","zh":"我们住在老房子的二楼。"}},{"en":"тре́тий","zh":"第三","group":"06 数字 0-10 与序数词","ipa":"[ˈtrʲetʲɪj]","ex":{"en":"Сегодня уже третий день нашей поездки.","zh":"今天已经是我们旅行的第三天。"}},{"en":"оди́ннадцать","zh":"11","group":"07 数字 11-1000","ipa":"[ɐˈdʲinətsətʲ]","ex":{"en":"Мой сын учится в одиннадцатом классе.","zh":"我儿子上十一年级。"}},{"en":"двена́дцать","zh":"12","group":"07 数字 11-1000","ipa":"[dvʲɪˈnatsətʲ]","ex":{"en":"В обычном году ровно двенадцать месяцев.","zh":"平年正好有十二个月。"}},{"en":"трина́дцать","zh":"13","group":"07 数字 11-1000","ipa":"[trʲɪˈnatsətʲ]","ex":{"en":"В этой группе тринадцать новых учеников.","zh":"这个班有十三个新学生。"}},{"en":"четы́рнадцать","zh":"14","group":"07 数字 11-1000","ipa":"[tɕɪˈtɨrnətsətʲ]","ex":{"en":"Моей младшей сестре сейчас четырнадцать лет.","zh":"我妹妹现在十四岁。"}},{"en":"пятна́дцать","zh":"15","group":"07 数字 11-1000","ipa":"[pʲɪtˈnatsətʲ]","ex":{"en":"До начала фильма осталось пятнадцать минут.","zh":"距离电影开始还有十五分钟。"}},{"en":"шестна́дцать","zh":"16","group":"07 数字 11-1000","ipa":"[ʂɨsˈnatsətʲ]","ex":{"en":"В нашей новой группе шестнадцать студентов.","zh":"我们新班有十六个学生。"}},{"en":"семна́дцать","zh":"17","group":"07 数字 11-1000","ipa":"[sʲɪmˈnatsətʲ]","ex":{"en":"Мне было семнадцать лет, когда я уехал.","zh":"我离开的时候十七岁。"}},{"en":"восемна́дцать","zh":"18","group":"07 数字 11-1000","ipa":"[vəsʲɪmˈnatsətʲ]","ex":{"en":"Совершеннолетним считается каждый, кому исполнилось восемнадцать лет.","zh":"年满十八岁的人被视为成年人。"}},{"en":"девятна́дцать","zh":"19","group":"07 数字 11-1000","ipa":"[dʲɪvʲɪtˈnatsətʲ]","ex":{"en":"В прошлом году мне исполнилось девятнадцать лет.","zh":"去年我满十九岁。"}},{"en":"два́дцать","zh":"20","group":"07 数字 11-1000","ipa":"[ˈdvatsətʲ]","ex":{"en":"На вчерашнем собрании было двадцать человек.","zh":"昨天的会上有二十个人。"}},{"en":"три́дцать","zh":"30","group":"07 数字 11-1000","ipa":"[ˈtrʲitsətʲ]","ex":{"en":"В этом месяце тридцать один день.","zh":"这个月有三十一天。"}},{"en":"со́рок","zh":"40","group":"07 数字 11-1000","ipa":"[ˈsorək]","ex":{"en":"Моему отцу сейчас ровно сорок лет.","zh":"我父亲现在正好四十岁。"}},{"en":"пятьдеся́т","zh":"50","group":"07 数字 11-1000","ipa":"[pʲɪdʲɪˈsʲat]","ex":{"en":"В этом зале могут сесть пятьдесят гостей.","zh":"这个大厅可以坐五十位客人。"}},{"en":"шестьдеся́т","zh":"60","group":"07 数字 11-1000","ipa":"[ʂɨzʲdʲɪˈsʲat]","ex":{"en":"В одном часе ровно шестьдесят минут.","zh":"一小时正好有六十分钟。"}},{"en":"се́мьдесят","zh":"70","group":"07 数字 11-1000","ipa":"[ˈsʲemʲdʲɪsʲɪt]","ex":{"en":"Моей бабушке скоро исполнится семьдесят лет.","zh":"我奶奶很快就要满七十岁了。"}},{"en":"во́семьдесят","zh":"80","group":"07 数字 11-1000","ipa":"[ˈvosʲɪmʲdʲɪsʲɪt]","ex":{"en":"Этот старый дом стоит здесь восемьдесят лет.","zh":"这座老房子在这里已经有八十年了。"}},{"en":"девяно́сто","zh":"90","group":"07 数字 11-1000","ipa":"[dʲɪvʲɪˈnostə]","ex":{"en":"В этом городе живёт девяносто тысяч человек.","zh":"这座城市住着九万人。"}},{"en":"сто","zh":"百","group":"07 数字 11-1000","ipa":"[ˈsto]","ex":{"en":"В этой старой книге ровно сто страниц.","zh":"这本旧书正好有一百页。"}},{"en":"ты́сяча","zh":"千","group":"07 数字 11-1000","ipa":"[ˈtɨsʲɪtɕə]","ex":{"en":"За эту работу мне заплатили тысячу рублей.","zh":"这份工作付给我一千卢布。"}},{"en":"миллио́н","zh":"百万","group":"07 数字 11-1000","ipa":"[mʲɪlʲɪˈon]","ex":{"en":"В этом городе живёт больше миллиона человек.","zh":"这座城市住着超过一百万人。"}},{"en":"сего́дня","zh":"今天","group":"08 时间表达","ipa":"[sʲɪˈvodnʲə]","ex":{"en":"Сегодня я хочу весь день остаться дома.","zh":"今天我想一整天都待在家里。"}},{"en":"за́втра","zh":"明天","group":"08 时间表达","ipa":"[ˈzaftrə]","ex":{"en":"Завтра мы поедем на дачу к друзьям.","zh":"明天我们要去朋友们的别墅。"}},{"en":"вчера́","zh":"昨天","group":"08 时间表达","ipa":"[ftɕɪˈra]","ex":{"en":"Вчера мы долго гуляли по городу.","zh":"昨天我们在城里逛了很久。"}},{"en":"сейча́с","zh":"现在","group":"08 时间表达","ipa":"[sʲɪjˈtɕas]","ex":{"en":"Сейчас я очень занят, позвони мне позже.","zh":"我现在很忙，晚点给我打电话。"}},{"en":"пото́м","zh":"之后","group":"08 时间表达","ipa":"[pɐˈtom]","ex":{"en":"Сначала сделай уроки, потом иди гулять.","zh":"先做完作业，然后去散步。"}},{"en":"по́зже","zh":"稍后","group":"08 时间表达","ipa":"[ˈpoʐːə]","ex":{"en":"Я перезвоню тебе немного позже вечером.","zh":"我晚一点再给你回电话。"}},{"en":"ско́ро","zh":"很快","group":"08 时间表达","ipa":"[ˈskorə]","ex":{"en":"Наш поезд скоро прибудет на станцию.","zh":"我们的火车很快就到站。"}},{"en":"у́тро","zh":"早晨","group":"08 时间表达","ipa":"[ˈutrə]","ex":{"en":"Каждое утро я пью чашку кофе.","zh":"每天早上我喝一杯咖啡。"}},{"en":"день","zh":"白天","group":"08 时间表达","ipa":"[ˈdʲenʲ]","ex":{"en":"Целый день мы работали в саду.","zh":"我们一整天都在园子里干活。"}},{"en":"ве́чер","zh":"晚上","group":"08 时间表达","ipa":"[ˈvʲetɕɪr]","ex":{"en":"Вечером мы любим гулять в парке.","zh":"晚上我们喜欢在公园散步。"}},{"en":"ночь","zh":"夜晚","group":"08 时间表达","ipa":"[ˈnotɕ]","ex":{"en":"Ночью в лесу очень тихо и темно.","zh":"夜里森林里非常安静又黑暗。"}},{"en":"мину́та","zh":"分钟","group":"08 时间表达","ipa":"[mʲɪˈnutə]","ex":{"en":"Подожди меня всего одну минуту, пожалуйста.","zh":"请等我一下，就一分钟。"}},{"en":"час","zh":"小时","group":"08 时间表达","ipa":"[ˈtɕas]","ex":{"en":"Я ждал тебя здесь целый час.","zh":"我在这里等了你整整一个小时。"}},{"en":"неде́ля","zh":"星期","group":"08 时间表达","ipa":"[nʲɪˈdʲelʲə]","ex":{"en":"Через неделю мы уезжаем в отпуск.","zh":"一周后我们去度假。"}},{"en":"ме́сяц","zh":"月份","group":"08 时间表达","ipa":"[ˈmʲesʲɪts]","ex":{"en":"Этот месяц был очень трудным для нас.","zh":"这个月对我们来说非常艰难。"}},{"en":"год","zh":"年","group":"08 时间表达","ipa":"[ˈɡot]","ex":{"en":"В этом году зима была очень холодной.","zh":"今年冬天非常冷。"}},{"en":"вре́мя","zh":"时间","group":"08 时间表达","ipa":"[ˈvrʲemʲə]","ex":{"en":"У нас совсем нет времени на отдых.","zh":"我们完全没有时间休息。"}},{"en":"Кото́рый час?","zh":"现在几点？","group":"08 时间表达","ipa":"[kɐˈtorɨj ˈtɕas]","ex":{"en":"Извините, вы не подскажете, который час?","zh":"请问，您能告诉我现在几点吗？"}},{"en":"Сейча́с три часа́","zh":"现在三点了","group":"08 时间表达","ipa":"[sʲɪjˈtɕas ˈtrʲi tɕɪˈsa]","ex":{"en":"По-моему, сейчас уже ровно три часа.","zh":"我觉得现在已经正好三点。"}},{"en":"У меня́ нет вре́мени","zh":"我没时间","group":"08 时间表达","ipa":"[ʊ mʲɪˈnʲa ˈnʲet ˈvrʲemʲɪnʲɪ]","ex":{"en":"Извини, у меня сегодня совсем нет времени.","zh":"抱歉，我今天完全没有时间。"}},{"en":"У меня́ есть вре́мя","zh":"我有时间","group":"08 时间表达","ipa":"[ʊ mʲɪˈnʲa ˈjesʲtʲ ˈvrʲemʲə]","ex":{"en":"Не волнуйся, у меня есть время тебе помочь.","zh":"别担心，我有时间帮你。"}},{"en":"Во ско́лько?","zh":"（约在）几点？","group":"08 时间表达","ipa":"[vɐ ˈskolʲkə]","ex":{"en":"Скажите, пожалуйста, во сколько начинается концерт?","zh":"请告诉我，音乐会几点开始？"}},{"en":"понеде́льник","zh":"星期一","group":"09 星期·月份·季节","ipa":"[pənʲɪˈdʲelʲnʲɪk]","ex":{"en":"В понедельник у нас первое занятие.","zh":"星期一我们有第一节课。"}},{"en":"вто́рник","zh":"星期二","group":"09 星期·月份·季节","ipa":"[ˈftornʲɪk]","ex":{"en":"Во вто́рник мы обы́чно хо́дим в бассе́йн.","zh":"星期二我们通常去游泳池。"}},{"en":"среда́","zh":"星期三","group":"09 星期·月份·季节","ipa":"[srʲɪˈda]","ex":{"en":"В сре́ду у меня́ важная встре́ча.","zh":"星期三我有个重要的会面。"}},{"en":"четве́рг","zh":"星期四","group":"09 星期·月份·季节","ipa":"[tɕɪtˈvʲerk]","ex":{"en":"В четве́рг мы е́дем к ба́бушке в дере́вню.","zh":"星期四我们去乡下看奶奶。"}},{"en":"пя́тница","zh":"星期五","group":"09 星期·月份·季节","ipa":"[ˈpʲætʲnʲɪtsə]","ex":{"en":"В пя́тницу ве́чером мы идём в кино́.","zh":"星期五晚上我们去看电影。"}},{"en":"суббо́та","zh":"星期六","group":"09 星期·月份·季节","ipa":"[sʊˈbotə]","ex":{"en":"В суббо́ту я обы́чно отдыха́ю до́ма.","zh":"星期六我通常在家休息。"}},{"en":"воскресе́нье","zh":"星期日","group":"09 星期·月份·季节","ipa":"[vəskrʲɪˈsʲenʲjə]","ex":{"en":"В воскресе́нье вся семья́ обе́дает вме́сте.","zh":"星期天全家人一起吃饭。"}},{"en":"выходны́е","zh":"周末","group":"09 星期·月份·季节","ipa":"[vɨxɐdˈnɨjə]","ex":{"en":"На выходны́х мы лю́бим гуля́ть в па́рке.","zh":"周末我们喜欢在公园散步。"}},{"en":"весна́","zh":"春天","group":"09 星期·月份·季节","ipa":"[vʲɪˈsna]","ex":{"en":"Весна́ в э́том году́ пришла́ о́чень ра́но.","zh":"今年春天来得非常早。"}},{"en":"ле́то","zh":"夏天","group":"09 星期·月份·季节","ipa":"[ˈlʲetə]","ex":{"en":"Ле́том мы е́здим на мо́ре ка́ждый год.","zh":"每年夏天我们都去海边。"}},{"en":"о́сень","zh":"秋天","group":"09 星期·月份·季节","ipa":"[ˈosʲɪnʲ]","ex":{"en":"О́сенью в Москве́ ча́сто идёт дождь.","zh":"秋天莫斯科经常下雨。"}},{"en":"зима́","zh":"冬天","group":"09 星期·月份·季节","ipa":"[zʲɪˈma]","ex":{"en":"Зима́ здесь до́лгая и о́чень холо́дная.","zh":"这里的冬天漫长又非常寒冷。"}},{"en":"янва́рь","zh":"一月","group":"09 星期·月份·季节","ipa":"[jɪnˈvarʲ]","ex":{"en":"В январе́ у нас бу́дут зи́мние кани́кулы.","zh":"一月份我们有寒假。"}},{"en":"февра́ль","zh":"二月","group":"09 星期·月份·季节","ipa":"[fʲɪvˈralʲ]","ex":{"en":"Февра́ль — са́мый коро́ткий ме́сяц в году́.","zh":"二月是一年中最短的月份。"}},{"en":"март","zh":"三月","group":"09 星期·月份·季节","ipa":"[mart]","ex":{"en":"В ма́рте во́здух уже́ па́хнет весно́й.","zh":"三月里空气已经有了春天的气息。"}},{"en":"апре́ль","zh":"四月","group":"09 星期·月份·季节","ipa":"[ɐˈprʲelʲ]","ex":{"en":"В апре́ле в па́рке распуска́ются первы́е цветы́.","zh":"四月里公园里开出最早的花。"}},{"en":"май","zh":"五月","group":"09 星期·月份·季节","ipa":"[maj]","ex":{"en":"В ма́е уже́ о́чень тепло́ и со́лнечно.","zh":"五月已经很暖和，而且阳光很好。"}},{"en":"и́юнь","zh":"六月","group":"09 星期·月份·季节","ipa":"[ˈijʉnʲ]","ex":{"en":"В ию́не студе́нты сдаю́т после́дние экза́мены.","zh":"六月学生们参加最后的考试。"}},{"en":"и́юль","zh":"七月","group":"09 星期·月份·季节","ipa":"[ˈijʉlʲ]","ex":{"en":"В ию́ле мы пое́дем в Санкт-Петербу́рг.","zh":"七月我们去圣彼得堡。"}},{"en":"а́вгуст","zh":"八月","group":"09 星期·月份·季节","ipa":"[ˈavɡʊst]","ex":{"en":"В а́вгусте я обы́чно беру́ о́тпуск на неде́лю.","zh":"八月我通常请一周的假。"}},{"en":"сентя́брь","zh":"九月","group":"09 星期·月份·季节","ipa":"[sʲɪnʲˈtʲabrʲ]","ex":{"en":"В сентябре́ де́ти иду́т в шко́лу.","zh":"九月孩子们去上学。"}},{"en":"октя́брь","zh":"十月","group":"09 星期·月份·季节","ipa":"[ɐkˈtʲabrʲ]","ex":{"en":"В октябре́ в го́роде стано́вится прохла́дно.","zh":"十月城里变得凉爽起来。"}},{"en":"ноя́брь","zh":"十一月","group":"09 星期·月份·季节","ipa":"[nɐˈjabrʲ]","ex":{"en":"В ноябре́ ра́но темне́ет и ча́сто льёт дождь.","zh":"十一月天黑得早，还经常下雨。"}},{"en":"дека́брь","zh":"十二月","group":"09 星期·月份·季节","ipa":"[dʲɪˈkabrʲ]","ex":{"en":"В декабре́ мы пра́зднуем Но́вый год.","zh":"十二月我们庆祝新年。"}},{"en":"Како́й сего́дня день неде́ли?","zh":"今天星期几？","group":"09 星期·月份·季节","ipa":"[kɐˈkoj sʲɪˈvodnʲə dʲenʲ nʲɪˈdʲelʲɪ]","ex":{"en":"Сего́дня четве́рг, зна́чит, за́втра бу́дет пя́тница.","zh":"今天是星期四，那么明天就是星期五。"}},{"en":"Како́е сего́дня число́?","zh":"今天几号？","group":"09 星期·月份·季节","ipa":"[kɐˈkojə sʲɪˈvodnʲə tɕɪˈslo]","ex":{"en":"Сего́дня восьмо́е декабря́, а за́втра девя́тое.","zh":"今天是十二月八号，明天是九号。"}},{"en":"пого́да","zh":"天气","group":"10 天气","ipa":"[pɐˈɡodə]","ex":{"en":"Сего́дня пого́да прекра́сная, дава́й пойдём гуля́ть.","zh":"今天天气很好，我们去散步吧。"}},{"en":"хо́лодно","zh":"冷","group":"10 天气","ipa":"[ˈxolədnə]","ex":{"en":"На у́лице сего́дня о́чень хо́лодно, наде́нь ша́пку.","zh":"今天外面很冷，戴上帽子吧。"}},{"en":"жа́рко","zh":"热","group":"10 天气","ipa":"[ˈʐarkə]","ex":{"en":"Ле́том в э́том го́роде быва́ет о́чень жа́рко.","zh":"夏天这个城市会非常热。"}},{"en":"тепло́","zh":"暖和","group":"10 天气","ipa":"[tʲɪˈplo]","ex":{"en":"Сего́дня тепло́, мо́жно идти́ без ку́ртки.","zh":"今天很暖和，可以不穿外套出门。"}},{"en":"прохла́дно","zh":"凉爽","group":"10 天气","ipa":"[prɐˈxladnə]","ex":{"en":"Ве́чером на бе́реге мо́ря дово́льно прохла́дно.","zh":"傍晚海边相当凉爽。"}},{"en":"дождь","zh":"雨","group":"10 天气","ipa":"[doɕː]","ex":{"en":"У́тром был си́льный дождь, поэ́тому я взял зонт.","zh":"早上下了大雨，所以我带了伞。"}},{"en":"снег","zh":"雪","group":"10 天气","ipa":"[sʲnʲek]","ex":{"en":"Но́чью вы́пал пе́рвый снег, и всё ста́ло бе́лым.","zh":"夜里下了第一场雪，一切都变白了。"}},{"en":"ве́тер","zh":"风","group":"10 天气","ipa":"[ˈvʲetʲɪr]","ex":{"en":"Сего́дня на у́лице си́льный ве́тер, закро́й окно́.","zh":"今天外面风很大，把窗户关上。"}},{"en":"тума́н","zh":"雾","group":"10 天气","ipa":"[tʊˈman]","ex":{"en":"Из-за густо́го тума́на самолёты не лета́ют.","zh":"因为浓雾，飞机停飞了。"}},{"en":"со́лнечно","zh":"晴天","group":"10 天气","ipa":"[ˈsolnʲɪtɕnə]","ex":{"en":"За́втра бу́дет со́лнечно и дово́льно тепло́.","zh":"明天会是晴天，而且相当暖和。"}},{"en":"о́блачно","zh":"多云","group":"10 天气","ipa":"[ˈoblətɕnə]","ex":{"en":"Сего́дня о́блачно, но дождя́, ка́жется, не бу́дет.","zh":"今天多云，但好像不会下雨。"}},{"en":"гра́дус","zh":"度","group":"10 天气","ipa":"[ˈɡradʊs]","ex":{"en":"На у́лице ми́нус де́сять гра́дусов, о́чень хо́лодно.","zh":"外面零下十度，非常冷。"}},{"en":"зонт","zh":"雨伞","group":"10 天气","ipa":"[zont]","ex":{"en":"Не забу́дь взять зонт, ве́чером бу́дет дождь.","zh":"别忘了带伞，晚上会下雨。"}},{"en":"Мне жа́рко","zh":"我很热","group":"10 天气","ipa":"[mnʲe ˈʐarkə]","ex":{"en":"Я снял ку́ртку, потому́ что мне ста́ло жа́рко.","zh":"我脱了外套，因为我觉得热了。"}},{"en":"Кака́я сего́дня пого́да?","zh":"今天天气怎么样？","group":"10 天气","ipa":"[kɐˈkajə sʲɪˈvodnʲə pɐˈɡodə]","ex":{"en":"Пого́да сего́дня про́сто чуде́сная, пойдём гуля́ть.","zh":"今天天气简直太好了，我们去散步吧。"}},{"en":"Идёт дождь","zh":"下雨了","group":"10 天气","ipa":"[ɪˈdʲɵt doɕː]","ex":{"en":"Смотри́, на у́лице дождь, оста́немся лу́чше до́ма.","zh":"看，外面下雨了，我们还是待在家里吧。"}},{"en":"Идёт снег","zh":"下雪了","group":"10 天气","ipa":"[ɪˈdʲɵt sʲnʲek]","ex":{"en":"Посмотри́ в окно́: на у́лице идёт снег.","zh":"看看窗外：外面下雪了。"}},{"en":"Ско́лько сего́дня гра́дусов?","zh":"今天多少度？","group":"10 天气","ipa":"[ˈskolʲkə sʲɪˈvodnʲə ˈɡradʊsəf]","ex":{"en":"На у́лице всего́ пять гра́дусов, одева́йся тепле́е.","zh":"外面只有五度，穿暖一点。"}},{"en":"Я мёрзну","zh":"我很冷","group":"10 天气","ipa":"[ja ˈmʲɵrznʊ]","ex":{"en":"На́до идти́ домо́й, я уже́ о́чень мёрзну.","zh":"该回家了，我已经很冷了。"}},{"en":"меню́","zh":"菜单","group":"11 餐厅·点餐","ipa":"[mʲɪˈnʲu]","ex":{"en":"Официа́нт принёс нам меню́ на двух языка́х.","zh":"服务员给我们拿来了两种语言的菜单。"}},{"en":"сто́лик на двои́х","zh":"两人桌","group":"11 餐厅·点餐","ipa":"[ˈstolʲɪk nə dvɐˈix]","ex":{"en":"Мы хоти́м сто́лик на двои́х у окна́.","zh":"我们想要一张靠窗的两人桌。"}},{"en":"зака́з","zh":"点单","group":"11 餐厅·点餐","ipa":"[zɐˈkas]","ex":{"en":"Ваш зака́з бу́дет гото́в че́рез де́сять мину́т.","zh":"您的点单将在十分钟后做好。"}},{"en":"официа́нт","zh":"服务员","group":"11 餐厅·点餐","ipa":"[ɐfʲɪtsɨˈant]","ex":{"en":"Официа́нт бы́стро принёс нам горя́чий чай.","zh":"服务员很快给我们端来了热茶。"}},{"en":"счёт","zh":"账单","group":"11 餐厅·点餐","ipa":"[ɕːɵt]","ex":{"en":"Принеси́те, пожа́луйста, счёт, мы уже́ зако́нчили.","zh":"请把账单拿来，我们已经吃完了。"}},{"en":"ча́евые","zh":"小费","group":"11 餐厅·点餐","ipa":"[ˈtɕæjɪvɨjə]","ex":{"en":"В Росси́и ча́сто оставля́ют ча́евые официа́нту.","zh":"在俄罗斯人们常给服务员小费。"}},{"en":"Прия́тного аппети́та","zh":"祝好胃口","group":"11 餐厅·点餐","ipa":"[prʲɪˈjatnəvə ɐpʲɪˈtʲitə]","ex":{"en":"Всё гото́во, сади́тесь за стол и ку́шайте.","zh":"都准备好了，坐下来吃吧。"}},{"en":"вку́сно","zh":"好吃","group":"11 餐厅·点餐","ipa":"[ˈfkusnə]","ex":{"en":"Э́тот суп о́чень вку́сный, попро́буй обяза́тельно.","zh":"这个汤很好吃，你一定要尝尝。"}},{"en":"на здоро́вье","zh":"请慢用","group":"11 餐厅·点餐","ipa":"[nə zdɐˈrovʲjə]","ex":{"en":"Е́шьте на здоро́вье, у нас ещё мно́го еды́.","zh":"请慢用，我们还有很多吃的。"}},{"en":"бе́з льда","zh":"不加冰","group":"11 餐厅·点餐","ipa":"[bʲez lʲda]","ex":{"en":"Да́йте мне, пожа́луйста, во́ду без льда.","zh":"请给我一杯不加冰的水。"}},{"en":"без о́строго","zh":"不要辣","group":"11 餐厅·点餐","ipa":"[bʲɪz ˈostrəvə]","ex":{"en":"Я хочу́ суп без о́строго, е́сли мо́жно.","zh":"如果可以的话，我想要不辣的汤。"}},{"en":"без со́ли","zh":"不放盐","group":"11 餐厅·点餐","ipa":"[bʲɪs ˈsolʲɪ]","ex":{"en":"Врач сказа́л есть всё без со́ли.","zh":"医生说要吃不放盐的食物。"}},{"en":"о́стрый","zh":"辣的","group":"11 餐厅·点餐","ipa":"[ˈostrɨj]","ex":{"en":"Э́тот со́ус сли́шком о́стрый, да́йте, пожа́луйста, друго́й.","zh":"这个酱太辣了，请换一个。"}},{"en":"вегетариа́нец / вегетариа́нка","zh":"素食者（男／女）","group":"11 餐厅·点餐","ipa":"[vʲɪɡʲɪtərʲɪˈanʲɪts / vʲɪɡʲɪtərʲɪˈankə]","ex":{"en":"Мой брат вегетариа́нец, он не ест мя́со.","zh":"我哥哥是素食者，他不吃肉。"}},{"en":"аллерги́я","zh":"过敏","group":"11 餐厅·点餐","ipa":"[ɐlʲɪrˈɡʲijə]","ex":{"en":"У меня́ аллерги́я на оре́хи и молоко́.","zh":"我对坚果和牛奶过敏。"}},{"en":"Меню́, пожа́луйста","zh":"请给我菜单","group":"11 餐厅·点餐","ipa":"[mʲɪˈnʲu pɐˈʐalʊstə]","ex":{"en":"Мы се́ли за сто́лик у окна́ и подозва́ли официа́нта.","zh":"我们坐在窗边的桌子旁，叫来了服务员。"}},{"en":"Что вы посове́туете?","zh":"您有什么推荐？","group":"11 餐厅·点餐","ipa":"[ʂto vɨ pəsɐˈvʲetʊjɪtʲe]","ex":{"en":"Скажи́те, что вку́сного есть в ва́шем рестора́не?","zh":"请问您这家餐厅有什么好吃的？"}},{"en":"Я хочу́ заказа́ть…","zh":"我想点……","group":"11 餐厅·点餐","ipa":"[ja xɐˈtɕu zəkɐˈzatʲ]","ex":{"en":"Дава́йте зака́жем сала́т, суп и горя́чее.","zh":"我们点沙拉、汤和热菜吧。"}},{"en":"Счёт, пожа́луйста","zh":"请结账","group":"11 餐厅·点餐","ipa":"[ɕːɵt pɐˈʐalʊstə]","ex":{"en":"Мы уже́ пое́ли, мо́жно попроси́ть счёт.","zh":"我们已经吃完了，可以叫结账了。"}},{"en":"Мо́жно плати́ть ка́ртой?","zh":"可以刷卡吗？","group":"11 餐厅·点餐","ipa":"[ˈmoʐnə plɐˈtʲitʲ ˈkartəj]","ex":{"en":"У вас мо́жно расплати́ться банко́вской ка́ртой?","zh":"你们这里可以用银行卡付款吗？"}},{"en":"вода́","zh":"水","group":"12 食物·饮品","ipa":"[vɐˈda]","ex":{"en":"Принеси́те, пожа́луйста, буты́лку воды́ без га́за.","zh":"请拿一瓶不带气的矿泉水。"}},{"en":"чай","zh":"茶","group":"12 食物·饮品","ipa":"[tɕaj]","ex":{"en":"Я пью чай с молоко́м ка́ждое у́тро.","zh":"我每天早上喝加牛奶的茶。"}},{"en":"ко́фе","zh":"咖啡","group":"12 食物·饮品","ipa":"[ˈkofʲɪ]","ex":{"en":"Он заказа́л кре́пкий ко́фе и кусо́к то́рта.","zh":"他点了浓咖啡和一块蛋糕。"}},{"en":"сок","zh":"果汁","group":"12 食物·饮品","ipa":"[sok]","ex":{"en":"Де́ти лю́бят я́блочный сок и све́жие фру́кты.","zh":"孩子们喜欢苹果汁和新鲜水果。"}},{"en":"молоко́","zh":"牛奶","group":"12 食物·饮品","ipa":"[məlɐˈko]","ex":{"en":"Купи́, пожа́луйста, литр молока́ в магази́не.","zh":"请在商店买一升牛奶。"}},{"en":"пи́во","zh":"啤酒","group":"12 食物·饮品","ipa":"[ˈpʲivə]","ex":{"en":"Ве́чером мы вы́пили по буты́лке пи́ва.","zh":"晚上我们各喝了一瓶啤酒。"}},{"en":"вино́","zh":"葡萄酒","group":"12 食物·饮品","ipa":"[vʲɪˈno]","ex":{"en":"Э́то кра́сное вино́ хорошо́ подхо́дит к мя́су.","zh":"这款红葡萄酒配肉很合适。"}},{"en":"хлеб","zh":"面包","group":"12 食物·饮品","ipa":"[xlʲep]","ex":{"en":"Я купи́л све́жий хлеб в магази́не.","zh":"我在商店买了新鲜的面包。"}},{"en":"суп","zh":"汤","group":"12 食物·饮品","ipa":"[sup]","ex":{"en":"На обе́д мы е́ли горя́чий суп.","zh":"午饭我们喝了热汤。"}},{"en":"мя́со","zh":"肉","group":"12 食物·饮品","ipa":"[ˈmʲasə]","ex":{"en":"В э́том блю́де мно́го вку́сного мя́са.","zh":"这道菜里有很多好吃的肉。"}},{"en":"ры́ба","zh":"鱼","group":"12 食物·饮品","ipa":"[ˈrɨbə]","ex":{"en":"Я люблю́ ры́бу с овоща́ми и ри́сом.","zh":"我喜欢配着蔬菜和米饭吃鱼。"}},{"en":"ку́рица","zh":"鸡肉","group":"12 食物·饮品","ipa":"[ˈkurʲɪtsə]","ex":{"en":"Ма́ма гото́вит ку́рицу с овоща́ми на у́жин.","zh":"妈妈在做蔬菜鸡肉当晚饭。"}},{"en":"рис","zh":"米饭","group":"12 食物·饮品","ipa":"[rʲis]","ex":{"en":"К у́жину я сва́рю рис и суп.","zh":"晚饭我要煮米饭和汤。"}},{"en":"лапша́","zh":"面条","group":"12 食物·饮品","ipa":"[lɐˈpʂa]","ex":{"en":"Он заказа́л лапшу́ с мя́сом и о́вощами.","zh":"他点了肉蔬面条。"}},{"en":"яйцо́","zh":"鸡蛋","group":"12 食物·饮品","ipa":"[jɪjˈtso]","ex":{"en":"На за́втрак я съел два яйца́ и хлеб.","zh":"早餐我吃了两个鸡蛋和面包。"}},{"en":"сала́т","zh":"沙拉","group":"12 食物·饮品","ipa":"[sɐˈlat]","ex":{"en":"Мы заказа́ли сала́т, суп и горя́чее.","zh":"我们点了沙拉、汤和热菜。"}},{"en":"сыр","zh":"奶酪","group":"12 食物·饮品","ipa":"[sɨr]","ex":{"en":"Она́ лю́бит бутербро́д с сы́ром на за́втрак.","zh":"她早餐喜欢吃夹奶酪的三明治。"}},{"en":"десе́рт","zh":"甜点","group":"12 食物·饮品","ipa":"[dʲɪˈsʲert]","ex":{"en":"На десе́рт мы взя́ли моро́женое и чай.","zh":"甜点我们点了冰淇淋和茶。"}},{"en":"моро́женое","zh":"冰淇淋","group":"12 食物·饮品","ipa":"[mɐˈroʐɨnəjə]","ex":{"en":"Де́ти о́чень лю́бят моро́женое в жа́ркий день.","zh":"天热时孩子们非常喜欢吃冰淇淋。"}},{"en":"са́хар","zh":"糖","group":"12 食物·饮品","ipa":"[ˈsaxər]","ex":{"en":"Я пью чай без са́хара и без молока́.","zh":"我喝茶不加糖也不加牛奶。"}},{"en":"соль","zh":"盐","group":"12 食物·饮品","ipa":"[solʲ]","ex":{"en":"Переда́й мне, пожа́луйста, соль и пе́рец.","zh":"请把盐和胡椒递给我。"}},{"en":"до́рого","zh":"贵","group":"13 购物","ipa":"[ˈdorəvə]","ex":{"en":"В э́том магази́не всё о́чень до́рого.","zh":"这家商店里东西都很贵。"}},{"en":"де́шево","zh":"便宜","group":"13 购物","ipa":"[ˈdʲeʂɨvə]","ex":{"en":"Зимо́й ово́щи и фру́кты здесь совсе́м де́шево.","zh":"冬天这里的蔬菜和水果非常便宜。"}},{"en":"ски́дка","zh":"折扣","group":"13 购物","ipa":"[ˈskʲitkə]","ex":{"en":"На э́тот сви́тер сейча́с больша́я ски́дка.","zh":"这件毛衣现在有很大的折扣。"}},{"en":"разме́р","zh":"尺码","group":"13 购物","ipa":"[rɐzˈmʲer]","ex":{"en":"Э́то пла́тье мне ма́ло, ну́жен друго́й разме́р.","zh":"这条连衣裙我穿小了，需要别的尺码。"}},{"en":"цвет","zh":"颜色","group":"13 购物","ipa":"[tsvʲet]","ex":{"en":"Мне о́чень нра́вится э́тот я́ркий цвет.","zh":"我很喜欢这个鲜艳的颜色。"}},{"en":"друго́й разме́р","zh":"其他尺码","group":"13 购物","ipa":"[drʊˈɡoj rɐzˈmʲer]","ex":{"en":"Э́та руба́шка велика́, да́йте, пожа́луйста, друго́й разме́р.","zh":"这件衬衫太大，请给我另一个尺码。"}},{"en":"приме́рить","zh":"试穿","group":"13 购物","ipa":"[prʲɪˈmʲerʲɪtʲ]","ex":{"en":"Я хочу́ приме́рить э́ти брю́ки пе́ред поку́пкой.","zh":"我想在买之前试穿这条裤子。"}},{"en":"приме́рочная","zh":"试衣间","group":"13 购物","ipa":"[prʲɪˈmʲerətɕnəjə]","ex":{"en":"Приме́рочная нахо́дится в конце́ э́того за́ла.","zh":"试衣间在这个大厅的尽头。"}},{"en":"ка́сса","zh":"收银台","group":"13 购物","ipa":"[ˈkasə]","ex":{"en":"Плати́те, пожа́луйста, на ка́ссе у вы́хода.","zh":"请在出口处的收银台付款。"}},{"en":"чек","zh":"小票","group":"13 购物","ipa":"[tɕek]","ex":{"en":"Пожа́луйста, сохрани́те чек, ина́че возвра́т невозмо́жен.","zh":"请保留小票，否则无法退货。"}},{"en":"нали́чные","zh":"现金","group":"13 购物","ipa":"[nɐˈlʲitɕnɨjə]","ex":{"en":"Скажи́те, вы пла́тите ка́ртой и́ли нали́чными?","zh":"请问，您刷卡还是付现金？"}},{"en":"ка́рта","zh":"银行卡","group":"13 购物","ipa":"[ˈkartə]","ex":{"en":"Я забы́л ка́рту до́ма, поэ́тому заплачу́ нали́чными.","zh":"我把银行卡忘在家里了，所以付现金。"}},{"en":"возвра́т","zh":"退货","group":"13 购物","ipa":"[vɐzˈvrat]","ex":{"en":"Возвра́т това́ра возмо́жен в тече́ние четы́рнадцати дней.","zh":"商品可在十四天内退货。"}},{"en":"подхо́дит","zh":"合适","group":"13 购物","ipa":"[pɐtˈxodʲɪt]","ex":{"en":"Э́тот разме́р мне о́чень хорошо́ подхо́дит.","zh":"这个尺码很适合我。"}},{"en":"упакова́ть","zh":"包装","group":"13 购物","ipa":"[ʊpəkɐˈvatʲ]","ex":{"en":"Прошу́ вас упакова́ть э́тот пода́рок в бума́гу.","zh":"请您把这个礼物用纸包起来。"}},{"en":"Ско́лько э́то сто́ит?","zh":"这个多少钱？","group":"13 购物","ipa":"[ˈskolʲkə ˈetə ˈstoɪt]","ex":{"en":"Извини́те, скажи́те, ско́лько сто́ит э́та су́мка?","zh":"对不起，请问这个包多少钱？"}},{"en":"Мо́жно подеше́вле?","zh":"能便宜点吗？","group":"13 购物","ipa":"[ˈmoʐnə pədʲɪˈʂɛvlʲɪ]","ex":{"en":"Скажи́те продавцу́, что хоти́те купи́ть подеше́вле.","zh":"告诉卖家你想买便宜一点的。"}},{"en":"Я то́лько смотри́ю","zh":"我只是看看","group":"13 购物","ipa":"[ja ˈtolʲkə smɐˈtrʲu]","ex":{"en":"Спаси́бо, мне ничего́ не ну́жно, я про́сто смотрю́.","zh":"谢谢，我什么都不需要，我只是看看。"}},{"en":"Мо́жно приме́рить?","zh":"可以试穿吗？","group":"13 购物","ipa":"[ˈmoʐnə prʲɪˈmʲerʲɪtʲ]","ex":{"en":"Скажи́те, пожа́луйста, где мо́жно приме́рить э́ту ю́бку?","zh":"请问，这条裙子在哪里可以试穿？"}},{"en":"Я возьму́ э́то","zh":"我买这个","group":"13 购物","ipa":"[ja vɐzʲˈmu ˈetə]","ex":{"en":"Мне нра́вится, поэ́тому я возьму́ э́тот сви́тер.","zh":"我喜欢，所以我要买这件毛衣。"}},{"en":"кра́сный","zh":"红色","group":"14 颜色","ipa":"[ˈkrasnɨj]","ex":{"en":"Она́ купи́ла краси́вое кра́сное пла́тье на пра́здник.","zh":"她买了一条漂亮的红色连衣裙过节。"}},{"en":"зелёный","zh":"绿色","group":"14 颜色","ipa":"[zʲɪˈlʲɵnɨj]","ex":{"en":"Мне о́чень нра́вится э́тот зелёный шарф.","zh":"我很喜欢这条绿色围巾。"}},{"en":"си́ний","zh":"蓝色","group":"14 颜色","ipa":"[ˈsʲinʲɪj]","ex":{"en":"Он но́сит си́нюю руба́шку на рабо́ту ка́ждый день.","zh":"他每天穿蓝色衬衫去上班。"}},{"en":"голубо́й","zh":"浅蓝色","group":"14 颜色","ipa":"[ɡəlʊˈboj]","ex":{"en":"Не́бо сего́дня о́чень голубо́е и я́сное.","zh":"今天的天空非常浅蓝而明朗。"}},{"en":"жёлтый","zh":"黄色","group":"14 颜色","ipa":"[ˈʐoltɨj]","ex":{"en":"О́сенью ли́стья на дере́вьях стано́вятся жёлтыми.","zh":"秋天树上树叶变黄。"}},{"en":"бе́лый","zh":"白色","group":"14 颜色","ipa":"[ˈbʲelɨj]","ex":{"en":"Сего́дня она́ наде́ла бе́лое ле́тнее пла́тье на прогу́лку.","zh":"今天她穿上白色的夏装连衣裙去散步。"}},{"en":"чёрный","zh":"黑色","group":"14 颜色","ipa":"[ˈtɕornɨj]","ex":{"en":"На нём чёрная ку́ртка и тёмные брю́ки.","zh":"他穿了一件黑色外套和深色裤子。"}},{"en":"се́рый","zh":"灰色","group":"14 颜色","ipa":"[ˈsʲerɨj]","ex":{"en":"Сего́дня не́бо се́рое, и идёт ме́лкий дождь.","zh":"今天天空灰蒙蒙的，下着小雨。"}},{"en":"ора́нжевый","zh":"橙色","group":"14 颜色","ipa":"[ɐˈranʐɨvɨj]","ex":{"en":"Она́ вы́брала ора́нжевый шарф к своему́ пальто́.","zh":"她选了一条橙色围巾配自己的大衣。"}},{"en":"ро́зовый","zh":"粉色","group":"14 颜色","ipa":"[ˈrozəvɨj]","ex":{"en":"Де́вочке подари́ли краси́вое ро́зовое пла́тье на пра́здник.","zh":"有人送给小女孩一条漂亮的粉色连衣裙过节。"}},{"en":"кори́чневый","zh":"棕色","group":"14 颜色","ipa":"[kɐˈrʲitɕnʲɪvɨj]","ex":{"en":"Э́тот кори́чневый реме́нь подхо́дит к мои́м ту́флям.","zh":"这条棕色腰带很配我的鞋。"}},{"en":"фиоле́товый","zh":"紫色","group":"14 颜色","ipa":"[fʲɪɐˈlʲetəvɨj]","ex":{"en":"Фиоле́товые цветы́ расту́т у на́шего до́ма.","zh":"紫色的花长在我们家旁边。"}},{"en":"золото́й","zh":"金色","group":"14 颜色","ipa":"[zəlɐˈtoj]","ex":{"en":"У неё золото́е кольцо́ на руке́.","zh":"她手上戴着一枚金戒指。"}},{"en":"серебря́ный","zh":"银色","group":"14 颜色","ipa":"[sʲɪrʲɪˈbrʲanɨj]","ex":{"en":"Она́ но́сит серебря́ный брасле́т на пра́вой руке́.","zh":"她右手上戴着银手镯。"}},{"en":"руба́шка","zh":"衬衫","group":"15 服饰·配件","ipa":"[rʊˈbaʂkə]","ex":{"en":"Э́та бе́лая руба́шка мне немно́го велика́ в плеча́х.","zh":"这件白衬衫肩部有点大。"}},{"en":"футбо́лка","zh":"T恤","group":"15 服饰·配件","ipa":"[fʊtˈbolkə]","ex":{"en":"Ле́том я ношу́ то́лько лёгкие футбо́лки и шо́рты.","zh":"夏天我只穿轻薄的T恤和短裤。"}},{"en":"брю́ки","zh":"长裤","group":"15 服饰·配件","ipa":"[ˈbrʲukʲɪ]","ex":{"en":"Э́ти чёрные брю́ки о́чень удо́бные и недоро́гие.","zh":"这条黑裤子很舒服也不贵。"}},{"en":"джи́нсы","zh":"牛仔裤","group":"15 服饰·配件","ipa":"[ˈdʐɨnsɨ]","ex":{"en":"Он всегда́ ходит в ста́рых си́них джи́нсах.","zh":"他总是穿着旧的蓝色牛仔裤。"}},{"en":"ю́бка","zh":"裙子","group":"15 服饰·配件","ipa":"[ˈjupkə]","ex":{"en":"Она́ купи́ла коро́ткую ле́тнюю ю́бку на ры́нке.","zh":"她在市场上买了一条夏天穿的短裙。"}},{"en":"пла́тье","zh":"连衣裙","group":"15 服饰·配件","ipa":"[ˈplatʲjə]","ex":{"en":"Э́то дли́нное пла́тье о́чень краси́вое, но доро́гое.","zh":"这条长连衣裙很漂亮，但很贵。"}},{"en":"ку́ртка","zh":"外套","group":"15 服饰·配件","ipa":"[ˈkurtkə]","ex":{"en":"Зимо́й я ношу́ тёплую ку́ртку и ша́пку.","zh":"冬天我穿暖和的外套和帽子。"}},{"en":"пальто́","zh":"大衣","group":"15 服饰·配件","ipa":"[pɐlʲˈto]","ex":{"en":"Э́то дли́нное пальто́ хорошо́ подхо́дит к ша́пке.","zh":"这件长大衣很配这顶帽子。"}},{"en":"о́бувь","zh":"鞋","group":"15 服饰·配件","ipa":"[ˈobʊfʲ]","ex":{"en":"В э́том магази́не продаётся хоро́шая зи́мняя о́бувь.","zh":"这家商店出售优质的冬季鞋。"}},{"en":"кроссо́вки","zh":"运动鞋","group":"15 服饰·配件","ipa":"[krɐˈsofkʲɪ]","ex":{"en":"Я хожу́ в кроссо́вках да́же холодно́й зимо́й.","zh":"即使寒冷的冬天我也穿运动鞋。"}},{"en":"носки́","zh":"袜子","group":"15 服饰·配件","ipa":"[nɐˈskʲi]","ex":{"en":"Он подари́л мне тёплые носки́ на Но́вый год.","zh":"他新年送了我一双暖和的袜子。"}},{"en":"ша́пка","zh":"帽子","group":"15 服饰·配件","ipa":"[ˈʂapkə]","ex":{"en":"На у́лице хо́лодно, наде́нь ша́пку и перча́тки.","zh":"外面很冷，戴上帽子和手套。"}},{"en":"шарф","zh":"围巾","group":"15 服饰·配件","ipa":"[ʂarf]","ex":{"en":"Она́ связа́ла тёплый шарф для мла́дшего бра́та.","zh":"她给弟弟织了一条暖和的围巾。"}},{"en":"перча́тки","zh":"手套","group":"15 服饰·配件","ipa":"[pʲɪrˈtɕatkʲɪ]","ex":{"en":"Я забы́л перча́тки до́ма и о́чень замёрз.","zh":"我把手套忘在家里，冻得够呛。"}},{"en":"очки́","zh":"眼镜","group":"15 服饰·配件","ipa":"[ɐtɕˈkʲi]","ex":{"en":"Он но́сит очки́, потому́ что пло́хо ви́дит.","zh":"他戴眼镜，因为视力不好。"}},{"en":"часы́","zh":"手表","group":"15 服饰·配件","ipa":"[tɕɪˈsɨ]","ex":{"en":"Э́ти часы́ подари́л мне оте́ц на день рожде́ния.","zh":"这块手表是父亲送我的生日礼物。"}},{"en":"су́мка","zh":"包","group":"15 服饰·配件","ipa":"[ˈsumkə]","ex":{"en":"Я положи́ла клю́чи и телефо́н в су́мку.","zh":"我把钥匙和手机放进包里。"}},{"en":"рюкза́к","zh":"背包","group":"15 服饰·配件","ipa":"[rʲʊˈkzak]","ex":{"en":"В рюкзаке́ лежа́т кни́ги, тетра́ди и ноутбу́к.","zh":"背包里放着书、本子和笔记本电脑。"}},{"en":"кошелёк","zh":"钱包","group":"15 服饰·配件","ipa":"[kəʂɨˈlʲɵk]","ex":{"en":"Я потеря́л кошелёк в авто́бусе вчера́ ве́чером.","zh":"昨天晚上我在公交车上丢了钱包。"}},{"en":"реме́нь","zh":"腰带","group":"15 服饰·配件","ipa":"[rʲɪˈmʲenʲ]","ex":{"en":"Мне пришло́сь купи́ть но́вый реме́нь к брю́кам.","zh":"我只好给这条裤子买了一条新腰带。"}},{"en":"нале́во","zh":"向左","group":"16 问路·指路","ipa":"[nɐˈlʲevə]","ex":{"en":"Иди́те пря́мо, а пото́м поверни́те нале́во.","zh":"一直走，然后向左转。"}},{"en":"напра́во","zh":"向右","group":"16 问路·指路","ipa":"[nɐˈpravə]","ex":{"en":"На пе́рвом перекрёстке поверни́те напра́во и иди́те пря́мо.","zh":"在第一个十字路口向右转，然后一直走。"}},{"en":"пря́мо","zh":"直走","group":"16 问路·指路","ipa":"[ˈprʲamə]","ex":{"en":"Иди́те пря́мо, и вы уви́дите большо́й музе́й.","zh":"一直走，您就会看到一座大博物馆。"}},{"en":"перекрёсток","zh":"十字路口","group":"16 问路·指路","ipa":"[pʲɪrʲɪˈkrʲɵstək]","ex":{"en":"Поверните направо на следующем перекрёстке и идите прямо.","zh":"请在下一个十字路口向右转，然后一直往前走。"}},{"en":"светофо́р","zh":"红绿灯","group":"16 问路·指路","ipa":"[svʲɪtɐˈfor]","ex":{"en":"Переходите дорогу только тогда, когда светофор станет зелёным.","zh":"只有当红绿灯变绿时，你才能过马路。"}},{"en":"остано́вка","zh":"公交车站","group":"16 问路·指路","ipa":"[ɐstɐˈnofkə]","ex":{"en":"Ближайшая автобусная остановка находится в двух минутах ходьбы.","zh":"最近的公交车站步行两分钟就到。"}},{"en":"ста́нция","zh":"车站","group":"16 问路·指路","ipa":"[ˈstantsɨjə]","ex":{"en":"Мы вышли на станции метро и пошли к выходу.","zh":"我们在地铁站下车，然后走向出口。"}},{"en":"напро́тив","zh":"在对面","group":"16 问路·指路","ipa":"[nɐˈprotʲɪf]","ex":{"en":"Аптека находится напротив нашего дома, через дорогу.","zh":"药店在我们家对面，就在马路另一边。"}},{"en":"ря́дом","zh":"在旁边","group":"16 问路·指路","ipa":"[ˈrʲadəm]","ex":{"en":"Магазин совсем рядом, можно дойти пешком за пять минут.","zh":"商店就在旁边，步行五分钟就能到。"}},{"en":"бли́зко","zh":"很近","group":"16 问路·指路","ipa":"[ˈblʲiskə]","ex":{"en":"Отсюда до вокзала совсем близко, минут десять пешком.","zh":"从这里到火车站很近，步行大约十分钟。"}},{"en":"далеко́","zh":"很远","group":"16 问路·指路","ipa":"[dəlʲɪˈko]","ex":{"en":"Отель находится далеко от центра, придётся ехать на такси.","zh":"酒店离市中心很远，得打车过去。"}},{"en":"доро́га","zh":"路","group":"16 问路·指路","ipa":"[dɐˈroɡə]","ex":{"en":"Эта дорога ведёт прямо к аэропорту.","zh":"这条路直通机场。"}},{"en":"у́лица","zh":"街道","group":"16 问路·指路","ipa":"[ˈulʲɪtsə]","ex":{"en":"Наша улица очень тихая и зелёная летом.","zh":"我们这条街夏天非常安静，绿意盎然。"}},{"en":"а́дрес","zh":"地址","group":"16 问路·指路","ipa":"[ˈadrʲɪs]","ex":{"en":"Напишите, пожалуйста, адрес гостиницы на этом листке.","zh":"请把酒店的地址写在这张纸上。"}},{"en":"ми́мо","zh":"经过","group":"16 问路·指路","ipa":"[ˈmʲimə]","ex":{"en":"Автобус прошёл мимо остановки и не остановился.","zh":"公交车驶过车站却没有停。"}},{"en":"Как пройти́ к…?","zh":"去……怎么走？","group":"16 问路·指路","ipa":"[kak prɐjˈtʲi k]","ex":{"en":"Извините, как пройти к ближайшей аптеке?","zh":"请问，去最近的药店怎么走？"}},{"en":"Где нахо́дится…?","zh":"……在哪里？","group":"16 问路·指路","ipa":"[ɡdʲe nɐˈxodʲɪtsə]","ex":{"en":"Скажите, пожалуйста, где находится городской музей?","zh":"请问，市博物馆在哪里？"}},{"en":"Иди́те пря́мо","zh":"请直走","group":"16 问路·指路","ipa":"[ɪˈdʲitʲe ˈprʲamə]","ex":{"en":"Идите прямо до конца улицы, потом поверните направо.","zh":"一直走到这条街的尽头，然后向右转。"}},{"en":"Поверни́те нале́во","zh":"请向左转","group":"16 问路·指路","ipa":"[pəvʲɪrˈnʲitʲe nɐˈlʲevə]","ex":{"en":"Поверните налево у банка и увидите наш офис.","zh":"在银行那里向左转，就能看到我们的办公室。"}},{"en":"Где ближа́йшая остано́вка?","zh":"最近的车站在哪？","group":"16 问路·指路","ipa":"[ɡdʲe blʲɪˈʐajʂəjə ɐstɐˈnofkə]","ex":{"en":"Простите, скажите, где ближайшая остановка автобуса?","zh":"不好意思，请问最近的公交车站在哪里？"}},{"en":"авто́бус","zh":"公交车","group":"17 交通工具","ipa":"[ɐfˈtobʊs]","ex":{"en":"Мы поедем в центр на автобусе, а не на метро.","zh":"我们坐公交车去市中心，不坐地铁。"}},{"en":"трамва́й","zh":"有轨电车","group":"17 交通工具","ipa":"[trɐmˈvaj]","ex":{"en":"Старый трамвай медленно едет по узкой улице.","zh":"老式有轨电车沿着狭窄的街道慢慢行驶。"}},{"en":"тролле́йбус","zh":"无轨电车","group":"17 交通工具","ipa":"[trɐˈlʲejbʊs]","ex":{"en":"В этом городе троллейбусы ходят даже ночью.","zh":"在这座城市，无轨电车甚至夜里也运行。"}},{"en":"метро́","zh":"地铁","group":"17 交通工具","ipa":"[mʲɪˈtro]","ex":{"en":"Быстрее всего добраться до работы на метро.","zh":"去上班坐地铁最快。"}},{"en":"по́езд","zh":"火车","group":"17 交通工具","ipa":"[ˈpojɪst]","ex":{"en":"Наш поезд отправляется с третьего пути в восемь вечера.","zh":"我们的火车晚上八点从第三站台发车。"}},{"en":"такси́","zh":"出租车","group":"17 交通工具","ipa":"[tɐkˈsʲi]","ex":{"en":"Я вызвал такси, оно будет через пять минут.","zh":"我叫了出租车，五分钟后到。"}},{"en":"самолёт","zh":"飞机","group":"17 交通工具","ipa":"[səmɐˈlʲɵt]","ex":{"en":"Самолёт уже приземлился, пассажиры выходят из салона.","zh":"飞机已经降落，乘客们正从机舱里出来。"}},{"en":"теплохо́д","zh":"轮船","group":"17 交通工具","ipa":"[tʲɪplɐˈxot]","ex":{"en":"Теплоход отходит от пристани ровно в полдень.","zh":"轮船中午十二点整从码头出发。"}},{"en":"велосипе́д","zh":"自行车","group":"17 交通工具","ipa":"[vʲɪləsʲɪˈpʲet]","ex":{"en":"Летом я езжу на работу на велосипеде.","zh":"夏天我骑自行车上班。"}},{"en":"маши́на","zh":"汽车","group":"17 交通工具","ipa":"[mɐˈʂɨnə]","ex":{"en":"Он купил новую машину в прошлом месяце.","zh":"他上个月买了一辆新车。"}},{"en":"вокза́л","zh":"火车站","group":"17 交通工具","ipa":"[vɐɡˈzal]","ex":{"en":"Мы встретились на вокзале за полчаса до поезда.","zh":"我们在火车开车前半小时在火车站见了面。"}},{"en":"аэропо́рт","zh":"机场","group":"17 交通工具","ipa":"[ɐɪrɐˈport]","ex":{"en":"До аэропорта можно доехать на автобусе за час.","zh":"到机场坐公交车一小时可以到。"}},{"en":"переса́дка","zh":"换乘","group":"17 交通工具","ipa":"[pʲɪrʲɪˈsatkə]","ex":{"en":"Здесь нужно сделать пересадку на другую линию.","zh":"这里需要换乘到另一条线路。"}},{"en":"води́тель","zh":"司机","group":"17 交通工具","ipa":"[vɐˈdʲitʲɪlʲ]","ex":{"en":"Водитель попросил всех пристегнуть ремни безопасности.","zh":"司机请大家系好安全带。"}},{"en":"пассажи́р","zh":"乘客","group":"17 交通工具","ipa":"[pəsɐˈʐɨr]","ex":{"en":"Пассажиры ждут поезд на платформе номер три.","zh":"乘客们在三号站台等火车。"}},{"en":"бага́ж","zh":"行李","group":"17 交通工具","ipa":"[bɐˈɡaʂ]","ex":{"en":"Мой багаж остался в камере хранения на вокзале.","zh":"我的行李留在了火车站的寄存处。"}},{"en":"рейс","zh":"航班；车次","group":"17 交通工具","ipa":"[rʲejs]","ex":{"en":"Наш рейс задержали на два часа из-за погоды.","zh":"由于天气原因，我们的航班延误了两个小时。"}},{"en":"заде́ржка","zh":"延误","group":"17 交通工具","ipa":"[zɐˈdʲerʂkə]","ex":{"en":"Из-за задержки поезда мы опоздали на встречу.","zh":"因为火车延误，我们约会迟到了。"}},{"en":"Оди́н биле́т, пожа́луйста","zh":"请给我一张票","group":"17 交通工具","ipa":"[ɐˈdʲin bʲɪˈlʲet pɐˈʐalʊstə]","ex":{"en":"Один билет до Москвы, пожалуйста, на завтрашний вечер.","zh":"请给我一张明天晚上到莫斯科的票。"}},{"en":"Кака́я сле́дующая остано́вка?","zh":"下一站是哪站？","group":"17 交通工具","ipa":"[kɐˈkajə ˈslʲedʊjʉɕːɪjə ɐstɐˈnofkə]","ex":{"en":"Извините, какая следующая остановка после этой?","zh":"请问，过了这一站，下一站是哪站？"}},{"en":"Мне ну́жно пересе́сть","zh":"我需要换乘","group":"17 交通工具","ipa":"[mnʲe ˈnuʐnə pʲɪrʲɪˈsʲestʲ]","ex":{"en":"Мне нужно пересесть на другую ветку метро.","zh":"我需要换乘地铁的另一条线。"}},{"en":"Останови́тесь здесь, пожа́луйста","zh":"请在这里停车","group":"17 交通工具","ipa":"[ɐstənɐˈvʲitʲɪsʲ zdʲesʲ pɐˈʐalʊstə]","ex":{"en":"Остановитесь здесь, пожалуйста, у этого магазина.","zh":"请在这家商店旁边停一下。"}},{"en":"Мы прие́хали?","zh":"我们到了吗？","group":"17 交通工具","ipa":"[mɨ prʲɪˈjexəlʲɪ]","ex":{"en":"Скажите, мы уже приехали или ещё едем?","zh":"请问，我们已经到了，还是还在路上？"}},{"en":"но́мер","zh":"客房","group":"18 酒店","ipa":"[ˈnomʲɪr]","ex":{"en":"Наш номер находится на пятом этаже с видом на море.","zh":"我们的房间在五楼，可以看到海景。"}},{"en":"одноме́стный но́мер","zh":"单人间","group":"18 酒店","ipa":"[ɐdnɐˈmʲesnɨj ˈnomʲɪr]","ex":{"en":"Я хотел бы забронировать одноместный номер на две ночи.","zh":"我想预订一间单人房，住两晚。"}},{"en":"двухме́стный но́мер","zh":"双人间","group":"18 酒店","ipa":"[dvʊxˈmʲesnɨj ˈnomʲɪr]","ex":{"en":"Нам нужен двухместный номер с двумя отдельными кроватями.","zh":"我们需要一间有两张单人床的双人房。"}},{"en":"брони́ровать","zh":"预订","group":"18 酒店","ipa":"[brɐˈnʲirəvətʲ]","ex":{"en":"Лучше бронировать номер в отеле заранее, летом.","zh":"酒店房间最好提前预订，尤其是夏天。"}},{"en":"за́втрак","zh":"早餐","group":"18 酒店","ipa":"[ˈzaftrək]","ex":{"en":"Завтрак включён в стоимость номера и подаётся с семи.","zh":"早餐已含在房费里，从七点开始供应。"}},{"en":"включён","zh":"已包含","group":"18 酒店","ipa":"[vklʲʉˈtɕɵn]","ex":{"en":"Завтрак включён в цену, а ужин нужно платить отдельно.","zh":"早餐包含在价格里，晚餐需要另外付费。"}},{"en":"зае́зд","zh":"入住","group":"18 酒店","ipa":"[zɐˈjest]","ex":{"en":"Заезд в гостиницу начинается после двух часов дня.","zh":"酒店入住从下午两点以后开始。"}},{"en":"вы́езд","zh":"退房","group":"18 酒店","ipa":"[ˈvɨjɪst]","ex":{"en":"Выезд из номера до двенадцати часов, не забудьте сдать ключ.","zh":"退房时间到十二点，请别忘了交还钥匙。"}},{"en":"ключ","zh":"钥匙","group":"18 酒店","ipa":"[klʲʉtɕ]","ex":{"en":"Я забыл ключ от номера на стойке регистрации.","zh":"我把房间钥匙忘在前台了。"}},{"en":"ка́рта досту́па","zh":"房卡","group":"18 酒店","ipa":"[ˈkartə dɐˈstupə]","ex":{"en":"Карта доступа открывает дверь номера и лифт.","zh":"房卡可以打开房间的门和电梯。"}},{"en":"паро́ль","zh":"密码","group":"18 酒店","ipa":"[pɐˈrolʲ]","ex":{"en":"Не забудьте пароль от Wi-Fi, он написан на карточке.","zh":"别忘了无线网络的密码，它写在卡片上。"}},{"en":"хране́ние","zh":"寄存","group":"18 酒店","ipa":"[xrɐˈnʲenʲɪjə]","ex":{"en":"В отеле есть камера хранения для чемоданов и сумок.","zh":"酒店有存放行李箱和包的地方。"}},{"en":"лифт","zh":"电梯","group":"18 酒店","ipa":"[lʲift]","ex":{"en":"Лифт не работает, придётся подниматься по лестнице.","zh":"电梯坏了，只能走楼梯上去。"}},{"en":"эта́ж","zh":"楼层","group":"18 酒店","ipa":"[ɪˈtaʂ]","ex":{"en":"Наш номер находится на третьем этаже, рядом с лифтом.","zh":"我们的房间在三楼，就在电梯旁边。"}},{"en":"душ","zh":"淋浴","group":"18 酒店","ipa":"[duʂ]","ex":{"en":"В номере есть душ, но нет ванны.","zh":"房间里只有淋浴，没有浴缸。"}},{"en":"кондиционе́р","zh":"空调","group":"18 酒店","ipa":"[kənʲdʲɪtsɨɐˈnʲer]","ex":{"en":"Кондиционер не работает, поэтому в комнате очень жарко.","zh":"空调坏了，所以房间里很热。"}},{"en":"У вас есть свобо́дные номера́?","zh":"有空房吗？","group":"18 酒店","ipa":"[ʊ vas jesʲtʲ svɐˈbodnɨjə nəmʲɪˈra]","ex":{"en":"Простите, у вас есть свободные номера на эту ночь?","zh":"请问，你们今晚有空房吗？"}},{"en":"Я заброниро́вал(а) но́мер","zh":"我订了房间","group":"18 酒店","ipa":"[ja zəbrənʲɪˈrovəl(ə) ˈnomʲɪr]","ex":{"en":"Я забронировал номер на своё имя ещё неделю назад.","zh":"我一周前就已经用我的名字订好了房间。"}},{"en":"Ско́лько за су́тки?","zh":"住一晚多少钱？","group":"18 酒店","ipa":"[ˈskolʲkə zə ˈsutkʲɪ]","ex":{"en":"Скажите, сколько за сутки в этом двухместном номере?","zh":"请问，这间双人房住一晚多少钱？"}},{"en":"Мо́жно вы́ехать по́зже?","zh":"可以晚点退房吗？","group":"18 酒店","ipa":"[ˈmoʐnə ˈvɨjɪxətʲ ˈpoʐːə]","ex":{"en":"Можно выехать позже, часов в пять вечера?","zh":"可以晚一点退房吗，比如下午五点？"}},{"en":"Мо́жно оста́вить бага́ж?","zh":"可以寄存行李吗？","group":"18 酒店","ipa":"[ˈmoʐnə ɐˈstavʲɪtʲ bɐˈɡaʂ]","ex":{"en":"Можно оставить багаж у вас до вечера после выезда?","zh":"退房后可以把行李放在你们这里到晚上吗？"}},{"en":"де́ньги","zh":"钱","group":"19 银行·货币","ipa":"[ˈdʲenʲɡʲɪ]","ex":{"en":"У меня закончились деньги, нужно найти банкомат.","zh":"我的钱用完了，得找个取款机。"}},{"en":"рубль","zh":"卢布","group":"19 银行·货币","ipa":"[rublʲ]","ex":{"en":"Обед в этом кафе стоит около пятисот рублей.","zh":"在这家咖啡馆吃午饭大约五百卢布。"}},{"en":"юа́нь","zh":"元（人民币）","group":"19 银行·货币","ipa":"[jʉˈanʲ]","ex":{"en":"За эту книгу я заплатил сто юаней.","zh":"这本书我花了一百元。"}},{"en":"до́ллар","zh":"美元","group":"19 银行·货币","ipa":"[ˈdolər]","ex":{"en":"Курс доллара сегодня немного вырос по сравнению со вчерашним.","zh":"今天美元的汇率比昨天略有上涨。"}},{"en":"банк","zh":"银行","group":"19 银行·货币","ipa":"[bank]","ex":{"en":"Банк открывается в девять утра и закрывается в шесть.","zh":"银行上午九点开门，晚上六点关门。"}},{"en":"банкома́т","zh":"取款机","group":"19 银行·货币","ipa":"[bənkɐˈmat]","ex":{"en":"Банкомат находится сразу за углом, около аптеки.","zh":"取款机就在拐角后面，药店旁边。"}},{"en":"обме́н","zh":"兑换","group":"19 银行·货币","ipa":"[ɐbˈmʲen]","ex":{"en":"Обмен валюты работает до восьми вечера каждый день.","zh":"货币兑换每天营业到晚上八点。"}},{"en":"курс","zh":"汇率","group":"19 银行·货币","ipa":"[kurs]","ex":{"en":"Какой сегодня курс рубля к юаню?","zh":"今天卢布对人民币的汇率是多少？"}},{"en":"коми́ссия","zh":"手续费","group":"19 银行·货币","ipa":"[kɐˈmʲisʲɪjə]","ex":{"en":"За перевод банк берёт небольшую комиссию.","zh":"银行对转账收取少量手续费。"}},{"en":"купю́ра","zh":"纸币","group":"19 银行·货币","ipa":"[kʊˈpʲurə]","ex":{"en":"У меня осталась только одна мелкая купюра.","zh":"我只剩下一张小面额的纸币了。"}},{"en":"моне́та","zh":"硬币","group":"19 银行·货币","ipa":"[mɐˈnʲetə]","ex":{"en":"Он нашёл на улице старую монету.","zh":"他在街上捡到一枚旧硬币。"}},{"en":"ме́лочь","zh":"零钱","group":"19 银行·货币","ipa":"[ˈmʲelətɕ]","ex":{"en":"У меня в кармане есть немного мелочи.","zh":"我口袋里有几枚零钱。"}},{"en":"сда́ча","zh":"找零","group":"19 银行·货币","ipa":"[ˈzdatɕə]","ex":{"en":"Пожалуйста, дайте мне сдачу с пятисот рублей.","zh":"请把五百卢布的找零给我。"}},{"en":"касси́р","zh":"收银员","group":"19 银行·货币","ipa":"[kɐˈsʲir]","ex":{"en":"Кассир быстро посчитал деньги и улыбнулся.","zh":"收银员很快数好了钱并笑了笑。"}},{"en":"креди́тная ка́рта","zh":"信用卡","group":"19 银行·货币","ipa":"[krʲɪˈdʲitnəjə ˈkartə]","ex":{"en":"Сегодня я оплатил покупку кредитной картой в магазине.","zh":"今天我在商店用信用卡付了款。"}},{"en":"Сда́чу оста́вьте себе́","zh":"不用找零了","group":"19 银行·货币","ipa":"[ˈzdatɕʊ ɐˈstafʲtʲe sʲɪˈbʲe]","ex":{"en":"Сдачи не нужно, оставьте её себе.","zh":"不用找零，您留着吧。"}},{"en":"Где ближа́йший банкома́т?","zh":"最近的取款机在哪？","group":"19 银行·货币","ipa":"[ɡdʲe blʲɪˈʐajʂɨj bənkɐˈmat]","ex":{"en":"Он спросил прохожего, как найти ближайший банкомат.","zh":"他问路人怎么找到最近的取款机。"}},{"en":"Я хочу́ обменя́ть де́ньги","zh":"我想换钱","group":"19 银行·货币","ipa":"[ja xɐˈtɕu əbmʲɪˈnʲætʲ ˈdʲenʲɡʲɪ]","ex":{"en":"В банке мы хотим обменять деньги на местную валюту.","zh":"在银行我们想把钱换成当地货币。"}},{"en":"Како́й се́йчас курс?","zh":"现在汇率是多少？","group":"19 银行·货币","ipa":"[kɐˈkoj sʲɪˈtɕas kurs]","ex":{"en":"Я спросил в банке, какой сегодня курс евро.","zh":"我在银行问了今天欧元的汇率是多少。"}},{"en":"Моя́ ка́рта не рабо́тает","zh":"我的卡用不了","group":"19 银行·货币","ipa":"[mɐˈja ˈkartə nʲe rɐˈbotəjɪt]","ex":{"en":"Моя банковская карта не работает уже второй день.","zh":"我的银行卡已经两天用不了了。"}},{"en":"Ме́лкие купю́ры, пожа́луйста","zh":"请给我小额纸币","group":"19 银行·货币","ipa":"[ˈmʲelkʲɪje kʊˈpʲurɨ pɐˈʐalʊstə]","ex":{"en":"Обменяйте, пожалуйста, эти деньги на мелкие купюры.","zh":"请把这些钱换成小额纸币。"}},{"en":"голова́","zh":"头","group":"20 身体部位","ipa":"[ɡəlɐˈva]","ex":{"en":"После долгой прогулки у меня болит голова.","zh":"走了很久以后我头疼。"}},{"en":"го́рло","zh":"喉咙","group":"20 身体部位","ipa":"[ˈɡorlə]","ex":{"en":"У ребёнка сильно болит горло уже второй день.","zh":"孩子的喉咙已经疼了两天。"}},{"en":"живо́т","zh":"肚子","group":"20 身体部位","ipa":"[ʐɨˈvot]","ex":{"en":"После обеда у него начал болеть живот.","zh":"午饭后他的肚子开始疼。"}},{"en":"зуб","zh":"牙齿","group":"20 身体部位","ipa":"[zup]","ex":{"en":"У меня болит зуб, нужно идти к врачу.","zh":"我牙疼，需要去看医生。"}},{"en":"спина́","zh":"背","group":"20 身体部位","ipa":"[spʲɪˈna]","ex":{"en":"Он поднял тяжёлый ящик и повредил спину.","zh":"他抬了重箱子，伤了背。"}},{"en":"грудь","zh":"胸口","group":"20 身体部位","ipa":"[ɡrutʲ]","ex":{"en":"Врач попросил его глубоко вздохнуть и показать грудь.","zh":"医生让他深吸一口气并露出胸口。"}},{"en":"рука́","zh":"手；手臂","group":"20 身体部位","ipa":"[rʊˈka]","ex":{"en":"Она подняла руку, чтобы задать вопрос.","zh":"她举手想提问。"}},{"en":"нога́","zh":"腿","group":"20 身体部位","ipa":"[nɐˈɡa]","ex":{"en":"После тренировки у меня болит правая нога.","zh":"锻炼后我的右腿疼。"}},{"en":"у́хо","zh":"耳朵","group":"20 身体部位","ipa":"[ˈuxə]","ex":{"en":"У него болит правое ухо, он плохо слышит.","zh":"他的右耳疼，听力不好。"}},{"en":"глаз","zh":"眼睛","group":"20 身体部位","ipa":"[ɡlas]","ex":{"en":"У неё голубые глаза и светлые волосы.","zh":"她有蓝眼睛和浅色头发。"}},{"en":"нос","zh":"鼻子","group":"20 身体部位","ipa":"[nos]","ex":{"en":"На улице холодно, у меня замёрз нос.","zh":"外面很冷，我的鼻子冻僵了。"}},{"en":"рот","zh":"嘴","group":"20 身体部位","ipa":"[rot]","ex":{"en":"Врач попросил открыть рот и показать язык.","zh":"医生让他张开嘴伸出舌头。"}},{"en":"лицо́","zh":"脸","group":"20 身体部位","ipa":"[lʲɪˈtso]","ex":{"en":"У неё очень приятное и доброе лицо.","zh":"她的脸很讨人喜欢又和善。"}},{"en":"ше́я","zh":"脖子","group":"20 身体部位","ipa":"[ˈʂejə]","ex":{"en":"Он повязал на шею тёплый шарф.","zh":"他在脖子上围了一条暖和的围巾。"}},{"en":"плечо́","zh":"肩膀","group":"20 身体部位","ipa":"[plʲɪˈtɕo]","ex":{"en":"После падения у него болит левое плечо.","zh":"摔倒后他的左肩疼。"}},{"en":"па́лец","zh":"手指","group":"20 身体部位","ipa":"[ˈpalʲɪts]","ex":{"en":"Он порезал палец, когда готовил ужин.","zh":"他做晚饭时割伤了手指。"}},{"en":"коле́но","zh":"膝盖","group":"20 身体部位","ipa":"[kɐˈlʲenə]","ex":{"en":"Она упала на улице и повредила колено.","zh":"她在街上摔倒，伤了膝盖。"}},{"en":"се́рдце","zh":"心脏","group":"20 身体部位","ipa":"[ˈsʲertsə]","ex":{"en":"Врач сказал, что его сердце работает хорошо.","zh":"医生说他心脏功能良好。"}},{"en":"врач","zh":"医生","group":"21 就医","ipa":"[vratɕ]","ex":{"en":"Мой врач посоветовал мне больше отдыхать.","zh":"我的医生建议我多休息。"}},{"en":"стоматолог","zh":"牙医","group":"21 就医","ipa":"[stəmɐˈtolək]","ex":{"en":"Завтра утром я иду к стоматологу на приём.","zh":"明天早上我去牙医那儿看诊。"}},{"en":"больни́ца","zh":"医院","group":"21 就医","ipa":"[bɐlʲˈnʲitsə]","ex":{"en":"Его увезли в больницу на скорой помощи.","zh":"他被救护车送到了医院。"}},{"en":"апте́ка","zh":"药店","group":"21 就医","ipa":"[ɐpˈtʲekə]","ex":{"en":"Ближайшая аптека находится за углом.","zh":"最近的药店在拐角处。"}},{"en":"лека́рство","zh":"药","group":"21 就医","ipa":"[lʲɪˈkarstvə]","ex":{"en":"Принимайте это лекарство три раза в день.","zh":"请每天服用三次这种药。"}},{"en":"табле́тка","zh":"药片","group":"21 就医","ipa":"[tɐˈblʲetkə]","ex":{"en":"Он выпил одну таблетку от головной боли.","zh":"他吃了一片治头痛的药片。"}},{"en":"реце́пт","zh":"处方","group":"21 就医","ipa":"[rʲɪˈtsɛpt]","ex":{"en":"Врач выписал рецепт на антибиотики.","zh":"医生开了抗生素的处方。"}},{"en":"температу́ра","zh":"体温；发烧","group":"21 就医","ipa":"[tʲɪmpʲɪrɐˈturə]","ex":{"en":"У ребёнка высокая температура, нужно вызвать врача.","zh":"孩子发烧了，需要叫医生。"}},{"en":"ка́шель","zh":"咳嗽","group":"21 就医","ipa":"[ˈkaʂɨlʲ]","ex":{"en":"У него сильный кашель и небольшая температура.","zh":"他咳嗽得很厉害，还有点发烧。"}},{"en":"на́сморк","zh":"流鼻涕","group":"21 就医","ipa":"[ˈnasmərk]","ex":{"en":"Зимой у меня часто бывает насморк.","zh":"冬天我经常流鼻涕。"}},{"en":"просту́да","zh":"感冒","group":"21 就医","ipa":"[prɐˈstudə]","ex":{"en":"Он простудился и теперь лежит с простудой дома.","zh":"他感冒了，现在在家躺着。"}},{"en":"боль","zh":"疼痛","group":"21 就医","ipa":"[bolʲ]","ex":{"en":"Я чувствую сильную боль в спине.","zh":"我感到背部很疼。"}},{"en":"аллерги́я","zh":"过敏","group":"21 就医","ipa":"[ɐlʲɪrˈɡʲijə]","ex":{"en":"У него аллергия на пыль и цветы.","zh":"他对灰尘和花过敏。"}},{"en":"ско́рая по́мощь","zh":"救护车","group":"21 就医","ipa":"[ˈskorəjə ˈpoməɕː]","ex":{"en":"Скорая помощь приехала через десять минут.","zh":"救护车十分钟后到了。"}},{"en":"боле́ть","zh":"疼；生病","group":"21 就医","ipa":"[bɐˈlʲetʲ]","ex":{"en":"У меня болит горло, и я плохо себя чувствую.","zh":"我喉咙疼，感觉很不舒服。"}},{"en":"Мне пло́хо","zh":"我不舒服","group":"21 就医","ipa":"[mnʲe ˈploxə]","ex":{"en":"После обеда мне стало плохо, и я вызвал врача.","zh":"午饭后我感到不舒服，就叫了医生。"}},{"en":"У меня́ боли́т голова́","zh":"我头疼","group":"21 就医","ipa":"[ʊ mʲɪˈnʲa bɐˈlʲit ɡəlɐˈva]","ex":{"en":"После работы у меня сильно болит голова.","zh":"下班后我头很疼。"}},{"en":"У меня́ высо́кая температу́ра","zh":"我发烧了","group":"21 就医","ipa":"[ʊ mʲɪˈnʲa vɨˈsokəjə tʲɪmpʲɪrɐˈturə]","ex":{"en":"После прививки у сына была высокая температура.","zh":"接种疫苗后儿子发烧了。"}},{"en":"Мне ну́жен врач","zh":"我需要看医生","group":"21 就医","ipa":"[mnʲe ˈnuʐɨn vratɕ]","ex":{"en":"Позвоните в больницу, мне срочно нужен врач.","zh":"请给医院打电话，我急需看医生。"}},{"en":"Как принима́ть лека́рство?","zh":"这药怎么服用？","group":"21 就医","ipa":"[kak prʲɪnʲɪˈmatʲ lʲɪˈkarstvə]","ex":{"en":"Фармацевт объяснил, как принимать это лекарство после еды.","zh":"药剂师解释了这药怎么在饭后服用。"}},{"en":"поли́ция","zh":"警察","group":"22 紧急求助","ipa":"[pɐˈlʲitsɨjə]","ex":{"en":"Мы сразу позвонили в полицию после кражи.","zh":"盗窃发生后我们立刻报了警。"}},{"en":"во́р","zh":"小偷","group":"22 紧急求助","ipa":"[vor]","ex":{"en":"Вор забрал кошелёк и быстро убежал.","zh":"小偷拿走钱包就飞快跑了。"}},{"en":"кража","zh":"盗窃","group":"22 紧急求助","ipa":"[ˈkraʐə]","ex":{"en":"В отеле произошла кража, и мы вызвали полицию.","zh":"酒店里发生了盗窃，我们报了警。"}},{"en":"ава́рия","zh":"事故；车祸","group":"22 紧急求助","ipa":"[ɐˈvarʲɪjə]","ex":{"en":"На шоссе произошла серьёзная авария с двумя машинами.","zh":"高速公路上发生了一起两车相撞的严重事故。"}},{"en":"опа́сно","zh":"危险","group":"22 紧急求助","ipa":"[ɐˈpasnə]","ex":{"en":"Здесь очень опасно ходить ночью одному.","zh":"这里晚上一个人走很危险。"}},{"en":"потеря́ть","zh":"丢失","group":"22 紧急求助","ipa":"[pətʲɪˈrʲætʲ]","ex":{"en":"Я потерял ключи от дома в парке.","zh":"我在公园把家里的钥匙弄丢了。"}},{"en":"спасти́","zh":"救；拯救","group":"22 紧急求助","ipa":"[spɐˈsʲtʲi]","ex":{"en":"Врачи смогли спасти жизнь этому человеку.","zh":"医生们救了这个人的命。"}},{"en":"страхо́вка","zh":"保险","group":"22 紧急求助","ipa":"[strɐˈxofkə]","ex":{"en":"Моя страховка покрывает лечение в этой больнице.","zh":"我的保险涵盖这家医院的治疗。"}},{"en":"посо́льство","zh":"大使馆","group":"22 紧急求助","ipa":"[pɐˈsolʲstvə]","ex":{"en":"Я потерял паспорт и поехал в посольство.","zh":"我丢了护照，去了大使馆。"}},{"en":"по́мощь","zh":"帮助；救援","group":"22 紧急求助","ipa":"[ˈpoməɕː]","ex":{"en":"Он попросил помощь у прохожих на улице.","zh":"他在街上向路人求助。"}},{"en":"Помоги́те!","zh":"救命！","group":"22 紧急求助","ipa":"[pəmɐˈɡʲitʲe]","ex":{"en":"Кто-нибудь, помогите мне, пожалуйста, я упал и не могу встать!","zh":"谁来帮帮我，我摔倒了站不起来！"}},{"en":"Вы́зовите поли́цию!","zh":"快叫警察！","group":"22 紧急求助","ipa":"[ˈvɨzəvʲɪtʲe pɐˈlʲitsɨju]","ex":{"en":"Если увидите вора, сразу вызовите полицию.","zh":"如果看到小偷，就立刻叫警察。"}},{"en":"Вы́зовите ско́рую!","zh":"快叫救护车！","group":"22 紧急求助","ipa":"[ˈvɨzəvʲɪtʲe ˈskorʊju]","ex":{"en":"Мужчине плохо, скорее вызовите скорую помощь!","zh":"这位男士不舒服，快叫救护车！"}},{"en":"Я потеря́л(а) па́спорт","zh":"我的护照丢了","group":"22 紧急求助","ipa":"[ja pətʲɪˈrʲal ˈpaspərt]","ex":{"en":"В аэропорту я обнаружил, что потерял паспорт.","zh":"在机场我发现护照丢了。"}},{"en":"Меня́ обокра́ли","zh":"我被偷了","group":"22 紧急求助","ipa":"[mʲɪˈnʲa əbɐˈkralʲɪ]","ex":{"en":"В метро у меня украли кошелёк и телефон.","zh":"在地铁里我的钱包和手机被偷了。"}},{"en":"Алло́","zh":"喂（接电话）","group":"23 电话·网络","ipa":"[ɐˈlːo]","ex":{"en":"Алло, это Мария? Я вас плохо слышу.","zh":"喂，是玛丽亚吗？我听不太清。"}},{"en":"телефо́н","zh":"电话","group":"23 电话·网络","ipa":"[tʲɪlʲɪˈfon]","ex":{"en":"Мой телефон разрядился, и я не могу позвонить.","zh":"我的手机没电了，打不了电话。"}},{"en":"но́мер телефо́на","zh":"电话号码","group":"23 电话·网络","ipa":"[ˈnomʲɪr tʲɪlʲɪˈfonə]","ex":{"en":"Запишите мой номер телефона, пожалуйста.","zh":"请记下我的电话号码。"}},{"en":"звоно́к","zh":"来电；铃响","group":"23 电话·网络","ipa":"[zvɐˈnok]","ex":{"en":"Я жду важный звонок от врача весь день.","zh":"我整天都在等医生的重要来电。"}},{"en":"сообще́ние","zh":"消息","group":"23 电话·网络","ipa":"[səɐpˈɕːenʲɪjə]","ex":{"en":"Я отправил ей сообщение, но она не ответила.","zh":"我给她发了消息，但她没有回复。"}},{"en":"связь","zh":"信号；通话","group":"23 电话·网络","ipa":"[svʲæsʲ]","ex":{"en":"В горах плохая связь, поэтому позвонить трудно.","zh":"山里信号很差，所以很难打电话。"}},{"en":"интерне́т","zh":"网络","group":"23 电话·网络","ipa":"[ɪntɨrˈnɛt]","ex":{"en":"В этом кафе бесплатный интернет для посетителей.","zh":"这家咖啡馆为顾客提供免费网络。"}},{"en":"сим-ка́рта","zh":"电话卡","group":"23 电话·网络","ipa":"[ˈsʲim ˈkartə]","ex":{"en":"Я купи́л но́вую сим-ка́рту в магази́не свя́зи.","zh":"我在电信营业厅买了一张新电话卡。"}},{"en":"заря́дка","zh":"充电器","group":"23 电话·网络","ipa":"[zɐˈrʲatkə]","ex":{"en":"Моя́ заря́дка оста́лась до́ма, поэ́тому телефо́н разряди́лся.","zh":"我的充电器忘在家里了，所以手机没电了。"}},{"en":"фо́то","zh":"照片","group":"23 电话·网络","ipa":"[ˈfotə]","ex":{"en":"Покажи́ мне, пожа́луйста, э́то фо́то из о́тпуска.","zh":"请给我看看这张度假的照片。"}},{"en":"ви́део","zh":"视频","group":"23 电话·网络","ipa":"[ˈvʲidʲɪə]","ex":{"en":"Я снял коро́ткое ви́део о на́шей пое́здке.","zh":"我拍了一段关于我们旅行的短视频。"}},{"en":"включи́ть / вы́ключить","zh":"打开／关闭","group":"23 电话·网络","ipa":"[fklʲʉˈtɕitʲ (ˈvɨklʲʉtɕɪtʲ)]","ex":{"en":"Не забу́дь вы́ключить свет, когда́ ухо́дишь.","zh":"走的时候别忘了关灯。"}},{"en":"Вы не туда́ попа́ли","zh":"您打错了","group":"23 电话·网络","ipa":"[vɨ nʲɪ tʊˈda pɐˈpalʲɪ]","ex":{"en":"Извини́те, я, ка́жется, набра́л не тот но́мер.","zh":"对不起，我好像拨错号码了。"}},{"en":"Перезвони́те по́зже","zh":"请稍后再打","group":"23 电话·网络","ipa":"[pʲɪrʲɪzvɐˈnʲitʲe ˈpoʐːɨ]","ex":{"en":"Он сейча́с за́нят и проси́л набра́ть его́ че́рез час.","zh":"他现在很忙，让我过一小时再打给他。"}},{"en":"Связь плоха́я","zh":"信号不好","group":"23 电话·网络","ipa":"[svʲæsʲ plɐˈxajə]","ex":{"en":"Здесь плохо́й сигна́л, я тебя́ почти́ не слы́шу.","zh":"这里信号不好，我几乎听不到你说话。"}},{"en":"Отпра́вьте мне сообще́ние","zh":"给我发个消息","group":"23 电话·网络","ipa":"[ɐtˈpravʲtʲe mnʲe səɐpˈɕːenʲɪjə]","ex":{"en":"Напиши́те мне, пожа́луйста, как то́лько прие́дете домо́й.","zh":"您一到家就请给我发个消息。"}},{"en":"Нет интерне́та","zh":"没有网络","group":"23 电话·网络","ipa":"[nʲet ɪntɐrˈnʲetə]","ex":{"en":"Я не могу́ откры́ть сайт: соедине́ние пропа́ло.","zh":"我打不开网页，网络连接断了。"}},{"en":"ра́дость","zh":"高兴","group":"24 情绪·感受","ipa":"[ˈradəsʲtʲ]","ex":{"en":"Её глаза́ свети́лись от ра́дости, когда́ она́ уви́дела пода́рок.","zh":"她看到礼物时，眼里闪烁着喜悦。"}},{"en":"грусть","zh":"难过；悲伤","group":"24 情绪·感受","ipa":"[ɡrusʲtʲ]","ex":{"en":"В его́ стиха́х чувству́ется ти́хая грусть.","zh":"他的诗里流露出淡淡的忧伤。"}},{"en":"весело","zh":"开心","group":"24 情绪·感受","ipa":"[ˈvʲesʲɪlə]","ex":{"en":"На пра́зднике бы́ло о́чень ве́село и шу́мно.","zh":"节日那天非常热闹、非常开心。"}},{"en":"ску́чно","zh":"无聊","group":"24 情绪·感受","ipa":"[ˈskuʂnə]","ex":{"en":"Мне ску́чно сиде́ть до́ма весь день.","zh":"我整天待在家里很无聊。"}},{"en":"споко́йно","zh":"平静；放心","group":"24 情绪·感受","ipa":"[spɐˈkojnə]","ex":{"en":"Не торопи́сь, всё пройдёт споко́йно и без пробле́м.","zh":"别急，一切都会平静顺利地过去。"}},{"en":"стра́шно","zh":"害怕","group":"24 情绪·感受","ipa":"[ˈstraʂnə]","ex":{"en":"Мне стра́шно идти́ оди́н по тёмной у́лице.","zh":"我一个人走黑漆漆的街道很害怕。"}},{"en":"Я уста́л(а)","zh":"我累了","group":"24 情绪·感受","ipa":"[ja ʊˈstal (ja ʊstɐˈla)]","ex":{"en":"По́сле це́лого дня в о́фисе мне ну́жно отдохну́ть.","zh":"在办公室待了一整天，我需要休息一下。"}},{"en":"Я го́лоден / голо́дна","zh":"我饿了（男／女）","group":"24 情绪·感受","ipa":"[ja ˈɡolədʲɪn (ɡɐˈlodnə)]","ex":{"en":"Дава́й пообе́даем, я с утра́ ничего́ не ел.","zh":"我们去吃午饭吧，我从早上到现在什么都没吃。"}},{"en":"Хочу́ пить","zh":"我渴了","group":"24 情绪·感受","ipa":"[xɐˈtɕu pʲitʲ]","ex":{"en":"На у́лице жарко, дай мне, пожа́луйста, воды́.","zh":"外面很热，请给我点水喝。"}},{"en":"Я сча́стлив(а)","zh":"我很幸福","group":"24 情绪·感受","ipa":"[ja ˈɕːaslʲɪf (ˈɕːaslʲɪvə)]","ex":{"en":"Она́ вы́глядит счастли́вой, когда́ игра́ет с детьми́.","zh":"她和孩子们玩的时候看起来很幸福。"}},{"en":"Я волну́юсь","zh":"我很紧张","group":"24 情绪·感受","ipa":"[ja vɐlˈnujʉsʲ]","ex":{"en":"Она́ о́чень волну́ется пе́ред свои́м пе́рвым выступле́нием.","zh":"她在自己的首次演出前非常紧张。"}},{"en":"Я сержу́сь","zh":"我生气了","group":"24 情绪·感受","ipa":"[ja sʲɪrˈʐusʲ]","ex":{"en":"Он серди́тся на меня́ из-за э́той оши́бки.","zh":"他因为这个错误在生我的气。"}},{"en":"Я тебя́ люблю́","zh":"我爱你","group":"24 情绪·感受","ipa":"[ja tʲɪˈbʲa lʲʉˈblʲʉ]","ex":{"en":"Она́ сказа́ла, что лю́бит его́ всем се́рдцем.","zh":"她说她全心全意地爱着他。"}},{"en":"Мне нра́вится","zh":"我喜欢","group":"24 情绪·感受","ipa":"[mnʲe ˈnravʲɪtsə]","ex":{"en":"Мне о́чень нра́вится э́тот го́род и его́ па́рки.","zh":"我非常喜欢这座城市和它的公园。"}},{"en":"Мне не нра́вится","zh":"我不喜欢","group":"24 情绪·感受","ipa":"[mnʲe nʲɪ ˈnravʲɪtsə]","ex":{"en":"Мне не нра́вится, когда́ лю́ди опа́здывают.","zh":"我不喜欢人们迟到。"}},{"en":"Ух ты!","zh":"哇！","group":"24 情绪·感受","ipa":"[ux tɨ]","ex":{"en":"Ух ты, како́й краси́вый вид с э́того моста́!","zh":"哇，从这座桥上望出去的景色真美！"}},{"en":"Здо́рово!","zh":"太棒了！","group":"24 情绪·感受","ipa":"[ˈzdorəvə]","ex":{"en":"Как здоро́во, что ты наконе́ц прие́хал к нам!","zh":"你终于来我们这儿了，真是太好了！"}},{"en":"Как жаль!","zh":"太遗憾了！","group":"24 情绪·感受","ipa":"[kak ʐalʲ]","ex":{"en":"О́чень жаль, что ты не мо́жешь прийти́ на пра́здник.","zh":"真遗憾，你不能来参加聚会。"}},{"en":"Мне гру́стно","zh":"我很难过","group":"24 情绪·感受","ipa":"[mnʲe ˈɡrusnə]","ex":{"en":"Она́ грусти́т, потому́ что друзья́ уе́хали.","zh":"她很难过，因为朋友们都走了。"}},{"en":"Я скуча́ю по тебе́","zh":"我想你","group":"24 情绪·感受","ipa":"[ja skʊˈtɕajʉ pə tʲɪˈbʲe]","ex":{"en":"Он ча́сто скуча́ет по свое́й семье́ в чужо́м го́роде.","zh":"他在陌生的城市里常常想念家人。"}},{"en":"я ду́маю","zh":"我认为","group":"25 观点·态度","ipa":"[ja ˈduməjʉ]","ex":{"en":"Я ду́маю, что э́то реше́ние пра́вильное.","zh":"我认为这个决定是对的。"}},{"en":"мне ка́жется","zh":"我觉得","group":"25 观点·态度","ipa":"[mnʲe ˈkaʐɨtsə]","ex":{"en":"Мне ка́жется, что на у́лице стано́вится хо́лодно.","zh":"我觉得外面开始变冷了。"}},{"en":"по-мо́ему","zh":"依我看","group":"25 观点·态度","ipa":"[pɐ ˈmojɪmʊ]","ex":{"en":"По-мо́ему, э́тот фильм намно́го интере́снее кни́ги.","zh":"依我看，这部电影比书有意思多了。"}},{"en":"коне́чно","zh":"当然","group":"25 观点·态度","ipa":"[kɐˈnʲeʂnə]","ex":{"en":"Коне́чно, я приду́ на твой день рожде́ния.","zh":"当然，我会去参加你的生日。"}},{"en":"мо́жет быть","zh":"也许","group":"25 观点·态度","ipa":"[ˈmoʐɨt bɨtʲ]","ex":{"en":"Мо́жет быть, за́втра пого́да бу́дет лу́чше.","zh":"也许明天天气会好一些。"}},{"en":"возмо́жно","zh":"可能","group":"25 观点·态度","ipa":"[vɐzˈmoʐnə]","ex":{"en":"Возмо́жно, наш по́езд опа́здывает из-за си́льного сне́га.","zh":"我们的火车可能因为大雪晚点了。"}},{"en":"пра́вда","zh":"真的；事实","group":"25 观点·态度","ipa":"[ˈpravdə]","ex":{"en":"Скажи́ мне всю пра́вду об э́том прои́сшествии.","zh":"请把这件事的全部真相告诉我。"}},{"en":"согла́сен(а)","zh":"同意","group":"25 观点·态度","ipa":"[sɐˈɡlasʲɪn (sɐˈɡlasnə)]","ex":{"en":"Я с тобо́й по́лностью согла́сен в э́том вопро́се.","zh":"在这个问题上我完全同意你的看法。"}},{"en":"не согла́сен(а)","zh":"不同意","group":"25 观点·态度","ipa":"[nʲɪ sɐˈɡlasʲɪn (sɐˈɡlasnə)]","ex":{"en":"Он не согла́сен с на́шим пла́ном на ле́то.","zh":"他不同意我们夏天的计划。"}},{"en":"пра́вильно","zh":"正确","group":"25 观点·态度","ipa":"[ˈpravʲɪlʲnə]","ex":{"en":"Ты реши́л э́ту зада́чу сове́ршенно пра́вильно, молоде́ц!","zh":"你把这题解得完全正确，好样的！"}},{"en":"неве́рно","zh":"不对","group":"25 观点·态度","ipa":"[nʲɪˈvʲernə]","ex":{"en":"Ты ввёл паро́ль неве́рно, попробу́й ещё раз.","zh":"你密码输入错了，再试一次吧。"}},{"en":"ва́жно","zh":"重要","group":"25 观点·态度","ipa":"[ˈvaʐnə]","ex":{"en":"О́чень ва́жно во́время принима́ть э́то лека́рство ка́ждый день.","zh":"每天按时吃这种药非常重要。"}},{"en":"Пра́вда?","zh":"真的吗？","group":"25 观点·态度","ipa":"[ˈpravdə]","ex":{"en":"Неуже́ли ты действи́тельно уезжа́ешь на год в Москву́?","zh":"你真的要去莫斯科待一年吗？"}},{"en":"Серьёзно?","zh":"真的吗？（口语）","group":"25 观点·态度","ipa":"[sʲɪˈrʲjoznə]","ex":{"en":"Он действи́тельно бро́сил рабо́ту и уе́хал в дере́вню?","zh":"他真的辞了工作搬到乡下住了吗？"}},{"en":"Я ду́маю, что да","zh":"我想是的","group":"25 观点·态度","ipa":"[ja ˈduməjʉ ʂto da]","ex":{"en":"Наве́рное, он согла́сится с на́ми, я так ду́маю.","zh":"他大概会同意我们，我想是的。"}},{"en":"Мне всё равно́","zh":"我无所谓","group":"25 观点·态度","ipa":"[mnʲe fsʲo rɐvˈno]","ex":{"en":"Выбира́й сам, для меня́ э́то не име́ет значе́ния.","zh":"你自己选吧，这对我来说无所谓。"}},{"en":"Вы пра́вы","zh":"您说得对","group":"25 观点·态度","ipa":"[vɨ ˈpravɨ]","ex":{"en":"Прости́те, вы действи́тельно пра́вы, а я ошиба́лся.","zh":"对不起，您确实说得对，是我错了。"}},{"en":"Молоде́ц","zh":"干得好","group":"26 祝福·鼓励","ipa":"[məlɐˈdʲets]","ex":{"en":"Ты сдал экза́мен на отли́чно, молоде́ц!","zh":"你考试考了优秀，干得好！"}},{"en":"Уда́чи","zh":"祝你好运","group":"26 祝福·鼓励","ipa":"[ʊˈdatɕɪ]","ex":{"en":"Жела́ю тебе́ уда́чи на но́вой рабо́те и в жи́зни.","zh":"祝你在新工作和生活中一切顺利。"}},{"en":"Успе́хов","zh":"祝成功","group":"26 祝福·鼓励","ipa":"[ʊˈspʲexəf]","ex":{"en":"Жела́ю вам больши́х успе́хов в учёбе и рабо́те.","zh":"祝您在学习和工作中取得巨大成功。"}},{"en":"С днём рожде́ния","zh":"生日快乐","group":"26 祝福·鼓励","ipa":"[z dʲnʲom rɐʐˈdʲenʲɪjə]","ex":{"en":"Жела́ю тебе́ здо́ровья, ра́дости и исполне́ния жела́ний в э́тот день!","zh":"在这个日子里，祝你健康、快乐，心想事成！"}},{"en":"С Но́вым го́дом","zh":"新年快乐","group":"26 祝福·鼓励","ipa":"[s ˈnovɨm ˈɡodəm]","ex":{"en":"Пусть но́вый год принесёт тебе́ уда́чу и мно́го ра́дости.","zh":"愿新的一年带给你好运和许多快乐。"}},{"en":"С Рождество́м","zh":"圣诞快乐","group":"26 祝福·鼓励","ipa":"[s rəʑːɪstˈvom]","ex":{"en":"В э́тот ти́хий ве́чер жела́ю всей твое́й семье́ тепла́ и ми́ра.","zh":"在这个宁静的夜晚，祝你们全家温暖祥和。"}},{"en":"С пра́здником","zh":"节日快乐","group":"26 祝福·鼓励","ipa":"[s ˈprazʲnʲɪkəm]","ex":{"en":"Поздравля́ю весь коллекти́в и жела́ю хоро́шего о́тдыха.","zh":"向全体同事道贺，祝大家好好休息。"}},{"en":"Поздравля́ю","zh":"祝贺你","group":"26 祝福·鼓励","ipa":"[pəzdrɐˈvlʲajʉ]","ex":{"en":"От всей души́ поздравля́ю тебя́ с рожде́нием сы́на!","zh":"我衷心祝贺你喜得贵子！"}},{"en":"Поправля́йся","zh":"祝早日康复","group":"26 祝福·鼓励","ipa":"[pəprɐˈvlʲajsə]","ex":{"en":"Скоре́е поправля́йся, мы все тебя́ ждём!","zh":"快点好起来，我们都等着你呢！"}},{"en":"Береги́ себя́","zh":"保重","group":"26 祝福·鼓励","ipa":"[bʲɪrʲɪˈɡʲi sʲɪˈbʲa]","ex":{"en":"Одева́йся тепле́е и не забыва́й звони́ть, пожа́луйста.","zh":"多穿点衣服，别忘了给我打电话。"}},{"en":"Всего́ до́брого","zh":"祝一切顺利","group":"26 祝福·鼓励","ipa":"[fsʲɪˈvo ˈdobrəvə]","ex":{"en":"Жела́ю вам всего́ са́мого до́брого и большо́й уда́чи!","zh":"祝您万事如意、好运连连！"}},{"en":"Ты мо́жешь","zh":"你可以的","group":"26 祝福·鼓励","ipa":"[tɨ ˈmoʐɨʂ]","ex":{"en":"Не бойся, у тебя́ всё получится, я в тебя́ ве́рю.","zh":"别怕，你一定能行，我相信你。"}},{"en":"Не сдава́йся","zh":"别放弃","group":"26 祝福·鼓励","ipa":"[nʲɪ zdɐˈvajsə]","ex":{"en":"Оста́лось совсе́м немно́го, держи́сь и иди́ вперёд.","zh":"剩下的不多了，坚持住，继续往前。"}},{"en":"Не беспоко́йся","zh":"别担心","group":"26 祝福·鼓励","ipa":"[nʲɪ bʲɪspɐˈkojsə]","ex":{"en":"Всё под контро́лем, тебе́ не ну́жно так пережива́ть.","zh":"一切都在掌控之中，你不需要这么担心。"}},{"en":"Всё бу́дет хорошо́","zh":"一切都会好的","group":"26 祝福·鼓励","ipa":"[fsʲo ˈbudʲɪt xərɐˈʃo]","ex":{"en":"По́сле дождя́ обяза́тельно вы́йдет со́лнце, и мы сно́ва улыбнёмся.","zh":"雨过之后一定会出太阳，我们会再次微笑。"}},{"en":"семья́","zh":"家庭","group":"27 家庭·人际","ipa":"[sʲɪˈmʲja]","ex":{"en":"На́ша семья́ ка́ждое ле́то е́здит на мо́ре.","zh":"我们家每年夏天都去海边。"}},{"en":"роди́тели","zh":"父母","group":"27 家庭·人际","ipa":"[rɐˈdʲitʲɪlʲɪ]","ex":{"en":"Мои́ роди́тели живу́т в дере́вне под Москво́й.","zh":"我父母住在莫斯科郊外的村子里。"}},{"en":"оте́ц / па́па","zh":"父亲／爸爸","group":"27 家庭·人际","ipa":"[ɐˈtʲets (ˈpapə)]","ex":{"en":"Мой оте́ц рабо́тает враче́м в городско́й больни́це.","zh":"我父亲在城里的一家医院当医生。"}},{"en":"мать / ма́ма","zh":"母亲／妈妈","group":"27 家庭·人际","ipa":"[matʲ (ˈmamə)]","ex":{"en":"Ма́ма всегда́ гото́вит мой люби́мый суп.","zh":"妈妈总是做我最爱喝的汤。"}},{"en":"муж","zh":"丈夫","group":"27 家庭·人际","ipa":"[muʂ]","ex":{"en":"Её муж рабо́тает инжене́ром на большо́м заво́де.","zh":"她丈夫在一家大工厂当工程师。"}},{"en":"жена́","zh":"妻子","group":"27 家庭·人际","ipa":"[ʐɨˈna]","ex":{"en":"Его́ жена́ прекра́сно гото́вит и лю́бит дете́й.","zh":"他的妻子做饭很棒，也很喜欢孩子。"}},{"en":"сын","zh":"儿子","group":"27 家庭·人际","ipa":"[sɨn]","ex":{"en":"Их сын у́чится в тре́тьем кла́ссе шко́лы.","zh":"他们的儿子在小学三年级上学。"}},{"en":"до́чь","zh":"女儿","group":"27 家庭·人际","ipa":"[dotɕ]","ex":{"en":"На́ша дочь уже́ сама́ чита́ет кни́ги.","zh":"我们的女儿已经能自己看书了。"}},{"en":"брат","zh":"兄弟","group":"27 家庭·人际","ipa":"[brat]","ex":{"en":"Мой ста́рший брат живёт в Петербу́рге и рабо́тает програ́ммистом.","zh":"我哥哥住在彼得堡，当程序员。"}},{"en":"сестра́","zh":"姐妹","group":"27 家庭·人际","ipa":"[sʲɪˈstra]","ex":{"en":"Моя старшая сестра живёт в Москве и работает врачом.","zh":"我姐姐住在莫斯科，是一名医生。"}},{"en":"де́душка","zh":"爷爷／外公","group":"27 家庭·人际","ipa":"[ˈdʲedʊʂkə]","ex":{"en":"Мой дедушка каждое утро гуляет в парке.","zh":"我爷爷每天早上在公园散步。"}},{"en":"ба́бушка","zh":"奶奶／外婆","group":"27 家庭·人际","ipa":"[ˈbabʊʂkə]","ex":{"en":"Бабушка готовит очень вкусные пироги по воскресеньям.","zh":"奶奶每逢周日都会做非常美味的馅饼。"}},{"en":"дя́дя","zh":"叔叔","group":"27 家庭·人际","ipa":"[ˈdʲadʲə]","ex":{"en":"Мой дядя живёт в деревне и разводит кур.","zh":"我叔叔住在乡下，养鸡。"}},{"en":"тётя","zh":"阿姨","group":"27 家庭·人际","ipa":"[ˈtʲɵtʲə]","ex":{"en":"Тётя привезла нам из Китая красивые подарки.","zh":"阿姨从中国给我们带来了漂亮的礼物。"}},{"en":"ребёнок","zh":"孩子","group":"27 家庭·人际","ipa":"[rʲɪˈbʲɵnək]","ex":{"en":"Этот ребёнок уже умеет читать и писать.","zh":"这个孩子已经会读会写了。"}},{"en":"де́ти","zh":"孩子们","group":"27 家庭·人际","ipa":"[ˈdʲetʲɪ]","ex":{"en":"Дети играют во дворе, а мама готовит ужин.","zh":"孩子们在院子里玩，妈妈在做晚饭。"}},{"en":"друг / подру́га","zh":"朋友（男／女）","group":"27 家庭·人际","ipa":"[druk] / [pɐˈdruɡə]","ex":{"en":"Мой друг и моя подруга вместе учатся в университете.","zh":"我的男性朋友和女性朋友一起在大学读书。"}},{"en":"колле́га","zh":"同事","group":"27 家庭·人际","ipa":"[kɐˈlʲeɡə]","ex":{"en":"Мой коллега помогает мне с новым проектом.","zh":"我的同事帮我做新项目。"}},{"en":"сосе́д","zh":"邻居","group":"27 家庭·人际","ipa":"[sɐˈsʲet]","ex":{"en":"Наш сосед всегда здоровается со мной по утрам.","zh":"我们的邻居每天早上都跟我打招呼。"}},{"en":"жени́х / неве́ста","zh":"未婚夫／未婚妻","group":"27 家庭·人际","ipa":"[ʐɨˈnʲix] / [nʲɪˈvʲestə]","ex":{"en":"Жених и невеста пригласили на свадьбу всех друзей.","zh":"未婚夫和未婚妻邀请了所有朋友参加婚礼。"}},{"en":"У вас есть де́ти?","zh":"您有孩子吗？","group":"27 家庭·人际","ipa":"[ʊ vas jesʲtʲ ˈdʲetʲɪ]","ex":{"en":"Извините, скажите, пожалуйста, сколько лет вашим детям?","zh":"不好意思，请问您的孩子多大了？"}},{"en":"У меня́ есть брат и сестра́","zh":"我有兄弟和姐妹","group":"27 家庭·人际","ipa":"[ʊ mʲɪˈnʲa jesʲtʲ brat i sʲɪˈstra]","ex":{"en":"Кроме меня, в семье есть ещё брат и две сестры.","zh":"除了我，家里还有一个兄弟和两个姐妹。"}},{"en":"Моя́ семья́ больша́я","zh":"我家人很多","group":"27 家庭·人际","ipa":"[mɐˈja sʲɪˈmʲja bɐlʲˈʂaja]","ex":{"en":"В нашей семье семь человек, и все живут вместе.","zh":"我们家有七口人，大家都住在一起。"}},{"en":"Кто э́то?","zh":"这是谁？","group":"27 家庭·人际","ipa":"[kto ˈɛtə]","ex":{"en":"Кто эта женщина на фотографии рядом с тобой?","zh":"照片里和你在一起的那位女士是谁？"}},{"en":"Мы с тобо́й дру́зья","zh":"我们是朋友","group":"27 家庭·人际","ipa":"[mɨ s tɐˈboj ˈdruzʲjə]","ex":{"en":"Мы с тобой давно дружим и всегда помогаем друг другу.","zh":"我们是多年的朋友，总是互相帮助。"}},{"en":"профе́ссия","zh":"职业","group":"28 职业·工作","ipa":"[prɐˈfʲesʲɪjə]","ex":{"en":"Какая профессия тебе нравится больше всего?","zh":"你最喜欢什么职业？"}},{"en":"врач","zh":"医生","group":"28 职业·工作","ipa":"[vratɕ]","ex":{"en":"Мой отец работает врачом в городской больнице.","zh":"我父亲在市医院当医生。"}},{"en":"учи́тель","zh":"教师","group":"28 职业·工作","ipa":"[ʊˈtɕitʲɪlʲ]","ex":{"en":"Наш учитель объясняет новую тему очень понятно.","zh":"我们的老师把新内容讲得很清楚。"}},{"en":"инже́нер","zh":"工程师","group":"28 职业·工作","ipa":"[ɪnˈʐɛnʲɪr]","ex":{"en":"Она работает инженером на большом заводе.","zh":"她在一家大工厂当工程师。"}},{"en":"программи́ст","zh":"程序员","group":"28 职业·工作","ipa":"[prəɡrɐˈmʲist]","ex":{"en":"Мой брат работает программистом в крупной компании.","zh":"我哥哥在一家大公司当程序员。"}},{"en":"мене́джер","zh":"经理","group":"28 职业·工作","ipa":"[mʲɪˈnɛdʐʐɨr]","ex":{"en":"Новый менеджер быстро нашёл общий язык с командой.","zh":"新经理很快和团队打成一片。"}},{"en":"нача́льник","zh":"上司","group":"28 职业·工作","ipa":"[nɐˈtɕælʲnʲɪk]","ex":{"en":"Начальник попросил меня подготовить отчёт к пятнице.","zh":"上司让我周五前准备好报告。"}},{"en":"продаве́ц","zh":"售货员","group":"28 职业·工作","ipa":"[prədɐˈvʲets]","ex":{"en":"Продавец в магазине вежливо ответил на все вопросы.","zh":"商店的售货员礼貌地回答了所有问题。"}},{"en":"води́тель","zh":"司机","group":"28 职业·工作","ipa":"[vɐˈdʲitʲɪlʲ]","ex":{"en":"Водитель автобуса помог бабушке выйти на остановке.","zh":"公交车司机帮助奶奶在车站下了车。"}},{"en":"полице́йский","zh":"警察","group":"28 职业·工作","ipa":"[pəlʲɪˈtsɛjskʲɪj]","ex":{"en":"Полицейский остановил машину и проверил документы.","zh":"警察拦下汽车，检查了证件。"}},{"en":"перево́дчик","zh":"翻译","group":"28 职业·工作","ipa":"[pʲɪrʲɪˈvotɕːɪk]","ex":{"en":"Переводчик перевёл нашу речь на китайский язык.","zh":"翻译把我们的话译成了中文。"}},{"en":"по́вар","zh":"厨师","group":"28 职业·工作","ipa":"[ˈpovər]","ex":{"en":"Повар в этом ресторане готовит настоящие шедевры.","zh":"这家餐厅的厨师做出的菜真是杰作。"}},{"en":"официа́нт","zh":"服务员","group":"28 职业·工作","ipa":"[ɐfʲɪtsɨˈant]","ex":{"en":"Официант принёс нам меню и стакан воды.","zh":"服务员给我们拿来了菜单和一杯水。"}},{"en":"юри́ст","zh":"律师","group":"28 职业·工作","ipa":"[jʉˈrʲist]","ex":{"en":"Мой друг юрист, он работает в большой фирме.","zh":"我的朋友是律师，他在一家大公司工作。"}},{"en":"бухга́лтер","zh":"会计","group":"28 职业·工作","ipa":"[bʊˈɡaltʲɪr]","ex":{"en":"Бухгалтер проверяет все документы очень внимательно.","zh":"会计非常仔细地核对所有文件。"}},{"en":"рабо́та","zh":"工作","group":"28 职业·工作","ipa":"[rɐˈbotə]","ex":{"en":"Я люблю свою работу, потому что она интересная.","zh":"我喜欢我的工作，因为它很有趣。"}},{"en":"компа́ния","zh":"公司","group":"28 职业·工作","ipa":"[kɐmˈpanʲɪjə]","ex":{"en":"Наша компания открыла новый офис в центре города.","zh":"我们公司在市中心开了一个新办公室。"}},{"en":"о́фис","zh":"办公室","group":"28 职业·工作","ipa":"[ˈofʲɪs]","ex":{"en":"Наш офис находится на пятом этаже.","zh":"我们的办公室在五楼。"}},{"en":"встава́ть","zh":"起床","group":"29 日常动词","ipa":"[fstɐˈvatʲ]","ex":{"en":"Я встаю каждый день в семь часов утра.","zh":"我每天早上七点起床。"}},{"en":"ложи́ться спать","zh":"睡觉","group":"29 日常动词","ipa":"[lɐˈʐɨtsːə spatʲ]","ex":{"en":"Дети ложатся спать в девять часов вечера.","zh":"孩子们晚上九点睡觉。"}},{"en":"за́втракать","zh":"吃早饭","group":"29 日常动词","ipa":"[ˈzaftrəkətʲ]","ex":{"en":"Мы завтракаем на кухне и обсуждаем планы.","zh":"我们在厨房吃早饭，一边讨论计划。"}},{"en":"обе́дать","zh":"吃午饭","group":"29 日常动词","ipa":"[ɐˈbʲedətʲ]","ex":{"en":"В полдень мы обедаем в маленьком кафе.","zh":"中午我们在一家小咖啡馆吃午饭。"}},{"en":"у́жинать","zh":"吃晚饭","group":"29 日常动词","ipa":"[ˈuʐɨnətʲ]","ex":{"en":"Вся семья ужинает вместе и рассказывает новости.","zh":"全家人一起吃晚饭，聊聊新闻。"}},{"en":"рабо́тать","zh":"工作","group":"29 日常动词","ipa":"[rɐˈbotətʲ]","ex":{"en":"Мой папа работает в банке уже десять лет.","zh":"我爸爸在银行工作已经十年了。"}},{"en":"учи́ться","zh":"学习","group":"29 日常动词","ipa":"[ʊˈtɕitsːə]","ex":{"en":"Я учусь в университете и изучаю русский язык.","zh":"我在大学学习，学的是俄语。"}},{"en":"чита́ть","zh":"读","group":"29 日常动词","ipa":"[tɕɪˈtatʲ]","ex":{"en":"Перед сном я читаю интересную книгу.","zh":"睡前我读一本有趣的书。"}},{"en":"писа́ть","zh":"写","group":"29 日常动词","ipa":"[pʲɪˈsatʲ]","ex":{"en":"Она пишет письмо бабушке каждый месяц.","zh":"她每个月给奶奶写一封信。"}},{"en":"говори́ть","zh":"说","group":"29 日常动词","ipa":"[ɡəvɐˈrʲitʲ]","ex":{"en":"Мы говорим по-русски на уроках и дома.","zh":"我们在课上和家里都说俄语。"}},{"en":"слу́шать","zh":"听","group":"29 日常动词","ipa":"[ˈsluʂətʲ]","ex":{"en":"Я люблю слушать музыку в наушниках.","zh":"我喜欢戴耳机听音乐。"}},{"en":"смотре́ть","zh":"看","group":"29 日常动词","ipa":"[smɐˈtrʲetʲ]","ex":{"en":"Вечером мы смотрим фильм вместе с детьми.","zh":"晚上我们和孩子们一起看电影。"}},{"en":"гото́вить","zh":"做饭","group":"29 日常动词","ipa":"[ɡɐˈtovʲɪtʲ]","ex":{"en":"Мама готовит борщ и салат на обед.","zh":"妈妈午饭做红菜汤和沙拉。"}},{"en":"убира́ть","zh":"打扫","group":"29 日常动词","ipa":"[ʊbʲɪˈratʲ]","ex":{"en":"По субботам я убираю свою комнату.","zh":"每周六我打扫自己的房间。"}},{"en":"стира́ть","zh":"洗（衣服）","group":"29 日常动词","ipa":"[sʲtʲɪˈratʲ]","ex":{"en":"Я стираю одежду в машине каждую неделю.","zh":"我每周用洗衣机洗衣服。"}},{"en":"гуля́ть","zh":"散步","group":"29 日常动词","ipa":"[ɡʊˈlʲatʲ]","ex":{"en":"Мы любим гулять по набережной вечером.","zh":"我们喜欢傍晚在江边散步。"}},{"en":"отдыха́ть","zh":"休息","group":"29 日常动词","ipa":"[ɐdːɨˈxatʲ]","ex":{"en":"После работы он отдыхает на диване с книгой.","zh":"下班后他躺在沙发上读书休息。"}},{"en":"занима́ться спо́ртом","zh":"锻炼","group":"29 日常动词","ipa":"[zənʲɪˈmatsːə ˈsportəm]","ex":{"en":"Я занимаюсь спортом три раза в неделю.","zh":"我每周锻炼三次。"}},{"en":"покупа́ть","zh":"买","group":"29 日常动词","ipa":"[pəkʊˈpatʲ]","ex":{"en":"Каждое утро я покупаю свежий хлеб в булочной.","zh":"每天早上我在面包房买新鲜面包。"}},{"en":"игра́ть","zh":"玩","group":"29 日常动词","ipa":"[ɪˈɡratʲ]","ex":{"en":"Дети играют в футбол во дворе после школы.","zh":"孩子们放学后在院子里踢足球。"}},{"en":"ждать","zh":"等待","group":"29 日常动词","ipa":"[ʐdatʲ]","ex":{"en":"Я жду автобус на остановке уже двадцать минут.","zh":"我在车站等公交车已经二十分钟了。"}},{"en":"помога́ть","zh":"帮助","group":"29 日常动词","ipa":"[pəmɐˈɡatʲ]","ex":{"en":"Она всегда помогает мне с домашним заданием.","zh":"她总是帮我做作业。"}},{"en":"знать","zh":"知道","group":"29 日常动词","ipa":"[znatʲ]","ex":{"en":"Я хорошо знаю этот город и все его улицы.","zh":"我很了解这座城市和它的所有街道。"}},{"en":"хоте́ть","zh":"想要","group":"29 日常动词","ipa":"[xɐˈtʲetʲ]","ex":{"en":"Я хочу поехать летом на море с друзьями.","zh":"我想夏天和朋友去海边。"}},{"en":"мочь","zh":"能够","group":"29 日常动词","ipa":"[motɕ]","ex":{"en":"Ты можешь помочь мне с этими тяжёлыми сумками?","zh":"你能帮我拿这些很重的包吗？"}},{"en":"мо́жно","zh":"可以","group":"30 情态·常用句","ipa":"[ˈmoʐnə]","ex":{"en":"Можно открыть окно? Здесь очень душно.","zh":"可以开窗吗？这里很闷。"}},{"en":"нельзя́","zh":"不行；禁止","group":"30 情态·常用句","ipa":"[nʲɪlʲˈzʲa]","ex":{"en":"Здесь нельзя курить, это запрещено законом.","zh":"这里不可以吸烟，这是法律禁止的。"}},{"en":"ну́жно / на́до","zh":"需要；必须","group":"30 情态·常用句","ipa":"[ˈnuʐnə] / [ˈnadə]","ex":{"en":"Мне нужно купить продукты и приготовить ужин.","zh":"我需要买食材，然后做晚饭。"}},{"en":"я хочу́","zh":"我想要","group":"30 情态·常用句","ipa":"[ja xɐˈtɕu]","ex":{"en":"Я хочу чашку горячего чая с лимоном.","zh":"我想要一杯加柠檬的热茶。"}},{"en":"я до́лжен / должна́","zh":"我必须（男／女）","group":"30 情态·常用句","ipa":"[ja ˈdolʐɨn] / [dɐlˈʐna]","ex":{"en":"Каждый день я должен принимать важные решения.","zh":"每天我都必须做出重要的决定。"}},{"en":"я не мо́гу","zh":"我不能","group":"30 情态·常用句","ipa":"[ja nʲɪ mɐˈɡu]","ex":{"en":"Я не могу прийти сегодня, потому что сильно болею.","zh":"我今天不能来，因为我病得很重。"}},{"en":"дава́й","zh":"来吧；让我们","group":"30 情态·常用句","ipa":"[dɐˈvaj]","ex":{"en":"Давай вместе приготовим ужин, а потом погуляем.","zh":"我们一起做晚饭吧，然后去散步。"}},{"en":"Мне на́до идти́","zh":"我得走了","group":"30 情态·常用句","ipa":"[mnʲe ˈnadə ɪˈtʲːi]","ex":{"en":"Извините, уже поздно, поэтому мне пора бежать.","zh":"抱歉，已经很晚了，所以我得赶紧走了。"}},{"en":"Что ты де́лаешь?","zh":"你在做什么？","group":"30 情态·常用句","ipa":"[ʂto tɨ ˈdʲeləjɪʂ]","ex":{"en":"Скажи, пожалуйста, чем ты сейчас занят?","zh":"请你告诉我，你现在在忙什么？"}},{"en":"Дава́й встре́тимся!","zh":"我们见面吧！","group":"30 情态·常用句","ipa":"[dɐˈvaj ˈfstrʲetʲɪmsʲə]","ex":{"en":"Может, увидимся завтра после работы в кафе?","zh":"也许明天下班后我们在咖啡馆见？"}},{"en":"Дава́й начнём","zh":"我们开始吧","group":"30 情态·常用句","ipa":"[dɐˈvaj nɐtɕˈnʲɵm]","ex":{"en":"Все уже собрались, поэтому пора начинать работу.","zh":"大家都到齐了，所以该开始工作了。"}},{"en":"Я хо́чу есть","zh":"我想吃东西","group":"30 情态·常用句","ipa":"[ja ˈxotɕʊ jesʲtʲ]","ex":{"en":"Я очень проголодался, давай пойдём скорее обедать.","zh":"我很饿了，我们快去吃饭吧。"}}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const KNOWN_KEY = 'ru_known';
+const WRONG_KEY = 'ru_wrong';
+const LEARN_MODE = true;
+
+// ================= 公共工具 =================
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stripTags = s => String(s).replace(/<br\s*\/?>/gi, '；').replace(/<[^>]+>/g, '');
+function dstr(dt) { const d = dt || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function addDays(s, n) { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return dstr(d); }
+const jget = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } };
+const jset = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+function download(name, text, mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: mime || 'text/plain;charset=utf-8' }));
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+// ---------- 音频播放（两种模式共用） ----------
+// 每次点击都新建 Audio：不复用旧实例，避免移动端复用 ended/失败状态导致“点了没声音”。
+// 不在 URL 上拼时间戳：保留浏览器 HTTP 缓存，弱网下第二次播放可立即出声。
+let _curAudio = null;
+function audioUrl(rel) {
+  if (!rel) return '';
+  const p = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+  const segs = p.split('/').filter(Boolean);
+  const up = '../'.repeat(Math.max(0, segs.length - 1));
+  return new URL(up + rel, document.baseURI).href;
+}
+function speakFallback(text, mark) {
+  if (!text || !('speechSynthesis' in window)) { if (mark) mark(); return; }
+  try {
+    const raw = String(text).replace(/<[^>]+>/g, '');
+    const u = new SpeechSynthesisUtterance(raw);
+    u.lang = /[\u0400-\u04FF]/.test(raw) ? 'ru-RU' : 'en-US';
+    u.rate = 0.9;
+    if (mark) { u.onend = mark; u.onerror = mark; }
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (e) { if (mark) mark(); }
+}
+function playAudio(url, btn, text) {
+  if (!url) { speakFallback(text, btn ? () => btn.classList.remove('playing') : null); return; }
+  if (_curAudio) { try { _curAudio.pause(); } catch (e) {} }
+  const a = new Audio();
+  a.preload = 'auto';
+  a.src = url;
+  _curAudio = a;
+  const mark = () => { if (btn) btn.classList.remove('playing'); };
+  a.onended = mark;
+  a.onerror = () => { speakFallback(text, mark); };   // MP3 缺失/加载失败 → 用系统语音朗读兜底
+  if (btn) btn.classList.add('playing');
+  const retry = () => {
+    if (a.error) { speakFallback(text, mark); return; }
+    try {
+      a.load();
+      const p2 = a.play();
+      if (p2 && p2.catch) p2.catch(() => speakFallback(text, mark));
+    } catch (e) { speakFallback(text, mark); }
+  };
+  try {
+    const p = a.play();
+    if (p && p.catch) p.catch(err => {
+      if (err && err.name === 'NotAllowedError') { mark(); return; }
+      retry();
+    });
+  } catch (e) { retry(); }
+}
+
+// 正面只显示英文例句；背面显示例句中文翻译（数据里没有 ex 字段时整块隐藏）
+function setExample(d) {
+  const ex = d && d.ex;
+  const has = !!(ex && ex.en);
+  $('exWrapF').hidden = !has;
+  $('exEnF').textContent = has ? ex.en : '';
+  const hasZh = !!(has && ex.zh);
+  $('exWrapB').hidden = !hasZh;
+  $('exZhB').textContent = hasZh ? ex.zh : '';
+}
+
+// 背面释义：长答案（法条问答类）自动缩小字号并左对齐
+function setBackZh(html) {
+  const w = $('wordBack');
+  w.innerHTML = html || '';
+  w.classList.toggle('long', stripTags(html || '').length > 45);
+}
+
+if (!LEARN_MODE) {
+// ================= 经典模式（原有逻辑，未改动） =================
+const store = {
+  get known() { try { return new Set(JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]')); } catch { return new Set(); } },
+  set known(set) { localStorage.setItem(KNOWN_KEY, JSON.stringify([...set])); },
+  get wrong() { try { return new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || '[]')); } catch { return new Set(); } },
+  set wrong(set) { localStorage.setItem(WRONG_KEY, JSON.stringify([...set])); }
+};
+
+let known = store.known;
+let wrong = store.wrong;
+let mode = 'study';        // 'study' 正常学习 | 'wrong' 错题本
+let queue = [];            // array of data indices
+let cur = 0;               // pointer into queue
+let flipped = false;
+let filtered = DATA.map((_, i) => i); // current group filter
+
+// ---------- group select ----------
+const groupSel = $('groupSel');
+const groups = [...new Set(DATA.map(d => d.group))];
+groupSel.innerHTML = '<option value="">全部（' + DATA.length + '）</option>' +
+  groups.map(g => {
+    const n = DATA.filter(d => d.group === g).length;
+    return `<option value="${g}">${g}（${n}）</option>`;
+  }).join('');
+groupSel.onchange = () => {
+  filtered = DATA.map((d, i) => ({ d, i })).filter(x => !groupSel.value || x.d.group === groupSel.value).map(x => x.i);
+  buildQueue();
+};
+
+// ---------- header stats / mode ----------
+function updateHeader() {
+  $('btnWrongBook').classList.toggle('active', mode === 'wrong');
+  $('btnWrongBook').innerHTML = mode === 'wrong'
+    ? '返回学习'
+    : '错题本<span class="badge">' + wrong.size + '</span>';
+  $('statsLine').innerHTML = mode === 'wrong'
+    ? '错题待消除 <b class="red">' + wrong.size + '</b>'
+    : '已掌握 <b>' + known.size + '</b> / <span>' + DATA.length + '</span>';
+}
+
+// ---------- queue ----------
+function buildQueue() {
+  let list = filtered.slice();
+  if (mode === 'wrong') list = list.filter(i => wrong.has(DATA[i].en));
+  queue = list;
+  cur = 0;
+  $('done').hidden = true;
+  $('study').style.display = '';
+  $('actions').style.visibility = '';
+  updateHeader();
+  render();
+}
+function restartGroup() { buildQueue(); }
+function reviewUnknown() {
+  queue = filtered.filter(i => !known.has(DATA[i].en));
+  cur = 0;
+  $('done').hidden = true;
+  $('study').style.display = '';
+  $('actions').style.visibility = '';
+  render();
+}
+
+// ---------- render ----------
+let backFillTimer = null;
+function render() {
+  if (queue.length === 0 || cur >= queue.length) { renderDone(); return; }
+  const d = DATA[queue[cur]];
+  const wasFlipped = flipped;
+  if (backFillTimer) { clearTimeout(backFillTimer); backFillTimer = null; }
+  flipped = false;
+  $('card').classList.remove('flipped');
+  $('btnFlip').hidden = false;
+  $('btnFlip').disabled = false;
+  $('btnUnknown').hidden = true;
+  $('btnKnown').hidden = true;
+  // 正面内容立即更新（翻回时正面后半段才可见，安全）
+  $('wordFront').innerHTML = d.en;
+  $('wordFront').classList.toggle('long', String(d.en).length > 24);
+  $('ipaText').textContent = d.ipa || '';
+  // 没有 MP3 时喇叭改用浏览器 TTS 朗读，仍保留按钮
+  const canSpeak = !!(d.en && String(d.en).trim());
+  $('ipaFront').hidden = !d.ipa && !canSpeak;
+  $('speakFront').hidden = !canSpeak;
+  $('tagFront').textContent = d.group;
+  $('knownDot').hidden = mode === 'wrong' || !known.has(d.en);
+  $('wrongDot').hidden = !wrong.has(d.en);
+  $('posFront').textContent = `${cur + 1} / ${queue.length}`;
+  $('btnKnown').textContent = mode === 'wrong' ? '答对了 →' : '认识 →';
+  $('btnUnknown').textContent = mode === 'wrong' ? '还没记住 ←' : '不认识 ←';
+  $('progressFill').style.width = (cur / queue.length * 100) + '%';
+  $('progressNum').textContent = `${cur} / ${queue.length}`;
+  // 答案（背面）内容：若当前已翻转，翻回动画前半段背面仍可见，
+  // 先清空避免新答案闪现，等动画过半（约 250ms）背面不可见时再填入
+  if (wasFlipped) {
+    setBackZh('');
+    $('enBack').textContent = '';
+    $('tagBack').textContent = '';
+    $('exWrapB').hidden = true;
+    backFillTimer = setTimeout(() => {
+      setBackZh(d.zh);
+      $('tagBack').textContent = d.group;
+      $('enBack').textContent = d.en + (d.ipa ? '  ' + d.ipa : '');
+      setExample(d);
+      backFillTimer = null;
+    }, 250);
+  } else {
+    setBackZh(d.zh);
+    $('tagBack').textContent = d.group;
+    $('enBack').textContent = d.en + (d.ipa ? '  ' + d.ipa : '');
+    setExample(d);
+  }
+  updateHeader();
+}
+
+function renderDone() {
+  $('study').style.display = 'none';
+  $('done').hidden = false;
+  $('actions').style.visibility = 'hidden';
+  if (mode === 'wrong') {
+    const wrongInFilter = filtered.filter(i => wrong.has(DATA[i].en)).length;
+    $('doneTitle').textContent = wrongInFilter === 0 ? '错题全部消除 🎉' : '本轮错题过完 🎉';
+    $('doneText').textContent = wrongInFilter === 0
+      ? '当前范围的错题都已重新答对。' + (wrong.size === 0 ? '错题本已清空，继续保持！' : '其他分组还有错题，可切换分组继续。')
+      : `还有 ${wrongInFilter} 张错题未消除，再练一遍直到全部答对。`;
+    $('btnAgainUnknown').hidden = true;
+    $('btnRestart').textContent = wrongInFilter === 0 ? '返回学习' : '再练一遍错题';
+  } else {
+    const unknownInFilter = filtered.filter(i => !known.has(DATA[i].en)).length;
+    $('doneTitle').textContent = '本组完成 🎉';
+    $('doneText').textContent = unknownInFilter === 0
+      ? '太棒了！当前范围的卡片全部掌握。'
+      : `本组完成，当前范围还有 ${unknownInFilter} 张未掌握。`;
+    $('btnAgainUnknown').hidden = unknownInFilter === 0;
+    $('btnRestart').textContent = '重新开始本组';
+  }
+  $('progressFill').style.width = '100%';
+  $('progressNum').textContent = `${queue.length} / ${queue.length}`;
+  updateHeader();
+}
+
+$('speakFront').addEventListener('click', e => {
+  e.stopPropagation(); e.preventDefault();
+  const d = DATA[queue[cur]];
+  if (d && d.en) playAudio(audioUrl(d.audio || ''), $('speakFront'), d.en);
+});
+
+// ---------- interactions ----------
+function flip() {
+  if ($('done').hidden === false) return;
+  flipped = !flipped;
+  $('card').classList.toggle('flipped', flipped);
+  $('btnFlip').hidden = flipped;
+  $('btnUnknown').hidden = !flipped;
+  $('btnKnown').hidden = !flipped;
+}
+function afterAnswer() {
+  flipped = false;
+  updateHeader();
+  render();
+  $('actions').style.visibility = '';
+}
+$('btnFlip').onclick = flip;
+// 正常模式：认识=加入已掌握；错题本：答对=从错题本消除
+$('btnKnown').onclick = () => {
+  const d = DATA[queue[cur]];
+  if (mode === 'wrong') {
+    wrong.delete(d.en);
+    store.wrong = wrong;
+    queue.splice(cur, 1);          // 不前进，下一张移到当前位置
+  } else {
+    known.add(d.en);
+    store.known = known;
+    cur++;
+  }
+  afterAnswer();
+};
+// 任何模式下不认识都收录错题本，并排到队尾再出现
+$('btnUnknown').onclick = () => {
+  const d = DATA[queue[cur]];
+  wrong.add(d.en);
+  store.wrong = wrong;
+  queue.push(queue[cur]);
+  if (mode === 'wrong') queue.splice(cur, 1);
+  else cur++;
+  afterAnswer();
+};
+$('btnShuffle').onclick = () => {
+  for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]]; }
+  cur = 0; render();
+};
+$('btnReset').onclick = () => {
+  if (!confirm('确定清空所有已掌握记录？（错题本不受影响，需在错题本内答对消除）')) return;
+  known = new Set(); store.known = known;
+  buildQueue();
+};
+$('btnWrongBook').onclick = () => {
+  mode = mode === 'study' ? 'wrong' : 'study';
+  buildQueue();
+};
+$('btnAgainUnknown').onclick = () => { $('actions').style.visibility = ''; reviewUnknown(); };
+$('btnRestart').onclick = () => {
+  $('actions').style.visibility = '';
+  if (mode === 'wrong') buildQueue(); else restartGroup();
+};
+
+document.onkeydown = e => {
+  if (e.code === 'Space') { e.preventDefault(); flip(); }
+  else if (e.code === 'ArrowRight' && !$('btnKnown').hidden) $('btnKnown').click();
+  else if (e.code === 'ArrowLeft' && !$('btnUnknown').hidden) $('btnUnknown').click();
+};
+
+buildQueue();
+
+} else {
+// ================= 学习模式：间隔复习系统 =================
+const P = KNOWN_KEY.replace(/_(known|wrong)$/, '');
+const K = {
+  srs: P + '_srs', log: P + '_log', cfg: P + '_cfg', custom: P + '_custom',
+  lists: P + '_lists', wrong: P + '_wrong2', revlog: P + '_revlog',
+  remind: P + '_lastremind', mig: P + '_mig1', seq: P + '_cseq',
+  perfect: P + '_perfect', everWrong: P + '_everwrong'
+};
+const STATE_NAMES = ['未学', '学习中', '已掌握', '易忘'];
+
+let custom = jget(K.custom, []);          // [{cid:'u1', en, zh, ipa?, audio?}]
+let ALL = DATA.concat(custom);
+let S = jget(K.srs, {});                  // id -> {s,due,iv,ef,reps,lap,last,w,r}
+let log = jget(K.log, {});                // 'YYYY-MM-DD' -> {n,r,ok,bad,q}
+let revlog = jget(K.revlog, []);          // [{d,iv,g}]
+let wrongSet = new Set(jget(K.wrong, []));
+let lists = jget(K.lists, []);            // [{name, ids:[]}]
+let cfg = Object.assign({ newPerDay: 20, goal: 30, remindOn: false, remindTime: '20:00' }, jget(K.cfg, {}));
+
+const DEF = () => ({ s: 0, due: '', iv: 0, ef: 2.5, reps: 0, lap: 0, last: '', w: 0, r: 0 });
+const getC = id => Object.assign(DEF(), S[id]);
+function saveAll() { jset(K.srs, S); jset(K.log, log); jset(K.revlog, revlog); jset(K.wrong, [...wrongSet]); jset(K.cfg, cfg); jset(K.custom, custom); jset(K.lists, lists); }
+function rebuildAll() { ALL = DATA.concat(custom); }
+function idOf(i) { return i < DATA.length ? i : ALL[i].cid; }
+function indexOfId(id) { if (typeof id === 'number') return id; return DATA.length + custom.findIndex(c => c.cid === id); }
+function record(kind) {
+  const t = dstr();
+  const e = log[t] || (log[t] = { n: 0, r: 0, ok: 0, bad: 0, q: 0 });
+  if (kind === 'new') e.n++; else if (kind === 'rev') e.r++;
+  else if (kind === 'ok') e.ok++; else if (kind === 'bad') e.bad++;
+  else if (kind === 'q') e.q++;
+}
+function hasActivity(d) { const t = log[d]; return !!t && ((t.n || 0) + (t.r || 0) + (t.q || 0) > 0); }
+function streak() {
+  let s = 0, d = dstr();
+  if (!hasActivity(d)) d = addDays(d, -1);
+  while (hasActivity(d)) { s++; d = addDays(d, -1); }
+  return s;
+}
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ---------- 旧数据迁移（已知/错题） ----------
+if (!localStorage.getItem(K.mig)) {
+  const oldKnown = jget(KNOWN_KEY, []), oldWrong = jget(WRONG_KEY, []);
+  const byEn = {}; DATA.forEach((d, i) => { if (!(d.en in byEn)) byEn[d.en] = i; });
+  const today = dstr();
+  oldKnown.forEach(en => { const i = byEn[en]; if (i != null && !S[i]) S[i] = Object.assign(DEF(), { s: 2, iv: 7, reps: 3, due: addDays(today, 7), last: today }); });
+  oldWrong.forEach(en => {
+    const i = byEn[en]; if (i == null) return;
+    if (!S[i]) S[i] = Object.assign(DEF(), { s: 1, due: today });
+    wrongSet.add(i);
+  });
+  if (wrongSet.size) localStorage.setItem(K.everWrong, '1');
+  localStorage.setItem(K.mig, '1');
+  saveAll();
+}
+
+// ---------- 分组选择 ----------
+const groupSel = $('groupSel');
+const groups = [...new Set(DATA.map(d => d.group))];
+groupSel.innerHTML = '<option value="">全部（' + DATA.length + (custom.length ? ' + 自定义 ' + custom.length : '') + '）</option>' +
+  groups.map(g => `<option value="${g}">${g}（${DATA.filter(d => d.group === g).length}）</option>`).join('') +
+  (custom.length ? `<option value="自定义">自定义（${custom.length}）</option>` : '');
+
+// ---------- 布局切换 ----------
+document.body.classList.add('learn');
+$('btnShuffle').style.display = 'none';
+$('btnWrongBook').style.display = 'none';
+$('btnReset').style.display = 'none';
+$('tabbar').hidden = false;
+$('footText').textContent = '科学间隔复习 · 认识/模糊/不认识三档评分 · 数据保存在本地浏览器';
+const VIEWS = ['viewStudy', 'viewList', 'viewQuiz', 'viewStats', 'viewMe'];
+function showView(v) {
+  VIEWS.forEach(id => $(id).hidden = id !== v);
+  document.querySelectorAll('#tabbar .tab').forEach(t => t.classList.toggle('active', t.dataset.v === v));
+  if (v === 'viewList') renderList();
+  if (v === 'viewQuiz') renderQuizMenu();
+  if (v === 'viewStats') renderStats();
+  if (v === 'viewMe') renderMe();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('#tabbar .tab').forEach(t => t.onclick = () => showView(t.dataset.v));
+
+// ---------- SM-2 变体调度 ----------
+function previewIv(c, g) {
+  if (g === 0) return 0;
+  if (c.reps === 0) return 1;
+  if (c.reps === 1) return g === 1 ? 3 : 6;
+  return Math.min(365, Math.max(c.iv + 1, Math.round(c.iv * (g === 1 ? 1.2 : c.ef))));
+}
+function grade(id, g) {
+  const today = dstr();
+  const c = getC(id);
+  const prevIv = c.iv, wasNew = c.s === 0;
+  if (g === 0) {
+    c.lap++; c.ef = Math.max(1.3, c.ef - 0.2); c.reps = 0; c.iv = 0; c.due = today;
+    c.s = c.lap >= 2 ? 3 : 1;
+    c.w++;
+    wrongSet.add(id); localStorage.setItem(K.everWrong, '1');
+    record('bad');
+    if ((session.againCount[id] || 0) < 3) { session.queue.push(id); session.againCount[id] = (session.againCount[id] || 0) + 1; }
+  } else {
+    c.ef = g === 1 ? Math.max(1.3, c.ef - 0.15) : Math.min(3.0, c.ef + 0.1);
+    c.iv = previewIv(c, g);
+    c.reps++; c.due = addDays(today, c.iv); c.r++;
+    if (c.s === 0) c.s = 1;
+    if ((c.s === 1 || c.s === 3) && c.reps >= 3 && c.iv >= 7) { c.s = 2; wrongSet.delete(id); }
+    record('ok');
+  }
+  record(wasNew ? 'new' : 'rev');
+  c.last = today;
+  revlog.push({ d: today, iv: prevIv, g });
+  if (revlog.length > 3000) revlog.splice(0, revlog.length - 3000);
+  S[id] = c;
+  saveAll();
+}
+
+// ---------- 今日队列 ----------
+const session = { queue: [], cur: 0, againCount: {}, ok: 0, bad: 0, newSeen: 0, revSeen: 0 };
+function newTodayCount() { const t = log[dstr()]; return t ? (t.n || 0) : 0; }
+function dueReviewCount(scope) {
+  const today = dstr(); let n = 0;
+  for (let i = 0; i < ALL.length; i++) {
+    const c = S[idOf(i)]; if (!c || c.s === 0) continue;
+    if (scope && ALL[i].group !== scope) continue;
+    if (c.due && c.due <= today) n++;
+  }
+  return n;
+}
+function buildLearnQueue() {
+  const today = dstr(), scope = groupSel.value;
+  const reviews = [], news = [];
+  for (let i = 0; i < ALL.length; i++) {
+    if (scope && ALL[i].group !== scope) continue;
+    const id = idOf(i), c = S[id];
+    if (!c || c.s === 0) { news.push(id); continue; }
+    if (c.due && c.due <= today) reviews.push(id);
+  }
+  reviews.sort((a, b) => (S[a].due < S[b].due ? -1 : S[a].due > S[b].due ? 1 : (S[b].iv - S[a].iv)));
+  const newLeft = Math.max(0, cfg.newPerDay - newTodayCount());
+  session.queue = reviews.concat(news.slice(0, newLeft));
+  session.cur = 0; session.againCount = {};
+  session.ok = 0; session.bad = 0; session.newSeen = 0; session.revSeen = 0;
+  $('done').hidden = true;
+  $('study').style.display = '';
+  renderLearnCard();
+}
+groupSel.onchange = buildLearnQueue;
+
+// ---------- 学习卡片渲染 ----------
+let flipped = false, backFillTimer = null;
+function currentId() { return session.queue[session.cur]; }
+function updateLearnHeader() {
+  const t = log[dstr()] || {};
+  $('statsLine').innerHTML =
+    `今日 新 <b class="blu">${t.n || 0}</b>/${cfg.newPerDay} · 复习 <b>${t.r || 0}</b> · 连续 <b>${streak()}</b> 天`;
+}
+function renderLearnCard() {
+  updateLearnHeader();
+  if (session.cur >= session.queue.length) { renderLearnDone(); return; }
+  const id = currentId(), d = ALL[indexOfId(id)], c = getC(id);
+  const wasFlipped = flipped;
+  if (backFillTimer) { clearTimeout(backFillTimer); backFillTimer = null; }
+  flipped = false;
+  $('card').classList.remove('flipped');
+  $('btnFlip').hidden = false;
+  $('rateBar').hidden = true;
+  $('wordFront').innerHTML = esc(d.en);
+  $('wordFront').classList.toggle('long', String(d.en).length > 24);
+  $('ipaText').textContent = d.ipa || '';
+  const canSpeak = !!(d.en && String(d.en).trim());
+  $('ipaFront').hidden = !d.ipa && !canSpeak;
+  $('speakFront').hidden = !canSpeak;
+  $('tagFront').textContent = d.group || '自定义';
+  // 状态角标
+  const dot = $('knownDot');
+  dot.hidden = c.s === 0;
+  dot.className = 'known-dot st' + c.s;
+  dot.textContent = STATE_NAMES[c.s];
+  $('wrongDot').hidden = !wrongSet.has(id);
+  $('cardMeta').textContent = c.s === 0 ? '新词' : (c.last ? `复习 · 距上次 ${Math.max(0, Math.round((new Date(dstr()) - new Date(c.last)) / 86400000))} 天` : '复习');
+  $('posFront').textContent = `${session.cur + 1} / ${session.queue.length}`;
+  $('progressFill').style.width = (session.cur / session.queue.length * 100) + '%';
+  $('progressNum').textContent = `${session.cur} / ${session.queue.length}`;
+  // 评分按钮上的下次间隔预览
+  $('btnAgain').querySelector('small').textContent = '稍后重学';
+  $('btnHard').querySelector('small').textContent = previewIv(c, 1) + ' 天后复习';
+  $('btnGood').querySelector('small').textContent = previewIv(c, 2) + ' 天后复习';
+  if (wasFlipped) {
+    setBackZh(''); $('enBack').textContent = ''; $('tagBack').textContent = '';
+    $('exWrapB').hidden = true;
+    backFillTimer = setTimeout(() => {
+      setBackZh(d.zh);
+      $('tagBack').textContent = d.group || '自定义';
+      $('enBack').textContent = d.en + (d.ipa ? '  ' + d.ipa : '');
+      setExample(d);
+      backFillTimer = null;
+    }, 250);
+  } else {
+    setBackZh(d.zh);
+    $('tagBack').textContent = d.group || '自定义';
+    $('enBack').textContent = d.en + (d.ipa ? '  ' + d.ipa : '');
+    setExample(d);
+  }
+}
+function renderLearnDone() {
+  $('study').style.display = 'none';
+  $('rateBar').hidden = true;
+  $('btnFlip').hidden = true;
+  $('done').hidden = false;
+  const t = log[dstr()] || {};
+  const total = session.ok + session.bad;
+  const acc = total ? Math.round(session.ok / total * 100) : 100;
+  const dueTomorrow = (() => { const tm = addDays(dstr(), 1); let n = 0; for (const id in S) if (S[id].s > 0 && S[id].due === tm) n++; return n; })();
+  const remainDue = dueReviewCount(groupSel.value);
+  $('doneTitle').textContent = remainDue > 0 ? '本批完成' : '今日任务完成 🎉';
+  $('doneText').textContent =
+    `本次正确率 ${acc}%（对 ${session.ok} / 错 ${session.bad}）\n` +
+    `今日累计：新词 ${t.n || 0} 张 · 复习 ${t.r || 0} 张 · 连续打卡 ${streak()} 天` +
+    (dueTomorrow ? `\n明日预计到期 ${dueTomorrow} 张` : '') +
+    (remainDue > 0 ? `\n当前范围还有 ${remainDue} 张到期复习，点击下方按钮继续` : '');
+  const againBtn = $('btnAgainUnknown'), restartBtn = $('btnRestart');
+  if (remainDue > 0) {
+    againBtn.hidden = false; againBtn.textContent = '继续复习到期卡片';
+    restartBtn.textContent = '查看学习统计';
+  } else {
+    againBtn.hidden = wrongSet.size < 4;
+    againBtn.textContent = `错题重测（${wrongSet.size} 词）`;
+    restartBtn.textContent = '查看学习统计';
+  }
+  againBtn.onclick = () => {
+    if (remainDue > 0) { buildLearnQueue(); return; }
+    showView('viewQuiz'); startQuiz('wrong');
+  };
+  restartBtn.onclick = () => showView('viewStats');
+  $('progressFill').style.width = '100%';
+  $('progressNum').textContent = `${session.queue.length} / ${session.queue.length}`;
+  updateLearnHeader();
+}
+function flip() {
+  if (!$('done').hidden) return;
+  flipped = !flipped;
+  $('card').classList.toggle('flipped', flipped);
+  $('btnFlip').hidden = flipped;
+  $('rateBar').hidden = !flipped;
+}
+function answer(g) {
+  if (session.cur >= session.queue.length) return;
+  const id = currentId(), wasNew = getC(id).s === 0;
+  if (g === 0) session.bad++; else session.ok++;
+  if (wasNew) session.newSeen++; else session.revSeen++;
+  grade(id, g);
+  session.cur++;
+  renderLearnCard();
+}
+$('btnFlip').onclick = flip;
+$('btnAgain').onclick = () => answer(0);
+$('btnHard').onclick = () => answer(1);
+$('btnGood').onclick = () => answer(2);
+$('speakFront').addEventListener('click', e => {
+  e.stopPropagation(); e.preventDefault();
+  if (session.cur >= session.queue.length) return;
+  const d = ALL[indexOfId(currentId())];
+  if (d && d.en) playAudio(audioUrl(d.audio || ''), $('speakFront'), d.en);
+});
+document.onkeydown = e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!$('viewStudy').hidden) flip(); }
+  else if (!$('viewStudy').hidden && !$('rateBar').hidden) {
+    if (e.code === 'Digit1' || e.code === 'ArrowLeft') answer(0);
+    else if (e.code === 'Digit2' || e.code === 'ArrowDown') answer(1);
+    else if (e.code === 'Digit3' || e.code === 'ArrowRight') answer(2);
+  }
+};
+
+// ---------- 弹窗 ----------
+function openModal(html) { $('modalBox').innerHTML = html; $('modal').hidden = false; }
+function closeModal() { $('modal').hidden = true; $('modalBox').innerHTML = ''; }
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+
+// ---------- 词表视图 ----------
+const listState = { f: 'all', list: '', search: '', shown: 150 };
+function renderListSel() {
+  const sel = $('listSel');
+  sel.innerHTML = '<option value="">全部单词</option>' +
+    '<option value="__custom">我收藏的生词</option>' +
+    lists.map((l, i) => `<option value="L${i}">${esc(l.name)}（${l.ids.length}）</option>`).join('');
+  sel.value = listState.list;
+  $('btnDelList').hidden = !/^L\d+$/.test(listState.list);
+}
+function rowMatches(i) {
+  const id = idOf(i), d = ALL[i], c = getC(id);
+  if (listState.list === '__custom' && i < DATA.length) return false;
+  if (/^L\d+$/.test(listState.list)) {
+    const l = lists[+listState.list.slice(1)];
+    if (!l || !l.ids.includes(id)) return false;
+  }
+  if (listState.f === 'wrong') { if (!wrongSet.has(id)) return false; }
+  else if (listState.f !== 'all' && c.s !== +listState.f.slice(1)) return false;
+  if (listState.search) {
+    const q = listState.search.toLowerCase();
+    if (!String(d.en).toLowerCase().includes(q) && !stripTags(d.zh).toLowerCase().includes(q)) return false;
+  }
+  return true;
+}
+function renderList(reset) {
+  if (reset) listState.shown = 150;
+  renderListSel();
+  document.querySelectorAll('#stateChips .chip').forEach(ch => ch.classList.toggle('active', ch.dataset.f === listState.f));
+  const idxs = [];
+  for (let i = 0; i < ALL.length && idxs.length < listState.shown; i++) if (rowMatches(i)) idxs.push(i);
+  const rows = $('listRows');
+  if (!idxs.length) { rows.innerHTML = '<p class="note">没有符合条件的卡片</p>'; $('btnMoreRows').hidden = true; return; }
+  rows.innerHTML = idxs.map(i => {
+    const id = idOf(i), d = ALL[i], c = getC(id);
+    const dueTxt = c.s > 0 && c.due ? (c.due <= dstr() ? '待复习' : c.due.slice(5) + ' 到期') : '';
+    return `<div class="lrow">
+      <button class="speak-btn" data-say="${i}" ${d.en ? '' : 'hidden'} title="朗读">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+      <span class="lw">${esc(d.en)}</span>
+      <span class="lz" title="${esc(stripTags(d.zh))}">${esc(stripTags(d.zh))}</span>
+      <span class="lmeta">${dueTxt}</span>
+      <span class="stbadge st${c.s}">${STATE_NAMES[c.s]}</span>
+      ${wrongSet.has(id) ? '<button class="icon-btn" data-unwrong="' + esc(String(id)) + '" title="移出错题本">✓</button>' : ''}
+      <button class="icon-btn" data-tolist="${i}" title="加入词表">＋</button>
+      ${i >= DATA.length ? `<button class="icon-btn" data-edit="${i}" title="编辑">✎</button><button class="icon-btn" data-del="${i}" title="删除">🗑</button>` : ''}
+    </div>`;
+  }).join('');
+  let total = 0; for (let i = 0; i < ALL.length; i++) if (rowMatches(i)) total++;
+  $('btnMoreRows').hidden = idxs.length >= total;
+  $('btnMoreRows').textContent = `加载更多（已显示 ${idxs.length} / ${total}）`;
+}
+$('listRows').addEventListener('click', e => {
+  const say = e.target.closest('[data-say]');
+  if (say) { const d = ALL[+say.dataset.say]; if (d && d.en) playAudio(audioUrl(d.audio || ''), say, d.en); return; }
+  const uw = e.target.closest('[data-unwrong]');
+  if (uw) { const id = isNaN(+uw.dataset.unwrong) ? uw.dataset.unwrong : +uw.dataset.unwrong; wrongSet.delete(id); saveAll(); renderList(); return; }
+  const tl = e.target.closest('[data-tolist]');
+  if (tl) { openAddToList(+tl.dataset.tolist); return; }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) { openAddWord(+ed.dataset.edit); return; }
+  const del = e.target.closest('[data-del]');
+  if (del) { deleteCustom(+del.dataset.del); return; }
+});
+$('btnMoreRows').onclick = () => { listState.shown += 150; renderList(); };
+$('listSearch').oninput = e => { listState.search = e.target.value.trim(); renderList(true); };
+$('listSel').onchange = e => { listState.list = e.target.value; renderList(true); };
+document.querySelectorAll('#stateChips .chip').forEach(ch => ch.onclick = () => { listState.f = ch.dataset.f; renderList(true); });
+$('btnDelList').onclick = () => {
+  if (!/^L\d+$/.test(listState.list)) return;
+  const i = +listState.list.slice(1);
+  if (!confirm(`删除词表「${lists[i].name}」？（不会删除单词本身）`)) return;
+  lists.splice(i, 1); listState.list = ''; saveAll(); renderList(true);
+};
+
+function deleteCustom(i) {
+  const c = custom[i - DATA.length];
+  if (!c || !confirm(`删除生词「${c.en}」及其学习记录？`)) return;
+  const id = c.cid;
+  custom.splice(i - DATA.length, 1);
+  delete S[id]; wrongSet.delete(id);
+  lists.forEach(l => { l.ids = l.ids.filter(x => x !== id); });
+  rebuildAll(); saveAll(); renderList(true); renderGroupSelLearn();
+}
+function renderGroupSelLearn() {
+  const v = groupSel.value;
+  groupSel.innerHTML = '<option value="">全部（' + DATA.length + (custom.length ? ' + 自定义 ' + custom.length : '') + '）</option>' +
+    groups.map(g => `<option value="${g}">${g}（${DATA.filter(d => d.group === g).length}）</option>`).join('') +
+    (custom.length ? `<option value="自定义">自定义（${custom.length}）</option>` : '');
+  groupSel.value = v;
+}
+
+// 收藏生词 / 编辑生词
+async function lookupIpa(word) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word), { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!r.ok) return '';
+    const j = await r.json();
+    const ph = j && j[0] && j[0].phonetics;
+    if (ph) for (const p of ph) if (p.text) return p.text;
+  } catch (e) {}
+  return '';
+}
+function openAddWord(editIdx) {
+  const editing = editIdx != null;
+  const old = editing ? ALL[editIdx] : { en: '', zh: '' };
+  openModal(`<h3>${editing ? '编辑生词' : '收藏生词'}</h3>
+    <div class="mrow"><input type="text" id="mwEn" placeholder="英文单词/短语（必填）" value="${esc(old.en)}" ${editing ? 'disabled' : ''}></div>
+    <div class="mrow"><input type="text" id="mwZh" placeholder="中文释义（可留空）" value="${esc(stripTags(old.zh))}"></div>
+    ${editing ? '' : '<div class="mrow"><label style="font-size:13px;color:var(--text-sub)"><input type="checkbox" id="mwIpa" checked> 自动查询音标（需联网）</label></div>'}
+    <div class="modal-actions">
+      <button class="btn-ghost" id="mwCancel">取消</button>
+      <button class="btn-primary" id="mwSave">保存</button>
+    </div>`);
+  $('mwCancel').onclick = closeModal;
+  $('mwSave').onclick = async () => {
+    const en = $('mwEn').value.trim(), zh = $('mwZh').value.trim();
+    if (!en) { alert('请填写英文单词'); return; }
+    if (editing) {
+      custom[editIdx - DATA.length].zh = zh;
+      saveAll(); closeModal(); renderList(); return;
+    }
+    const dupKey = en.toLowerCase();
+    if (ALL.some(d => String(d.en).toLowerCase() === dupKey)) { alert('该词已在卡片中'); return; }
+    let ipa = '';
+    if ($('mwIpa') && $('mwIpa').checked) ipa = await lookupIpa(en);
+    const seq = (+localStorage.getItem(K.seq) || 0) + 1;
+    localStorage.setItem(K.seq, String(seq));
+    custom.push({ cid: 'u' + seq, en, zh, ipa });
+    rebuildAll(); saveAll(); closeModal(); renderList(true); renderGroupSelLearn();
+  };
+}
+$('btnAddWord').onclick = () => openAddWord(null);
+
+function openAddToList(i) {
+  const id = idOf(i);
+  openModal(`<h3>加入词表</h3>
+    <div class="mrow"><select id="mtSel">
+      <option value="__new">＋ 新建词表…</option>
+      ${lists.map((l, x) => `<option value="${x}">${esc(l.name)}（${l.ids.length}）</option>`).join('')}
+    </select></div>
+    <div class="mrow" id="mtNewRow" hidden><input type="text" id="mtNewName" placeholder="新词表名称"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="mtCancel">取消</button>
+      <button class="btn-primary" id="mtSave">加入</button>
+    </div>`);
+  $('mtSel').onchange = () => { $('mtNewRow').hidden = $('mtSel').value !== '__new'; };
+  $('mtCancel').onclick = closeModal;
+  $('mtSave').onclick = () => {
+    let v = $('mtSel').value;
+    if (v === '__new') {
+      const name = $('mtNewName').value.trim();
+      if (!name) { alert('请输入词表名称'); return; }
+      lists.push({ name, ids: [] }); v = String(lists.length - 1);
+    }
+    const l = lists[+v];
+    if (!l.ids.includes(id)) l.ids.push(id);
+    saveAll(); closeModal(); renderList();
+    alert(`已加入「${l.name}」`);
+  };
+}
+
+// 导入词表
+$('btnImport').onclick = () => {
+  openModal(`<h3>导入词表</h3>
+    <div class="mrow"><input type="text" id="miName" placeholder="保存为词表名称（可留空，仅加入生词）"></div>
+    <div class="mrow"><textarea id="miText" placeholder="每行一个词，支持格式：&#10;word${'\t'}中文意思&#10;word, 中文意思&#10;word - 中文意思&#10;只有英文也可以，释义留空"></textarea></div>
+    <div class="mrow"><input type="file" id="miFile" accept=".txt,.csv,text/plain,text/csv" style="font-size:13px"></div>
+    <p class="note" style="margin:0 0 6px">Excel 请先另存为 CSV（逗号分隔）再导入；重复单词自动跳过。</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="miCancel">取消</button>
+      <button class="btn-primary" id="miSave">导入</button>
+    </div>`);
+  $('miFile').onchange = () => {
+    const f = $('miFile').files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { $('miText').value = String(rd.result).replace(/^\uFEFF/, ''); };
+    rd.readAsText(f, 'utf-8');
+  };
+  $('miCancel').onclick = closeModal;
+  $('miSave').onclick = () => {
+    const lines = $('miText').value.split(/\r?\n/);
+    const exist = new Set(ALL.map(d => String(d.en).toLowerCase()));
+    const ids = []; let added = 0, skipped = 0;
+    lines.forEach(raw => {
+      const line = raw.trim(); if (!line) return;
+      let en = line, zh = '';
+      const m = line.match(/^(.+?)\s*(?:\t|,|，| - | — )\s*(.*)$/);
+      if (m) { en = m[1].trim(); zh = m[2].trim(); }
+      if (!en) return;
+      if (exist.has(en.toLowerCase())) { skipped++; return; }
+      exist.add(en.toLowerCase());
+      const seq = (+localStorage.getItem(K.seq) || 0) + 1;
+      localStorage.setItem(K.seq, String(seq));
+      const cid = 'u' + seq;
+      custom.push({ cid, en, zh });
+      ids.push(cid); added++;
+    });
+    if (!added) { alert(skipped ? `全部 ${skipped} 个词均已存在，未导入新词` : '未识别到有效内容'); return; }
+    const name = $('miName').value.trim();
+    if (name) lists.push({ name, ids });
+    rebuildAll(); saveAll(); closeModal();
+    if (name) { listState.list = 'L' + (lists.length - 1); }
+    renderList(true); renderGroupSelLearn();
+    alert(`导入完成：新增 ${added} 词` + (skipped ? `，跳过重复 ${skipped} 词` : ''));
+  };
+};
+
+// ---------- 测试模块 ----------
+function renderQuizMenu() {
+  $('quizMenu').hidden = false; $('quizRun').hidden = true; $('quizResult').hidden = true;
+  const learned = ALL.filter((d, i) => { const c = S[idOf(i)]; return c && c.s > 0; }).length;
+  $('qDailyInfo').textContent = learned >= 4 ? '10 题 · 已学内容为主' : `已学仅 ${learned} 词，至少需 4 词`;
+  $('qDaily').classList.toggle('disabled', learned < 4 && ALL.length < 4);
+  $('qWrongInfo').textContent = `错题本 ${wrongSet.size} 词` + (wrongSet.size < 4 ? '（至少 4 词可测）' : '');
+  $('qWrong').classList.toggle('disabled', wrongSet.size < 4);
+  const sel = $('qStageSel');
+  if (!sel.options.length) {
+    sel.innerHTML = '<option value="">全部范围（随机 20 题）</option>' +
+      groups.map(g => `<option value="${g}">${g}</option>`).join('');
+  }
+}
+function makeOpts(id) {
+  const i = indexOfId(id), correct = stripTags(ALL[i].zh);
+  const sameG = [], others = [];
+  for (let j = 0; j < ALL.length; j++) {
+    if (j === i) continue;
+    const z = stripTags(ALL[j].zh);
+    if (!z || z === correct) continue;
+    (ALL[j].group === ALL[i].group ? sameG : others).push(z);
+  }
+  shuffleArr(sameG); shuffleArr(others);
+  const pool = sameG.concat(others);
+  const opts = [correct];
+  for (const z of pool) { if (opts.length >= 4) break; if (!opts.includes(z)) opts.push(z); }
+  shuffleArr(opts);
+  return { opts, ans: opts.indexOf(correct) };
+}
+let quiz = null;
+function startQuiz(kind) {
+  let ids = [];
+  if (kind === 'daily') {
+    const due = [], learned = [], fresh = [];
+    const today = dstr();
+    for (let i = 0; i < ALL.length; i++) {
+      const id = idOf(i), c = S[id];
+      if (!c || c.s === 0) { fresh.push(id); continue; }
+      if (c.due && c.due <= today) due.push(id); else learned.push(id);
+    }
+    shuffleArr(due); shuffleArr(learned); shuffleArr(fresh);
+    ids = due.concat(learned).concat(fresh).slice(0, 10);
+  } else if (kind === 'stage') {
+    const scope = $('qStageSel').value;
+    for (let i = 0; i < ALL.length; i++) if (!scope || ALL[i].group === scope) ids.push(idOf(i));
+    ids = shuffleArr(ids).slice(0, 20);
+  } else if (kind === 'wrong') {
+    ids = shuffleArr([...wrongSet]).slice(0, 20);
+  }
+  if (ids.length < 4) { alert('可用卡片不足 4 张，无法生成测试'); return; }
+  quiz = { kind, qs: ids.map(id => { const o = makeOpts(id); return { id, opts: o.opts, ans: o.ans }; }), cur: 0, ok: 0, wrongs: [] };
+  showView('viewQuiz');
+  $('quizMenu').hidden = true; $('quizResult').hidden = true; $('quizRun').hidden = false;
+  renderQuizQ();
+}
+function renderQuizQ() {
+  const q = quiz.qs[quiz.cur], d = ALL[indexOfId(q.id)];
+  $('qProgFill').style.width = (quiz.cur / quiz.qs.length * 100) + '%';
+  $('qProgNum').textContent = `${quiz.cur + 1}/${quiz.qs.length}`;
+  $('quizWord').innerHTML = esc(d.en);
+  $('quizWord').classList.toggle('long', String(d.en).length > 24);
+  $('quizIpaText').textContent = d.ipa || '';
+  $('quizIpa').hidden = !d.ipa && !d.en;
+  $('quizSpeak').hidden = !d.en;
+  $('quizOpts').innerHTML = q.opts.map((z, i) =>
+    `<button class="quiz-opt" data-i="${i}">${esc(z.length > 80 ? z.slice(0, 80) + '…' : z)}</button>`).join('');
+  $('quizOpts').querySelectorAll('.quiz-opt').forEach(b => b.onclick = () => pickOpt(+b.dataset.i));
+}
+function pickOpt(i) {
+  const q = quiz.qs[quiz.cur];
+  const btns = $('quizOpts').querySelectorAll('.quiz-opt');
+  btns.forEach(b => b.disabled = true);
+  btns[q.ans].classList.add('ok');
+  const id = q.id, c = getC(id);
+  if (i === q.ans) {
+    quiz.ok++; record('ok');
+    c.r++; S[id] = c;
+  } else {
+    btns[i].classList.add('bad');
+    quiz.wrongs.push(id);
+    record('bad');
+    c.w++; wrongSet.add(id); localStorage.setItem(K.everWrong, '1'); S[id] = c;
+  }
+  record('q'); saveAll();
+  setTimeout(() => {
+    quiz.cur++;
+    if (quiz.cur >= quiz.qs.length) finishQuiz(); else renderQuizQ();
+  }, i === q.ans ? 500 : 1000);
+}
+function finishQuiz() {
+  $('quizRun').hidden = true;
+  const n = quiz.qs.length, ok = quiz.ok;
+  const perfect = ok === n && n >= 5;
+  if (perfect) localStorage.setItem(K.perfect, '1');
+  const wrongHtml = quiz.wrongs.map(id => {
+    const d = ALL[indexOfId(id)];
+    return `<div class="wrong-item"><b>${esc(d.en)}</b><br><span>${esc(stripTags(d.zh))}</span></div>`;
+  }).join('');
+  $('quizResult').innerHTML = `<div class="quiz-result">
+    <div class="score">${ok} / ${n}</div>
+    <p style="color:var(--text-sub);font-size:13px;margin:6px 0 14px">${perfect ? '满分！保持这个状态' : ok / n >= 0.6 ? '不错，错题已自动收入错题本' : '别灰心，错题已收入错题本，多复习几轮'}</p>
+    ${wrongHtml ? '<div style="text-align:left;margin-bottom:14px"><b style="font-size:13px">错题回顾</b>' + wrongHtml + '</div>' : ''}
+    <button class="btn-primary" id="qzRetry" style="width:100%;margin-bottom:8px">再测一次</button>
+    <button class="btn-ghost" id="qzBack" style="width:100%">返回测试菜单</button>
+  </div>`;
+  $('quizResult').hidden = false;
+  const kind = quiz.kind;
+  $('qzRetry').onclick = () => startQuiz(kind);
+  $('qzBack').onclick = renderQuizMenu;
+}
+$('qDaily').onclick = () => startQuiz('daily');
+$('qStage').onclick = e => { if (e.target.tagName !== 'SELECT') startQuiz('stage'); };
+$('qWrong').onclick = () => { if (wrongSet.size >= 4) startQuiz('wrong'); };
+$('btnQuizQuit').onclick = renderQuizMenu;
+$('quizSpeak').addEventListener('click', e => {
+  e.stopPropagation(); e.preventDefault();
+  if (!quiz) return;
+  const q = quiz.qs[quiz.cur];      // 答完最后一题后 quiz.cur 会越界，需保护
+  if (!q) return;
+  const d = ALL[indexOfId(q.id)];
+  if (d && d.en) playAudio(audioUrl(d.audio || ''), $('quizSpeak'), d.en);
+});
+
+// ---------- 统计模块 ----------
+function barChart(el, cols) {
+  const max = Math.max(1, ...cols.flatMap(c => c.bars.map(b => b.v)));
+  el.innerHTML = cols.map(c => `<div class="bcol" title="${esc(c.bars.map(b => b.tip).join('　'))}">
+    ${c.top ? `<span class="btop">${c.top}</span>` : ''}
+    <div class="bgroup">${c.bars.map(b => `<i class="bbar ${b.cls}" style="height:${Math.max(2, Math.round(b.v / max * 100))}%"></i>`).join('')}</div>
+    <span class="blab">${c.label}</span></div>`).join('');
+}
+function renderStats() {
+  const today = dstr(), t = log[today] || {};
+  let mastered = 0, learning = 0, fragile = 0, unlearned = 0;
+  for (let i = 0; i < ALL.length; i++) {
+    const c = S[idOf(i)];
+    const s = c ? c.s : 0;
+    if (s === 0) unlearned++; else if (s === 1) learning++; else if (s === 2) mastered++; else fragile++;
+  }
+  let okAll = 0, badAll = 0, newAll = 0, revAll = 0, days = 0;
+  for (const d in log) { const e = log[d]; okAll += e.ok || 0; badAll += e.bad || 0; newAll += e.n || 0; revAll += e.r || 0; if (hasActivity(d)) days++; }
+  const acc = okAll + badAll ? Math.round(okAll / (okAll + badAll) * 100) : 100;
+  $('statCards').innerHTML = `
+    <div class="scard"><b>${streak()}</b><span>连续天数</span></div>
+    <div class="scard"><b>${(t.n || 0) + (t.r || 0)}</b><span>今日已学</span></div>
+    <div class="scard"><b>${mastered}<small style="font-size:11px;color:#9aa1b2">/${ALL.length}</small></b><span>已掌握</span></div>
+    <div class="scard"><b>${acc}%</b><span>总正确率</span></div>`;
+
+  // 热力图（近 26 周）
+  const cells = [];
+  const start = new Date(); start.setDate(start.getDate() - 181);
+  while (start.getDay() !== 1) start.setDate(start.getDate() - 1);
+  const d = new Date(start);
+  while (dstr(d) <= today) {
+    const ds = dstr(d), e = log[ds];
+    const v = e ? (e.n || 0) + (e.r || 0) + (e.q || 0) : 0;
+    const cls = v === 0 ? '' : v <= 10 ? 'h1' : v <= 30 ? 'h2' : 'h3';
+    cells.push(`<i class="hcell ${cls}" title="${ds} · 新${e ? e.n || 0 : 0} 复${e ? e.r || 0 : 0} 测${e ? e.q || 0 : 0}"></i>`);
+    d.setDate(d.getDate() + 1);
+  }
+  $('heatmap').innerHTML = cells.join('');
+
+  // 近 14 天新词/复习
+  const cols = [];
+  for (let i = 13; i >= 0; i--) {
+    const ds = addDays(today, -i), e = log[ds] || {};
+    cols.push({ label: ds.slice(8), bars: [
+      { v: e.n || 0, cls: 'blu', tip: `新词 ${e.n || 0}` },
+      { v: e.r || 0, cls: 'grn', tip: `复习 ${e.r || 0}` }
+    ] });
+  }
+  barChart($('barsDaily'), cols);
+
+  // 记忆保持率（按距上次学习的间隔分桶）
+  const buckets = [
+    { name: '首次', test: iv => iv === 0 }, { name: '1天', test: iv => iv === 1 },
+    { name: '2-3天', test: iv => iv >= 2 && iv <= 3 }, { name: '4-7天', test: iv => iv >= 4 && iv <= 7 },
+    { name: '8-15天', test: iv => iv >= 8 && iv <= 15 }, { name: '16天+', test: iv => iv >= 16 }
+  ].map(b => ({ ...b, ok: 0, n: 0 }));
+  revlog.forEach(r => { const b = buckets.find(b => b.test(r.iv)); if (b) { b.n++; if (r.g > 0) b.ok++; } });
+  barChart($('barsRet'), buckets.map(b => ({
+    label: b.name,
+    top: b.n >= 3 ? Math.round(b.ok / b.n * 100) + '%' : '—',
+    bars: [{ v: b.n >= 3 ? b.ok / b.n * 100 : 0, cls: b.n >= 3 && b.ok / b.n < 0.6 ? 'red' : 'grn', tip: `${b.name}：${b.n} 次复习，记住 ${b.ok} 次` }]
+  })));
+
+  // 掌握度分布
+  const total = ALL.length || 1;
+  const seg = [
+    { n: unlearned, c: '#c9cfdd', t: '未学' }, { n: learning, c: '#818cf8', t: '学习中' },
+    { n: mastered, c: '#22a06b', t: '已掌握' }, { n: fragile, c: '#e5484d', t: '易忘' }
+  ];
+  $('masteryDist').innerHTML = `<div class="mstack">${seg.map(s => `<i style="width:${(s.n / total * 100).toFixed(1)}%;background:${s.c}"></i>`).join('')}</div>
+    <div class="mlegend">${seg.map(s => `<span><i style="background:${s.c}"></i>${s.t} ${s.n}</span>`).join('')}</div>`;
+
+  // 错词趋势
+  barChart($('barsWrong'), Array.from({ length: 14 }, (_, k) => {
+    const ds = addDays(today, k - 13), e = log[ds] || {};
+    return { label: ds.slice(8), bars: [{ v: e.bad || 0, cls: 'red', tip: `${ds} 错 ${e.bad || 0} 次` }] };
+  }));
+
+  // 薄弱词榜
+  const weak = [];
+  for (let i = 0; i < ALL.length; i++) {
+    const id = idOf(i), c = S[id];
+    if (c && c.w > 0) weak.push({ i, w: c.w, s: c.s });
+  }
+  weak.sort((a, b) => b.w - a.w);
+  $('weakList').innerHTML = weak.length
+    ? weak.slice(0, 10).map(x => {
+        const d = ALL[x.i];
+        return `<div class="weak-row" data-find="${esc(d.en)}"><b>${esc(d.en)}</b><span class="lz">${esc(stripTags(d.zh))}</span><span class="stbadge st${x.s}">${STATE_NAMES[x.s]}</span><span class="wn">错 ${x.w} 次</span></div>`;
+      }).join('')
+    : '<p class="note" style="margin:4px 0">还没有错词记录，继续保持</p>';
+  $('weakList').querySelectorAll('.weak-row').forEach(r => r.onclick = () => {
+    listState.search = r.dataset.find; listState.f = 'all'; listState.list = '';
+    $('listSearch').value = r.dataset.find;
+    showView('viewList');
+  });
+}
+$('btnExportJson').onclick = () => {
+  const payload = { app: 'vocab-srs', set: document.title, exported: new Date().toISOString(), cfg, srs: S, log, revlog, custom, lists, wrong: [...wrongSet], seq: localStorage.getItem(K.seq) || '0' };
+  download(document.title.replace(/[|\\\/:*?"<>]/g, '') + '_学习备份_' + dstr() + '.json', JSON.stringify(payload), 'application/json');
+};
+$('btnExportCsv').onclick = () => {
+  const rows = [['单词', '释义', '分组', '状态', '下次复习', '间隔天数', '复习次数', '遗忘次数', '错误次数']];
+  for (let i = 0; i < ALL.length; i++) {
+    const d = ALL[i], c = getC(idOf(i));
+    rows.push([d.en, stripTags(d.zh), d.group || '自定义', STATE_NAMES[c.s], c.due || '', c.iv, c.reps, c.lap, c.w]);
+  }
+  const csv = '\uFEFF' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  download(document.title.replace(/[|\\\/:*?"<>]/g, '') + '_词表_' + dstr() + '.csv', csv, 'text/csv;charset=utf-8');
+};
+$('btnImportBackup').onclick = () => $('fileBackup').click();
+$('fileBackup').onchange = () => {
+  const f = $('fileBackup').files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(String(rd.result));
+      if (!p || typeof p !== 'object' || !p.srs) throw new Error('bad');
+      if (!confirm('导入备份将覆盖当前全部学习数据，确定继续？')) return;
+      S = p.srs; log = p.log || {}; revlog = p.revlog || [];
+      custom = Array.isArray(p.custom) ? p.custom : [];
+      lists = Array.isArray(p.lists) ? p.lists : [];
+      wrongSet = new Set(p.wrong || []);
+      cfg = Object.assign(cfg, p.cfg || {});
+      localStorage.setItem(K.seq, String(p.seq || custom.length));
+      saveAll(); rebuildAll(); renderGroupSelLearn(); buildLearnQueue();
+      alert('备份导入成功');
+    } catch (e) { alert('备份文件格式不正确'); }
+    $('fileBackup').value = '';
+  };
+  rd.readAsText(f, 'utf-8');
+};
+
+// ---------- 我的 / 设置 ----------
+function renderMe() {
+  $('cfgNew').value = cfg.newPerDay;
+  $('cfgGoal').value = cfg.goal;
+  $('cfgRemindTime').value = cfg.remindTime;
+  $('cfgRemindOn').checked = cfg.remindOn;
+  renderAch();
+}
+$('cfgNew').onchange = e => { cfg.newPerDay = Math.min(100, Math.max(1, +e.target.value || 20)); e.target.value = cfg.newPerDay; saveAll(); buildLearnQueue(); };
+$('cfgGoal').onchange = e => { cfg.goal = Math.min(500, Math.max(1, +e.target.value || 30)); e.target.value = cfg.goal; saveAll(); };
+$('cfgRemindTime').onchange = e => { cfg.remindTime = e.target.value || '20:00'; saveAll(); };
+$('cfgRemindOn').onchange = e => {
+  cfg.remindOn = e.target.checked; saveAll();
+  if (cfg.remindOn && 'Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().then(updateRemindStatus).catch(() => {});
+  }
+  updateRemindStatus();
+};
+function updateRemindStatus() {
+  let s = '打开本页面时检查；到点未完成目标则横幅提醒';
+  if (cfg.remindOn && 'Notification' in window) {
+    s += Notification.permission === 'granted' ? ' · 系统通知已开启' : ' · 系统通知未授权（仅页面内横幅）';
+  }
+  $('remindStatus').textContent = s;
+}
+function checkReminder() {
+  if (!cfg.remindOn || !cfg.remindTime) return;
+  const now = new Date();
+  const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  const today = dstr();
+  if (hm >= cfg.remindTime && localStorage.getItem(K.remind) !== today) {
+    const t = log[today] || {};
+    const doneCnt = (t.n || 0) + (t.r || 0);
+    if (doneCnt < cfg.goal) {
+      localStorage.setItem(K.remind, today);
+      $('remindText').textContent = `该背单词啦！今日还差 ${cfg.goal - doneCnt} 张（目标 ${cfg.goal}）`;
+      $('remindBanner').hidden = false;
+      try {
+        if ('Notification' in window && Notification.permission === 'granted')
+          new Notification('背单词提醒', { body: `今日还差 ${cfg.goal - doneCnt} 张，坚持打卡！` });
+      } catch (e) {}
+    }
+  }
+}
+$('remindGo').onclick = () => { $('remindBanner').hidden = true; showView('viewStudy'); };
+$('remindClose').onclick = () => { $('remindBanner').hidden = true; };
+setInterval(checkReminder, 30000);
+
+$('btnIcs').onclick = () => {
+  const [hh, mm] = (cfg.remindTime || '20:00').split(':');
+  const start = new Date(); start.setHours(+hh, +mm, 0, 0);
+  if (start < new Date()) start.setDate(start.getDate() + 1);
+  const fmt = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VocabCards//SRS//CN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:vc-' + P + '-' + Date.now() + '@vocab-cards',
+    'DTSTAMP:' + fmt(new Date()),
+    'DTSTART;TZID=Asia/Shanghai:' + fmt(start),
+    'RRULE:FREQ=DAILY',
+    'SUMMARY:背单词提醒 · ' + document.title.replace(/[|\\\/:*?"<>]/g, ''),
+    'DESCRIPTION:打开 ' + location.href + ' 完成今日新词与复习（目标 ' + cfg.goal + ' 张）',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  download('背单词每日提醒.ics', ics, 'text/calendar;charset=utf-8');
+};
+
+function renderAch() {
+  let days = 0, newAll = 0, revAll = 0, qAll = 0;
+  for (const d in log) { if (hasActivity(d)) days++; const e = log[d]; newAll += e.n || 0; revAll += e.r || 0; qAll += e.q || 0; }
+  let mastered = 0; for (let i = 0; i < ALL.length; i++) { const c = S[idOf(i)]; if (c && c.s === 2) mastered++; }
+  const st = streak();
+  const ach = [
+    ['起步', '完成第一天学习', days >= 1],
+    ['连续 7 天', '坚持打卡一周', st >= 7],
+    ['连续 30 天', '坚持打卡一个月', st >= 30],
+    ['新学 100 词', '累计学习 100 个新词', newAll >= 100],
+    ['新学 500 词', '累计学习 500 个新词', newAll >= 500],
+    ['掌握 100 词', '100 个词进入已掌握', mastered >= 100],
+    ['全部掌握', ALL.length + ' 张全部掌握', mastered >= ALL.length],
+    ['首次测验', '完成任意一次测试', qAll > 0],
+    ['测验满分', '单次测试全部答对', !!localStorage.getItem(K.perfect)],
+    ['复习 500 次', '累计复习 500 次', revAll >= 500],
+    ['错题清零', '错题本从有到清空', !!localStorage.getItem(K.everWrong) && wrongSet.size === 0]
+  ];
+  $('achGrid').innerHTML = ach.map(a => `<div class="a ${a[2] ? 'done' : 'locked'}"><b>${a[2] ? '✓ ' : ''}${a[0]}</b>${a[1]}</div>`).join('');
+}
+$('btnResetAll').onclick = () => {
+  if (!confirm('确定清空本套卡片的全部学习数据？此操作不可恢复！')) return;
+  if (!confirm('再次确认：所有学习记录、自定义词表、统计数据都将被删除。')) return;
+  Object.values(K).forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem(KNOWN_KEY); localStorage.removeItem(WRONG_KEY);
+  location.reload();
+};
+
+// ---------- 启动 ----------
+updateRemindStatus();
+checkReminder();
+buildLearnQueue();
+}
+</script>
+</body>
+</html>
